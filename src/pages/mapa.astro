@@ -1,13 +1,17 @@
 ---
-import Base from "@/layouts/Base.astro";
-import { Mapa } from "@/components/Mapa";
+// O mapa virou a página inicial. Este endereço continua valendo para links antigos, com a escola escolhida.
 import { caminho } from "@/lib/caminho";
+const inicio = caminho();
 ---
-<Base titulo="Mapa" descricao="Mapa das escolas municipais de Campina Grande com a nota de segurança viária e os sinistros de cada rua.">
-  <div class="miolo py-6">
-    <h1 class="mb-4 text-3xl sm:text-4xl">Mapa das escolas</h1>
-    <Mapa client:only="react">
-      <p slot="fallback" class="papel p-6">Carregando o mapa. Se ele não abrir, <a class="link" href={caminho("escolas/")}>veja a lista de escolas</a>.</p>
-    </Mapa>
-  </div>
-</Base>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mapa | ISVE Campina Grande</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(inicio, Astro.site).href} />
+    <script is:inline define:vars={{ inicio }}>location.replace(inicio + location.search);</script>
+    <noscript><meta http-equiv="refresh" content={`0;url=${inicio}`} /></noscript>
+  </head>
+  <body><main><h1>O mapa mudou de endereço</h1><p><a href={inicio}>Abrir o mapa</a></p></main></body>
+</html>

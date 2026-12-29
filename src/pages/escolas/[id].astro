@@ -67,7 +67,7 @@ const descricao = e.semDados
       </dl>
       {!e.semDados && <p class="mt-3 text-sm">A prioridade junta o risco com o número de estudantes. Quanto maior, mais gente ganha com uma melhoria ali.</p>}
       <div class="mt-6 flex flex-wrap gap-3">
-        <a class={buttonVariants()} href={caminho(`mapa/?escola=${e.id}`)}>Ver no mapa da cidade</a>
+        <a class={buttonVariants()} href={caminho(`?escola=${e.id}`)}>Ver no mapa da cidade</a>
         <Compartilhar client:idle titulo={`${e.nome} no ISVE`} />
       </div>
     </section>

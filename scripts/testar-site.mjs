@@ -54,7 +54,7 @@ const enderecoDev = new Promise((ok, falha) => {
 enderecoDev.catch(() => {});
 const navegador = await chromium.launch({ channel: "chrome" });
 
-const ROTAS = { inicio: "", mapa: "mapa/", escolas: "escolas/", escola: "escolas/emef-tiradentes/", "sem-dados": "escolas/emeif-gabriel-soares/", "ruas-divergentes": "escolas/cm-ana-paula/", numeros: "numeros/", metodologia: "metodologia/", sobre: "sobre/", erro: "404.html" };
+const ROTAS = { inicio: "", entenda: "entenda/", escolas: "escolas/", escola: "escolas/emef-tiradentes/", "sem-dados": "escolas/emeif-gabriel-soares/", "ruas-divergentes": "escolas/cm-ana-paula/", numeros: "numeros/", metodologia: "metodologia/", sobre: "sobre/", erro: "404.html" };
 const LARGURAS = [320, 390, 768, 1280];
 
 async function abrir(rota, largura, extra = {}) {
@@ -82,7 +82,7 @@ async function confere(nome, rota, largura) {
 const espera = (ok, texto) => ok || problemas.push(`uso: ${texto}`);
 const usos = [
   async function buscaPeloTeclado() {
-    const p = await abrir("", 390);
+    const p = await abrir("404.html", 390);
     const campo = p.getByRole("combobox");
     await campo.fill("bodocongo");
     await p.getByRole("option").first().waitFor();
@@ -96,14 +96,71 @@ const usos = [
     espera(botao && botao.height >= 44, "o botão do mapa perdeu o estilo");
     await p.context().close();
   },
-  async function menuMais() {
+  async function menuNoTopo() {
+    for (const largura of [320, 390]) {
+      const p = await abrir("escolas/", largura);
+      const menu = p.getByRole("navigation", { name: "Principal" });
+      espera((await menu.getByRole("link").count()) === 6 && (await menu.getByRole("button").count()) === 0, "o menu precisa das 6 seções, sem submenu");
+      const apertados = await menu.getByRole("link").evaluateAll((l) => l.filter((a) => a.scrollWidth > a.clientWidth).map((a) => a.textContent.trim()));
+      espera(!apertados.length, `nomes não cabem no menu @${largura}: ${apertados}`);
+      await p.evaluate(() => window.scrollTo(0, 1500));
+      await p.waitForTimeout(200);
+      const caixa = await menu.boundingBox();
+      espera(caixa.y >= -1 && caixa.y < 8, `o menu não ficou preso no topo @${largura}: ${caixa.y}`);
+      await p.context().close();
+    }
+  },
+  async function listaCarregaAoRolar() {
+    const p = await abrir("escolas/", 390);
+    const itens = p.locator("main ul > li");
+    espera((await itens.count()) < 147, "a lista carregou tudo de uma vez");
+    for (let i = 0; i < 40 && (await itens.count()) < 147; i++) { await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(100); }
+    espera((await itens.count()) === 147, `a lista parou em ${await itens.count()}`);
+    await p.context().close();
+  },
+  async function escolasSemelhantes() {
+    const escolas = JSON.parse(readFileSync("src/data/escolas-lista.json", "utf8"));
+    const ordem = escolas.filter((e) => !e.semDados).sort((a, b) => a.isve - b.isve);
+    const n = ordem.length;
+    // [posição da escola, linha em que ela deve aparecer na lista de 11]
+    for (const [i, linha] of [[0, 0], [2, 2], [5, 5], [60, 5], [n - 6, 5], [n - 3, 8], [n - 1, 10]]) {
+      const p = await abrir(`?escola=${ordem[i].id}`, i % 2 ? 390 : 1280);
+      const itens = p.locator("#semelhantes li");
+      await itens.first().waitFor();
+      espera((await itens.count()) === 11, `semelhantes de ${ordem[i].id}: ${await itens.count()} linhas`);
+      const marcada = await itens.evaluateAll((l) => l.findIndex((x) => x.querySelector("[aria-current]")));
+      espera(marcada === linha, `${ordem[i].id} na linha ${marcada}, esperava ${linha}`);
+      espera((await itens.nth(linha).innerText()).startsWith(`${i + 1}ª`), `posição de ${ordem[i].id}`);
+      if (i === 60) {
+        await itens.nth(7).getByRole("button").click();
+        await p.getByRole("heading", { name: ordem[62].nome, exact: true }).waitFor();
+      }
+      if (fotos && i < 6) await p.screenshot({ path: `capturas/uso-semelhantes-${i}.png`, fullPage: true });
+      await p.context().close();
+    }
+    const s = escolas.find((e) => e.semDados);
+    const p = await abrir(`?escola=${s.id}`, 390);
+    await p.getByRole("heading", { name: s.nome, exact: true }).waitFor();
+    espera((await p.locator("#semelhantes").count()) === 0, "escola sem nota não tem semelhantes");
+    await p.context().close();
+  },
+  async function polegarNoVinco() {
     const p = await abrir("", 390);
-    await p.getByRole("button", { name: "Mais" }).click();
-    await p.getByRole("dialog").getByRole("link", { name: "Metodologia" }).waitFor();
-    if (fotos) await p.screenshot({ path: "capturas/uso-menu.png" });
-    await p.keyboard.press("Escape");
-    await p.getByRole("dialog").waitFor({ state: "detached" });
-    espera(await p.getByRole("button", { name: "Mais" }).evaluate((e) => e === document.activeElement), "o foco não voltou ao botão Mais");
+    await p.locator(".leaflet-container canvas").waitFor();
+    const q = await p.locator("[data-vinco]").boundingBox();
+    const cdp = await p.context().newCDPSession(p);
+    const arrasta = async (x, y) => {
+      await p.evaluate(() => window.scrollTo(0, 0));
+      const toque = (type, dy) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: dy === undefined ? [] : [{ x, y: y + dy }] });
+      await toque("touchStart", 0);
+      for (let dy = -10; dy >= -150; dy -= 10) { await toque("touchMove", dy); await p.waitForTimeout(16); }
+      await toque("touchEnd");
+      await p.waitForTimeout(300);
+      return p.evaluate(() => window.scrollY);
+    };
+    if (fotos) await p.screenshot({ path: "capturas/uso-vinco.png" });
+    espera((await arrasta(q.x + q.width - 25, q.y + q.height - 35)) > 80, "arrastar no vinco não rolou a página");
+    espera((await arrasta(q.x - 80, q.y + 20)) === 0, "arrastar no mapa rolou a página");
     await p.context().close();
   },
   async function filtrosDaLista() {
@@ -119,8 +176,8 @@ const usos = [
     await p.context().close();
   },
   async function escolaNoMapa() {
-    const p = await abrir("mapa/?escola=emef-tiradentes", 390);
-    await p.getByRole("link", { name: "Ver a página da escola" }).waitFor();
+    const p = await abrir("mapa/?escola=emef-tiradentes", 390) /* endereço antigo, leva ao início */;
+    await p.getByRole("link", { name: "Ver a escola" }).waitFor();
     await p.getByRole("switch", { name: "Mostrar nomes das ruas" }).click();
     await p.locator(".leaflet-tile-loaded").first().waitFor({ state: "attached" });
     await p.evaluate(() => window.scrollTo(0, 0));
@@ -140,7 +197,7 @@ const usos = [
   // o "npm run dev" monta a página por outro caminho e pode falhar com o site compilado em ordem
   async function mapaEmDesenvolvimento() {
     const p = await abrir("", 1280);
-    for (const rota of ["mapa/", "escolas/emef-tiradentes/"]) {
+    for (const rota of ["", "escolas/emef-tiradentes/"]) {
       const ruas = p.waitForResponse((r) => r.url().endsWith("dados/vias.json"), { timeout: 30000 });
       ruas.catch(() => {});
       await p.goto(`${await enderecoDev}${base}/${rota}`);

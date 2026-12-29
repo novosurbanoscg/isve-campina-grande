@@ -1,83 +1,16 @@
 ---
 import Base from "@/layouts/Base.astro";
-import Cena from "@/components/Cena.astro";
-import Regua from "@/components/Regua.astro";
-import { BuscaEscola } from "@/components/BuscaEscola";
-import { buttonVariants } from "@/components/ui/button";
-import escolas from "@/data/escolas.json";
+import { Mapa } from "@/components/Mapa";
 import { caminho } from "@/lib/caminho";
-import { FAIXAS, numero } from "@/lib/escolas";
-
-const alunos = escolas.reduce((s, e) => s + (e.alunos ?? 0), 0);
-const comNota = escolas.filter((e) => !e.semDados);
-const abaixo40 = comNota.filter((e) => e.isve < 40).length;
-const fatos = [
-  { n: numero(escolas.length), t: "escolas e creches da rede municipal" },
-  { n: numero(alunos), t: "estudantes nessas escolas" },
-  { n: numero(abaixo40), t: "escolas com nota abaixo de 40" },
-];
 ---
 <Base>
-  <section class="granulado overflow-x-clip border-b-2 border-ink bg-nu">
-    <div class="miolo grid items-end gap-x-10 gap-y-6 pt-8 lg:grid-cols-[1.05fr_1fr] lg:pt-12">
-      <div class="relative z-10 lg:pb-14">
-        <h1 class="font-gibi text-[clamp(2.9rem,13vw,5.4rem)] leading-[0.95] font-black tracking-wide uppercase" style="font-stretch:100%">
-          Como é a rua da sua escola?
-        </h1>
-        <p class="mt-4 max-w-[46ch] text-lg sm:text-xl">
-          O ISVE dá uma nota de 0 a 100 para a segurança no trânsito em volta de cada escola municipal de Campina Grande.
-        </p>
-        <div class="mt-6 rounded-2xl border-2 border-ink bg-sol p-4 shadow-papel-lg sm:p-5">
-          <BuscaEscola client:load rotulo="Encontre sua escola" />
-          <p class="mt-3">Ou veja <a class="link" href={caminho("escolas/")}>a lista completa</a> e <a class="link" href={caminho("mapa/")}>o mapa</a>.</p>
-        </div>
-      </div>
-      <Cena />
+  <div class="miolo max-w-[100rem] pt-3 lg:pt-5">
+    <div class="mb-3 lg:flex lg:items-baseline lg:gap-4">
+      <h1 class="text-2xl sm:text-3xl">Mapa das escolas</h1>
+      <p>Toque numa bolinha para ver a nota da escola.</p>
     </div>
-  </section>
-
-  <section class="miolo py-12 sm:py-16" aria-labelledby="como-ler">
-    <h2 id="como-ler" class="text-3xl sm:text-4xl">Como ler a nota</h2>
-    <div class="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-12">
-      <div>
-        <Regua />
-        <ul class="mt-5 space-y-2">
-          {FAIXAS.map((f) => (
-            <li class="flex items-center gap-3">
-              <span class="grid h-9 w-24 shrink-0 place-items-center rounded-lg border-2 border-ink font-extrabold" style={`background:${f.cor};color:${f.texto}`}>{f.intervalo}</span>
-              {f.nome}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="prosa text-lg">
-        <p>Quanto maior a nota, mais segura é a rua. A conta olha para um raio de <strong>150 metros</strong> em volta da escola, onde as crianças chegam e saem, e junta três coisas:</p>
-        <ul>
-          <li>os sinistros de trânsito registrados nas ruas que passam ali, de 2021 a 2025;</li>
-          <li>o tipo dessas ruas, da rua de bairro à avenida;</li>
-          <li>a quantidade de ruas em volta.</li>
-        </ul>
-        <p>Sinistro é o nome técnico para batidas, quedas e atropelamentos.</p>
-        <p><a class="link" href={caminho("metodologia/")}>Entenda a conta, passo a passo</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="fundo-escuro bg-roxo text-white" aria-labelledby="rede">
-    <div class="miolo py-12 sm:py-16">
-      <h2 id="rede" class="text-3xl sm:text-4xl">A rede inteira, em dados abertos</h2>
-      <dl class="mt-8 grid gap-6 sm:grid-cols-3">
-        {fatos.map((f) => (
-          <div class="flex flex-col-reverse justify-end border-t-4 border-sol pt-3">
-            <dt class="text-lg">{f.t}</dt>
-            <dd class="text-5xl font-extrabold text-nu sm:text-6xl">{f.n}</dd>
-          </div>
-        ))}
-      </dl>
-      <div class="mt-8 flex flex-wrap gap-4">
-        <a class={buttonVariants({ variant: "secondary", size: "lg" })} href={caminho("numeros/")}>Ver os números</a>
-        <a class={buttonVariants({ variant: "outline", size: "lg" })} href={caminho("mapa/")}>Abrir o mapa</a>
-      </div>
-    </div>
-  </section>
+    <Mapa client:only="react">
+      <p slot="fallback" class="papel min-h-[60svh] p-6">Carregando o mapa. Se ele não abrir, <a class="link" href={caminho("escolas/")}>veja a lista de escolas</a>.</p>
+    </Mapa>
+  </div>
 </Base>

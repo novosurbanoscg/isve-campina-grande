@@ -1,24 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { X } from "lucide-react";
+import { ChevronsDown, CircleHelp, X } from "lucide-react";
 import { BuscaEscola } from "@/components/BuscaEscola";
 import { Nota } from "@/components/Nota";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import lista from "@/data/escolas-lista.json";
 import { caminho } from "@/lib/caminho";
-import { FAIXAS, SEM_DADOS, faixaDe, nota, numero, type EscolaResumo } from "@/lib/escolas";
+import { FAIXAS, RUAS, SEM_DADOS, faixaDe, nota, numero, type EscolaResumo } from "@/lib/escolas";
+import { TOTAL_COM_NOTA, semelhantes } from "@/lib/semelhantes";
 
 const escolas = lista as EscolaResumo[];
 const CENTRO: L.LatLngTuple = [-7.232, -35.892];
-// cor das ruas pelo número de sinistros registrados nelas
-const RUAS = [
-  { min: 0, cor: "#4b4658", largura: 1, nome: "nenhum" },
-  { min: 1, cor: "#94503a", largura: 1.6, nome: "1 a 3" },
-  { min: 4, cor: "#d0562f", largura: 2.2, nome: "4 a 15" },
-  { min: 16, cor: "#ff8a5c", largura: 3.4, nome: "16 ou mais" },
-];
 type Via = { n: number; l: L.LatLngTuple[][] };
 
 type Props = {
@@ -28,6 +22,7 @@ type Props = {
 
 export function Mapa({ destaque }: Props) {
   const div = useRef<HTMLDivElement>(null);
+  const quadro = useRef<HTMLDivElement>(null);
   const mapa = useRef<L.Map | null>(null);
   const fundo = useRef<L.TileLayer | null>(null);
   const anel = useRef<L.CircleMarker | null>(null);
@@ -65,6 +60,7 @@ export function Mapa({ destaque }: Props) {
       minZoom: 10,
       maxZoom: 19,
       zoomControl: false,
+      attributionControl: false, // os créditos ficam logo abaixo do mapa
       // no recorte da página da escola, o dedo precisa rolar a página
       dragging: !(destaque && toque),
       scrollWheelZoom: !destaque,
@@ -73,7 +69,6 @@ export function Mapa({ destaque }: Props) {
     mapa.current = m;
     L.control.zoom({ zoomInTitle: "Aproximar", zoomOutTitle: "Afastar", position: "topright" }).addTo(m);
     L.control.scale({ imperial: false }).addTo(m);
-    m.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('ruas: © colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
     fundo.current = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 });
 
     const aborta = new AbortController();
@@ -124,6 +119,12 @@ export function Mapa({ destaque }: Props) {
     else fundo.current.remove();
   }
 
+  function mostrarDaLista(e: EscolaResumo) {
+    mostrar(e);
+    quadro.current?.scrollIntoView({ block: "nearest" });
+  }
+  const parecidas = aberta && !destaque ? semelhantes(aberta.id) : [];
+
   const chave = (
     <label className="flex min-h-11 items-center gap-3 font-bold">
       <Switch checked={nomes} onCheckedChange={alternaNomes} />
@@ -131,10 +132,13 @@ export function Mapa({ destaque }: Props) {
     </label>
   );
   const tela = (altura: string) => (
-    <div className={`fundo-escuro relative isolate overflow-hidden rounded-2xl border-2 border-ink ${altura}`}>
-      <div ref={div} role="region" aria-label={destaque ? "Mapa do entorno da escola" : "Mapa das escolas"} className="size-full" style={{ background: "#14121a" }} />
+    <div ref={quadro} className={`relative isolate scroll-mt-20 ${altura}`}>
+      <div className="fundo-escuro size-full overflow-hidden rounded-2xl border-2 border-ink">
+        <div ref={div} role="region" aria-label={destaque ? "Mapa do entorno da escola" : "Mapa das escolas"} className="size-full" style={{ background: "#14121a" }} />
+      </div>
+      {!destaque && !aberta && <Vinco />}
       {aberta && !destaque && (
-        <div className="absolute inset-x-2 bottom-7 z-[1000] rounded-xl border-2 border-ink bg-white p-3 text-ink shadow-papel sm:right-auto sm:left-3 sm:w-96">
+        <div className="absolute inset-x-2 bottom-2 z-[1000] rounded-xl border-2 border-ink bg-white p-3 text-ink shadow-papel sm:right-auto sm:left-3 sm:w-96 lg:bottom-9">
           <div className="flex items-start gap-3">
             <Nota escola={aberta} />
             <div className="min-w-0 flex-1">
@@ -146,10 +150,18 @@ export function Mapa({ destaque }: Props) {
           <p className="mt-2 text-sm">
             {aberta.semDados ? "Não há rua mapeada a 150 m na base, então a nota não diz nada sobre esta escola." : `${faixaDe(aberta).nome}. ${numero(aberta.sinistros)} sinistros nas ruas do entorno. Prioridade ${nota(aberta.prioridade)}.`}
           </p>
-          <Button asChild className="mt-3 w-full"><a href={caminho(`escolas/${aberta.id}/`)}>Ver a página da escola</a></Button>
+          <div className="mt-3 flex gap-2">
+            <Button asChild className="flex-1 px-3"><a href={caminho(`escolas/${aberta.id}/`)}>Ver a escola</a></Button>
+            {parecidas.length > 0 && <Button asChild variant="outline" className="flex-1 px-3 lg:hidden"><a href="#semelhantes">Semelhantes</a></Button>}
+          </div>
         </div>
       )}
     </div>
+  );
+  const creditos = (
+    <p className="mt-1 text-xs">
+      Mapa: <a className="link" href="https://leafletjs.com">Leaflet</a>. Ruas: © colaboradores do <a className="link" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+    </p>
   );
   const aviso = erro && <p role="alert" className="mt-2 font-bold">As ruas não carregaram. As escolas continuam no mapa; recarregue a página para tentar de novo.</p>;
 
@@ -157,19 +169,45 @@ export function Mapa({ destaque }: Props) {
     return (
       <div>
         {tela("h-80 sm:h-96")}
+        {creditos}
         {aviso}
         <div className="mt-2">{chave}</div>
       </div>
     );
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[20rem_1fr] lg:grid-rows-[auto_1fr]">
+    <div className="grid gap-x-5 gap-y-4 lg:grid-cols-[22rem_1fr] lg:grid-rows-[auto_1fr]">
       <div className="relative z-10"><BuscaEscola rotulo="Encontre sua escola no mapa" aoEscolher={mostrar} /></div>
-      <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        {tela("h-[62svh] min-h-96 lg:h-[calc(100svh-14rem)]")}
+      <div className="min-w-0 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+        {tela("h-[58svh] min-h-90 lg:h-[calc(100svh-10.5rem)]")}
+        {creditos}
         {aviso}
       </div>
-      <div className="space-y-4">
+      <div className="space-y-5">
+        {aberta && parecidas.length > 0 && (
+          <section id="semelhantes" aria-labelledby="titulo-semelhantes">
+            <h2 id="titulo-semelhantes" className="text-lg">Escolas com nota parecida</h2>
+            <p className="text-sm">Da menor para a maior nota, entre as {TOTAL_COM_NOTA} avaliadas. Toque para ver no mapa.</p>
+            <ol className="papel mt-2 overflow-hidden">
+              {parecidas.map(({ escola, posicao }) => {
+                const esta = escola.id === aberta.id;
+                return (
+                  <li key={escola.id} className="border-b border-ink/25 last:border-0">
+                    <button type="button" aria-current={esta || undefined} onClick={() => mostrarDaLista(escola)} className="flex min-h-13 w-full items-center gap-2.5 px-3 py-1.5 text-left -outline-offset-3 hover:bg-nu aria-[current=true]:bg-sol">
+                      <span className="w-10 shrink-0 text-sm font-bold tabular-nums">{posicao}ª</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block leading-snug font-bold">{escola.nome}</span>
+                        <span className="block text-sm">{esta ? "Escola selecionada" : escola.bairro ?? "Bairro não informado"}</span>
+                      </span>
+                      <Nota escola={escola} className="h-9 min-w-13 text-base" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        )}
+        <a href={caminho("entenda/")} className={buttonVariants({ variant: "secondary", className: "w-full" })}><CircleHelp aria-hidden="true" />O que significam as bolinhas?</a>
         {chave}
         <section aria-labelledby="legenda-escolas">
           <h2 id="legenda-escolas" className="text-lg">Cor da escola: nota do ISVE</h2>
@@ -189,6 +227,22 @@ export function Mapa({ destaque }: Props) {
         </section>
         <p>Prefere ler em lista? <a className="link" href={caminho("escolas/")}>Veja todas as escolas</a>.</p>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Recorte no canto do mapa, onde o polegar costuma ficar. Ele está fora do Leaflet,
+ * então arrastar ali rola a página em vez de mover o mapa.
+ */
+function Vinco() {
+  return (
+    <div className="pointer-events-none absolute -right-px -bottom-px z-[900] h-36 w-32 lg:hidden" aria-hidden="true" data-vinco>
+      <svg viewBox="0 0 128 144" className="size-full">
+        <path d="M128 0C126 34 98 30 70 58C42 86 40 142 0 144H128Z" className="pointer-events-auto fill-papel" />
+        <path d="M127 0C125 34 98 30 70 58C42 86 40 141 0 143" className="fill-none stroke-ink" strokeWidth="2" />
+      </svg>
+      <span className="absolute right-2 bottom-3 flex flex-col items-center text-xs leading-tight font-bold"><ChevronsDown className="size-6" />Role aqui</span>
     </div>
   );
 }

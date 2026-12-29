@@ -1,9 +1,10 @@
-/** Menu do site. O cabeçalho, a barra do celular e o rodapé leem daqui. */
+/** Menu do site: todas as seções, sem submenu. O cabeçalho e o rodapé leem daqui; os ícones ficam em Base.astro. */
 export const PAGINAS = [
-  { rota: "mapa/", nome: "Mapa" },
+  { rota: "", nome: "Mapa" },
+  { rota: "entenda/", nome: "Entenda" },
   { rota: "escolas/", nome: "Escolas" },
   { rota: "numeros/", nome: "Números" },
-  { rota: "metodologia/", nome: "Metodologia" },
+  { rota: "metodologia/", nome: "Método" },
   { rota: "sobre/", nome: "Sobre" },
 ] as const;
 
