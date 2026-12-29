@@ -16,12 +16,12 @@
     "teste": "node scripts/testar-site.mjs"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.10",
+    "@astrojs/react": "^7.1.11",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/archivo": "^6.0.1",
     "@fontsource/londrina-solid": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^5.15.9",
+    "astro": "^7.5.4",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",

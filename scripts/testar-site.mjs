@@ -5,6 +5,7 @@
 //
 // Usa o Chrome instalado no computador. Em cada página e largura de tela,
 // verifica rolagem lateral, erros no console e as regras WCAG 2.2 A e AA do axe.
+import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { AxeBuilder } from "@axe-core/playwright";
@@ -37,6 +38,20 @@ for (const f of htmls) {
 
 const servidor = await preview({ root: ".", logLevel: "error", server: { port: 4329 } });
 const raiz = `http://localhost:${servidor.port}${base}/`;
+// o mesmo comando do "npm run dev", em processo próprio: dentro deste, o NODE_ENV do preview esconderia falhas
+// se já houver um "npm run dev" aberto, o Astro responde com o endereço dele, e o teste usa esse
+const { NODE_ENV, FORCE_COLOR, ...ambiente } = process.env;
+const astro = JSON.parse(readFileSync("node_modules/astro/package.json", "utf8")).bin.astro;
+const desenvolvimento = spawn(process.execPath, [join("node_modules/astro", astro), "dev", "--port", "4328"], { env: { ...ambiente, NO_COLOR: "1" } });
+process.on("exit", () => desenvolvimento.kill());
+let saidaDev = "";
+const enderecoDev = new Promise((ok, falha) => {
+  const le = (d) => { saidaDev += d; const m = saidaDev.match(/http:\/\/localhost:\d+/); if (m) ok(m[0]); };
+  desenvolvimento.stdout.on("data", le);
+  desenvolvimento.stderr.on("data", le);
+  desenvolvimento.on("exit", () => falha(new Error(`o "npm run dev" não abriu: ${saidaDev.slice(-300)}`)));
+});
+enderecoDev.catch(() => {});
 const navegador = await chromium.launch({ channel: "chrome" });
 
 const ROTAS = { inicio: "", mapa: "mapa/", escolas: "escolas/", escola: "escolas/emef-tiradentes/", "sem-dados": "escolas/emeif-gabriel-soares/", "ruas-divergentes": "escolas/cm-ana-paula/", numeros: "numeros/", metodologia: "metodologia/", sobre: "sobre/", erro: "404.html" };
@@ -122,6 +137,18 @@ const usos = [
     await p.getByRole("heading", { name: "EMEF Liliosa Barreto" }).waitFor();
     await p.context().close();
   },
+  // o "npm run dev" monta a página por outro caminho e pode falhar com o site compilado em ordem
+  async function mapaEmDesenvolvimento() {
+    const p = await abrir("", 1280);
+    for (const rota of ["mapa/", "escolas/emef-tiradentes/"]) {
+      const ruas = p.waitForResponse((r) => r.url().endsWith("dados/vias.json"), { timeout: 30000 });
+      ruas.catch(() => {});
+      await p.goto(`${await enderecoDev}${base}/${rota}`);
+      await p.locator(".leaflet-container canvas").waitFor({ timeout: 30000 });
+      espera((await ruas).ok(), `as ruas não carregaram em desenvolvimento: ${rota}`);
+    }
+    await p.context().close();
+  },
 ];
 
 const tarefas = [
@@ -132,6 +159,7 @@ const total = tarefas.length;
 await Promise.all(Array.from({ length: 4 }, async () => { while (tarefas.length) await tarefas.shift()(); }));
 await navegador.close();
 await servidor.stop();
+desenvolvimento.kill();
 
 console.log(`${htmls.length} páginas, ${links} links internos, ${total} verificações no navegador.`);
 if (problemas.length) {

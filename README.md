@@ -26,10 +26,16 @@ Para ver no celular, com os dois aparelhos na mesma rede Wi-Fi, rode `npm run de
 | `npm run dev` | Abre o site em modo de desenvolvimento |
 | `npm run build` | Confere os tipos e gera o site final em `dist/` |
 | `npm run preview` | Abre o site gerado pelo `build` |
-| `npm run teste` | Testa o site gerado: links, celular, erros e acessibilidade |
+| `npm run teste` | Testa o site gerado (links, celular, erros e acessibilidade) e o mapa em modo de desenvolvimento |
 | `npm run dados` | Refaz os arquivos do site a partir das bases em `public/dados/` |
 
 O `npm run teste` usa o Google Chrome instalado no computador e precisa de internet para o fundo do mapa. Rode `npm run build` antes. Com `npm run teste -- --fotos`, ele também salva as telas na pasta `capturas/`.
+
+### Atualizar os pacotes
+
+Use `npm update`. Não use `npm audit fix --force`: ele pode trocar o Astro 7 por uma versão antiga, incompatível com os outros pacotes, e o mapa deixa de abrir. Depois de atualizar, rode `npm run build` e `npm run teste`.
+
+Se o mapa não abrir no `npm run dev`, pare o servidor, rode `npm ci` para voltar às versões do projeto e inicie de novo.
 
 ## Publicação no GitHub Pages
 
