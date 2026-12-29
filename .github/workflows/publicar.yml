@@ -1,0 +1,55 @@
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # confere se o site compila antes de juntar a mudança, sem publicar
+  pull_request:
+    branches: [main]
+  # botão "Run workflow" na aba Actions
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: pages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v6
+        # exige o Pages ligado em Settings > Pages > Source: GitHub Actions
+      - run: npm ci
+      - run: npm run build
+        # em pull request estas variáveis ficam vazias e vale o padrão do astro.config.mjs
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    needs: compilar
+    runs-on: ubuntu-latest
+    # duas publicações nunca rodam juntas; a que começou termina
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - id: publicacao
+        uses: actions/deploy-pages@v5

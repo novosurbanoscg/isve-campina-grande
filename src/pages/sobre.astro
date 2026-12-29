@@ -1,0 +1,37 @@
+---
+import Base from "@/layouts/Base.astro";
+import Cabeca from "@/components/Cabeca.astro";
+import { caminho } from "@/lib/caminho";
+import { REPOSITORIO } from "@/lib/navegacao";
+---
+<Base titulo="Sobre" descricao="Quem faz o ISVE, quem apoia e como o site foi pensado para ser acessível.">
+  <Cabeca titulo="Sobre o projeto">
+    <p>O ISVE mostra onde a segurança no trânsito em volta das escolas mais precisa de cuidado, para proteger crianças e adolescentes nos caminhos de todo dia.</p>
+  </Cabeca>
+  <div class="miolo space-y-12 pt-8 text-lg">
+    <section class="prosa" aria-labelledby="quem">
+      <h2 id="quem" class="text-2xl sm:text-3xl">Quem faz</h2>
+      <p>O projeto é uma produção do <strong>Coletivo Novos Urbanos</strong>, com coordenação técnica de <strong>Filipe Santiago Luna</strong>.</p>
+      <p>Ele foi viabilizado por um edital da <strong>União dos Ciclistas do Brasil (UCB)</strong> voltado à incidência política pela aprovação do <strong>Projeto de Lei das Velocidades Seguras (PL 2789/2023)</strong>.</p>
+      <p>A iniciativa integra um esforço mais amplo da sociedade civil por políticas públicas de segurança viária no Brasil, liderado pela <strong>Fundação Thiago de Moraes Gonzaga</strong>, pela <strong>UCB</strong> e pela <strong>Ciclocidade</strong>.</p>
+    </section>
+    <section class="prosa" aria-labelledby="parceria">
+      <h2 id="parceria" class="text-2xl sm:text-3xl">Parceria nos dados</h2>
+      <p>A <strong>Secretaria Municipal de Educação</strong> e a <strong>Superintendência de Trânsito e Transportes Públicos (STTP)</strong> de Campina Grande forneceram as bases usadas na análise. Agradecemos às duas pela confiança.</p>
+    </section>
+    <section class="prosa" aria-labelledby="acessibilidade">
+      <h2 id="acessibilidade" class="text-2xl sm:text-3xl">Acessibilidade</h2>
+      <p>O site segue como referência as diretrizes WCAG 2.2, nível AA:</p>
+      <ul>
+        <li>funciona só com o teclado e foi estruturado para leitores de tela;</li>
+        <li>aceita zoom e aumento de letra;</li>
+        <li>nenhuma informação depende só da cor;</li>
+        <li>todas as escolas do mapa também estão <a class="link" href={caminho("escolas/")}>em uma lista</a>.</li>
+      </ul>
+    </section>
+    <section class="prosa" aria-labelledby="aberto">
+      <h2 id="aberto" class="text-2xl sm:text-3xl">Código e dados abertos</h2>
+      <p>O <a class="link" href={REPOSITORIO}>código do site está no GitHub</a> e as bases podem ser <a class="link" href={caminho("numeros/#t4")}>baixadas aqui</a>.</p>
+    </section>
+  </div>
+</Base>

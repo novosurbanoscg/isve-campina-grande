@@ -1,0 +1,13 @@
+---
+import Base from "@/layouts/Base.astro";
+import { Mapa } from "@/components/Mapa";
+import { caminho } from "@/lib/caminho";
+---
+<Base titulo="Mapa" descricao="Mapa das escolas municipais de Campina Grande com a nota de segurança viária e os sinistros de cada rua.">
+  <div class="miolo py-6">
+    <h1 class="mb-4 text-3xl sm:text-4xl">Mapa das escolas</h1>
+    <Mapa client:only="react">
+      <p slot="fallback" class="papel p-6">Carregando o mapa. Se ele não abrir, <a class="link" href={caminho("escolas/")}>veja a lista de escolas</a>.</p>
+    </Mapa>
+  </div>
+</Base>

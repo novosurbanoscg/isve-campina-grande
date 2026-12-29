@@ -1,0 +1,5368 @@
+[
+ {
+  "id": "casa-da-crianca-dr-joao-moura",
+  "nome": "Casa da Crianca Dr. Joao Moura",
+  "tipo": "CC",
+  "tipoNome": "Casa da criança",
+  "bairro": "São José",
+  "endereco": "Rua Joao Moura 487",
+  "lat": -7.225303,
+  "lng": -35.888636,
+  "alunos": 229,
+  "isve": 40,
+  "prioridade": 52.9,
+  "sinistros": 24,
+  "vias": 7,
+  "metrosDeVia": 1147,
+  "parcelas": {
+   "sinistros": 0.5687580068552543,
+   "hierarquia": 0.5,
+   "rede": 0.8909837220963435,
+   "alunos": 0.7637275180807654
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Doutor Joao Moura",
+    "sinistros": 15
+   },
+   {
+    "nome": "Jose do Patrocinio",
+    "sinistros": 4
+   },
+   {
+    "nome": "Major Belmiro",
+    "sinistros": 2
+   },
+   {
+    "nome": "Olegario de Azevedo",
+    "sinistros": 2
+   },
+   {
+    "nome": "Paulino Rapouso",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "clinica-escola-do-autismo-afeto",
+  "nome": "Clinica Escola do Autismo - Afeto",
+  "tipo": "CE",
+  "tipoNome": "Clínica-escola",
+  "bairro": "Lauritzen",
+  "endereco": "Rua Antônio Campos 252",
+  "lat": -7.212779,
+  "lng": -35.881035,
+  "alunos": 42,
+  "isve": 54.9,
+  "prioridade": 34.4,
+  "sinistros": 12,
+  "vias": 6,
+  "metrosDeVia": 1371,
+  "parcelas": {
+   "sinistros": 0.4532127250650379,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9135795758172719,
+   "alunos": 0.528225475610529
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Estelita Cruz",
+    "sinistros": 11
+   },
+   {
+    "nome": "Antonio Campos",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-alcide-cartaxo-loureiro",
+  "nome": "CM Alcide Cartaxo Loureiro",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": null,
+  "endereco": "Rua Geralda de Fatima Maia Paiva, s/n",
+  "lat": -7.253536,
+  "lng": -35.925539,
+  "alunos": 240,
+  "isve": 60.8,
+  "prioridade": 34.7,
+  "sinistros": 6,
+  "vias": 12,
+  "metrosDeVia": 1936,
+  "parcelas": {
+   "sinistros": 0.34383183387990046,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9571721260601257,
+   "alunos": 0.7702885727169104
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Carmelita Silva Araujo",
+    "sinistros": 4
+   },
+   {
+    "nome": "Alice Araújo Cruz",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "cm-amenaide-santos",
+  "nome": "CM Amenaide Santos",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Santa Rosa",
+  "endereco": "Rua Presidente Costa e Silva, s/n",
+  "lat": -7.234086,
+  "lng": -35.903005,
+  "alunos": 98,
+  "isve": 31.2,
+  "prioridade": 56.6,
+  "sinistros": 78,
+  "vias": 7,
+  "metrosDeVia": 1742,
+  "parcelas": {
+   "sinistros": 0.7720578819559997,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9438165440135187,
+   "alunos": 0.6453417243600031
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Costa e Silva",
+    "sinistros": 32
+   },
+   {
+    "nome": "Rua do Sol",
+    "sinistros": 25
+   },
+   {
+    "nome": "Damasco",
+    "sinistros": 19
+   },
+   {
+    "nome": "Ana Almeida de Castro",
+    "sinistros": 1
+   },
+   {
+    "nome": "Yoyo Cavalcante",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-ana-paula",
+  "nome": "CM Ana Paula",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Estação Velha",
+  "endereco": "Rua Severino Rodrigues de Albuquerque 175",
+  "lat": -7.23512,
+  "lng": -35.887935,
+  "alunos": 107,
+  "isve": 15.3,
+  "prioridade": 70.2,
+  "sinistros": 110,
+  "vias": 10,
+  "metrosDeVia": 1541,
+  "parcelas": {
+   "sinistros": 0.8321485997779067,
+   "hierarquia": 0.8333333333333334,
+   "rede": 0.9283140784074243,
+   "alunos": 0.657561660704815
+  },
+  "semDados": false,
+  "ruasConferem": false,
+  "ruas": [
+   {
+    "nome": "Avenida Assis Chateubriand",
+    "sinistros": 175
+   },
+   {
+    "nome": "Pedro Leal",
+    "sinistros": 40
+   },
+   {
+    "nome": "Odon Bezerra",
+    "sinistros": 38
+   },
+   {
+    "nome": "Maria da Guia Muniz de Albuquerque",
+    "sinistros": 28
+   },
+   {
+    "nome": "Avenida Prefeito Severino Cabral",
+    "sinistros": 3
+   },
+   {
+    "nome": "Maria de Souza Ribeiro",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-anita-cabral",
+  "nome": "CM Anita Cabral",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Malvinas",
+  "endereco": "Rua Xique Xique, s/n",
+  "lat": -7.245826,
+  "lng": -35.92251,
+  "alunos": null,
+  "isve": 48.4,
+  "prioridade": 25.8,
+  "sinistros": 15,
+  "vias": 12,
+  "metrosDeVia": 1500,
+  "parcelas": {
+   "sinistros": 0.48990148153820845,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9248780296838288,
+   "alunos": 0
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Jamila Abraao Jorge",
+    "sinistros": 8
+   },
+   {
+    "nome": "Rua Jaboticabeiras",
+    "sinistros": 3
+   },
+   {
+    "nome": "Xique-xique",
+    "sinistros": 2
+   },
+   {
+    "nome": "Quixabeiras",
+    "sinistros": 1
+   },
+   {
+    "nome": "Dos Pereiras",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-aurea-moura-ribeiro",
+  "nome": "CM Aurea Moura Ribeiro",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Cidades",
+  "endereco": "Rua Goiana 270",
+  "lat": -7.274688,
+  "lng": -35.931571,
+  "alunos": 163,
+  "isve": 74.3,
+  "prioridade": 22.1,
+  "sinistros": 1,
+  "vias": 10,
+  "metrosDeVia": 1794,
+  "parcelas": {
+   "sinistros": 0.12247537038455211,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9475242471558193,
+   "alunos": 0.716228673435223
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Palmares",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-beatriz-hamand-gomes",
+  "nome": "CM Beatriz Hamand Gomes",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Jeremias",
+  "endereco": "Rua Antônio Soares Silva, s/n",
+  "lat": -7.205611,
+  "lng": -35.902834,
+  "alunos": 82,
+  "isve": 32.7,
+  "prioridade": 54.6,
+  "sinistros": 48,
+  "vias": 10,
+  "metrosDeVia": 1282,
+  "parcelas": {
+   "sinistros": 0.6876636677598009,
+   "hierarquia": 0.5,
+   "rede": 0.9050894432454257,
+   "alunos": 0.6205849489266175
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Vinte e Sete de Julho",
+    "sinistros": 28
+   },
+   {
+    "nome": "Olegario Maciel",
+    "sinistros": 9
+   },
+   {
+    "nome": "Alcides Carneiro",
+    "sinistros": 7
+   },
+   {
+    "nome": "Sao Lucas",
+    "sinistros": 3
+   },
+   {
+    "nome": "Leniel Sucupira M Deajmeira",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-bercario-maria-amelia",
+  "nome": "CM Bercario Maria Amelia",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Malvinas",
+  "endereco": "Rua dos Pau D'arcos, s/n",
+  "lat": -7.24104,
+  "lng": -35.926371,
+  "alunos": 116,
+  "isve": 48.2,
+  "prioridade": 43.2,
+  "sinistros": 15,
+  "vias": 14,
+  "metrosDeVia": 1631,
+  "parcelas": {
+   "sinistros": 0.48990148153820845,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9355160020718557,
+   "alunos": 0.6688029124408216
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Rua Dasumburanas",
+    "sinistros": 13
+   },
+   {
+    "nome": "Poeta Manoel Camilo dos Santos",
+    "sinistros": 1
+   },
+   {
+    "nome": "Dos Avelozes",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-carla-medeiros",
+  "nome": "CM Carla Medeiros",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Malvinas",
+  "endereco": "Rua Joao Amaro de Lima",
+  "lat": -7.228555,
+  "lng": -35.929727,
+  "alunos": 193,
+  "isve": 54.3,
+  "prioridade": 39.7,
+  "sinistros": 12,
+  "vias": 16,
+  "metrosDeVia": 1885,
+  "parcelas": {
+   "sinistros": 0.4532127250650379,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9537915891599565,
+   "alunos": 0.7398215452322244
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Caico",
+    "sinistros": 7
+   },
+   {
+    "nome": "Dr. Paulo Acacio Galvao",
+    "sinistros": 4
+   },
+   {
+    "nome": "Joao Amaro de Lima",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-celia-marcia-santos-cirne",
+  "nome": "CM Celia Marcia Santos Cirne",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "José Pinheiro",
+  "endereco": "Rua Tome de Souza, s/n",
+  "lat": -7.221393,
+  "lng": -35.869403,
+  "alunos": 196,
+  "isve": 35.2,
+  "prioridade": 56.4,
+  "sinistros": 36,
+  "vias": 10,
+  "metrosDeVia": 1596,
+  "parcelas": {
+   "sinistros": 0.6380297304564572,
+   "hierarquia": 0.5,
+   "rede": 0.9327873299078855,
+   "alunos": 0.7419766873652075
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Goncalves Dias",
+    "sinistros": 13
+   },
+   {
+    "nome": "Sargento Edson Sales",
+    "sinistros": 7
+   },
+   {
+    "nome": "Joana D'arc Ferreira de Arruda",
+    "sinistros": 6
+   },
+   {
+    "nome": "Josino Agra",
+    "sinistros": 4
+   },
+   {
+    "nome": "Mamede Moisés Raia",
+    "sinistros": 3
+   },
+   {
+    "nome": "Tome de Souza",
+    "sinistros": 2
+   },
+   {
+    "nome": "Sindolf Montenegro",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-cotinha-carvalho",
+  "nome": "CM Cotinha Carvalho",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Pedregal",
+  "endereco": "Rua Sao Pedro, s/n",
+  "lat": -7.221672,
+  "lng": -35.908763,
+  "alunos": 74,
+  "isve": 58.5,
+  "prioridade": 33.4,
+  "sinistros": 5,
+  "vias": 17,
+  "metrosDeVia": 1793,
+  "parcelas": {
+   "sinistros": 0.31659423970600165,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9474742597518344,
+   "alunos": 0.6063509364204571
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Abel Costa",
+    "sinistros": 4
+   },
+   {
+    "nome": "Sao Pedro",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-elza-almeida",
+  "nome": "CM Elza Almeida",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Monte Castelo",
+  "endereco": "Rua Hortênsio Ribeiro, s/n",
+  "lat": -7.218781,
+  "lng": -35.865736,
+  "alunos": 134,
+  "isve": 48.7,
+  "prioridade": 43.3,
+  "sinistros": 10,
+  "vias": 7,
+  "metrosDeVia": 1143,
+  "parcelas": {
+   "sinistros": 0.42369516881263364,
+   "hierarquia": 0.5,
+   "rede": 0.890515096625686,
+   "alunos": 0.6889000912314331
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Chile",
+    "sinistros": 6
+   },
+   {
+    "nome": "Paraná",
+    "sinistros": 2
+   },
+   {
+    "nome": "Rua Deputado José Galdêncio",
+    "sinistros": 1
+   },
+   {
+    "nome": "Mato Grosso",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-felix-araujo",
+  "nome": "CM Felix Araujo",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Bodocongó",
+  "endereco": "Avenida Portugal, s/n",
+  "lat": -7.21425,
+  "lng": -35.923684,
+  "alunos": 170,
+  "isve": 44.4,
+  "prioridade": 47.9,
+  "sinistros": 10,
+  "vias": 6,
+  "metrosDeVia": 1233,
+  "parcelas": {
+   "sinistros": 0.42369516881263364,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.9001820662113815,
+   "alunos": 0.7220986903171255
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Portugal",
+    "sinistros": 7
+   },
+   {
+    "nome": "Joao Rodrigues",
+    "sinistros": 2
+   },
+   {
+    "nome": "Luiz Motta",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-folclorista-lenira-rita-gomes",
+  "nome": "CM Folclorista Lenira Rita Gomes",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Aluízio Campos",
+  "endereco": "Rua Jose Cursino de Siqueira 3",
+  "lat": -7.296279,
+  "lng": -35.879914,
+  "alunos": 252,
+  "isve": 55.6,
+  "prioridade": 39.4,
+  "sinistros": 7,
+  "vias": 12,
+  "metrosDeVia": 1611,
+  "parcelas": {
+   "sinistros": 0.3674261111536563,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9339640426828034,
+   "alunos": 0.7771129438781325
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Padeiro Antonio Alves de Melo",
+    "sinistros": 3
+   },
+   {
+    "nome": "Jaime Rodrigues de Melo",
+    "sinistros": 2
+   },
+   {
+    "nome": "Geraldo Nogueira",
+    "sinistros": 1
+   },
+   {
+    "nome": "Rita Lima de Queiroz",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-galba-farias-pimentel",
+  "nome": "CM Galba Farias Pimentel",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Jardim Continental",
+  "endereco": "Rua Luis Leopoldino de Albuquerque 395",
+  "lat": -7.193272,
+  "lng": -35.891438,
+  "alunos": 144,
+  "isve": 62.8,
+  "prioridade": 31.6,
+  "sinistros": 4,
+  "vias": 3,
+  "metrosDeVia": 516,
+  "parcelas": {
+   "sinistros": 0.2843790034276272,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.7902124239386191,
+   "alunos": 0.6989358362263903
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Antonio Alves de Lima",
+    "sinistros": 4
+   }
+  ]
+ },
+ {
+  "id": "cm-galdina-barbosa-silveira",
+  "nome": "CM Galdina Barbosa Silveira",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Cuités",
+  "endereco": "Rua Mônaco, s/n",
+  "lat": -7.186213,
+  "lng": -35.905604,
+  "alunos": 152,
+  "isve": 74.8,
+  "prioridade": 21.5,
+  "sinistros": 1,
+  "vias": 7,
+  "metrosDeVia": 1342,
+  "parcelas": {
+   "sinistros": 0.12247537038455211,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9108807820090172,
+   "alunos": 0.7064780872651797
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Rua Bruxelas",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-isabele-barbosa-da-silva",
+  "nome": "CM Isabele Barbosa da Silva",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Pedregal",
+  "endereco": "Rua Epitacio Pessoa Cavalcanti 635",
+  "lat": -7.222546,
+  "lng": -35.904238,
+  "alunos": 116,
+  "isve": 48.7,
+  "prioridade": 42.8,
+  "sinistros": 14,
+  "vias": 16,
+  "metrosDeVia": 1835,
+  "parcelas": {
+   "sinistros": 0.47849787274907674,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9503923921356202,
+   "alunos": 0.6688029124408216
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Carlos Francisco Medeiros de Almeida",
+    "sinistros": 9
+   },
+   {
+    "nome": "Marechal Deodoro da Fonseca",
+    "sinistros": 4
+   },
+   {
+    "nome": "Deputado Raimundo Asfora",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-izaura-gomes-de-farias",
+  "nome": "CM Izaura Gomes de Farias",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "São José",
+  "endereco": "Rua Dom Pedro I, s/n",
+  "lat": -7.228353,
+  "lng": -35.894082,
+  "alunos": 152,
+  "isve": 10.6,
+  "prioridade": 76.3,
+  "sinistros": 286,
+  "vias": 3,
+  "metrosDeVia": 819,
+  "parcelas": {
+   "sinistros": 1,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.848433759757785,
+   "alunos": 0.7064780872651797
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Almirante Barroso",
+    "sinistros": 122
+   },
+   {
+    "nome": "Almeida Barreto",
+    "sinistros": 118
+   },
+   {
+    "nome": "Dom Pedro I",
+    "sinistros": 46
+   }
+  ]
+ },
+ {
+  "id": "cm-karine-da-silva",
+  "nome": "CM Karine da Silva",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Distrito de São José da Mata",
+  "endereco": "Rua Joao Miguel Leao 650",
+  "lat": -7.184755,
+  "lng": -35.986556,
+  "alunos": 110,
+  "isve": 79.7,
+  "prioridade": 16.8,
+  "sinistros": 0,
+  "vias": 2,
+  "metrosDeVia": 534,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.7945664111359272,
+   "alunos": 0.6614095910798485
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "cm-lenise-medeiros",
+  "nome": "CM Lenise Medeiros",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Malvinas",
+  "endereco": "Rua Caico C/n",
+  "lat": -7.23276,
+  "lng": -35.926935,
+  "alunos": 53,
+  "isve": 38.1,
+  "prioridade": 48.3,
+  "sinistros": 40,
+  "vias": 11,
+  "metrosDeVia": 1813,
+  "parcelas": {
+   "sinistros": 0.6561681661200994,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9488771186285895,
+   "alunos": 0.5602156041651303
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Plinio Lemos",
+    "sinistros": 23
+   },
+   {
+    "nome": "Jose Moises Medeiros Neto",
+    "sinistros": 9
+   },
+   {
+    "nome": "Caico",
+    "sinistros": 7
+   },
+   {
+    "nome": "Dr. Jose Medeiros Neto",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-lourdes-ribeiro",
+  "nome": "CM Lourdes Ribeiro",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Cruzeiro",
+  "endereco": "Rua Jose Goncalves Lucena, s/n",
+  "lat": -7.248729,
+  "lng": -35.900317,
+  "alunos": 103,
+  "isve": 41.5,
+  "prioridade": 48.3,
+  "sinistros": 30,
+  "vias": 12,
+  "metrosDeVia": 1426,
+  "parcelas": {
+   "sinistros": 0.606767028072414,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9185357013384233,
+   "alunos": 0.6522613836429121
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Jose Goncalves de Lucena",
+    "sinistros": 21
+   },
+   {
+    "nome": "Francisco Ernesto do Rego",
+    "sinistros": 4
+   },
+   {
+    "nome": "Augusto Borborema",
+    "sinistros": 3
+   },
+   {
+    "nome": "Ana Vilar",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "cm-maria-alvina-da-silva",
+  "nome": "CM Maria Alvina da Silva",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Serrotão",
+  "endereco": "Rua Jose Moises de Medeiros Neto 1",
+  "lat": -7.232961,
+  "lng": -35.934991,
+  "alunos": 207,
+  "isve": 57,
+  "prioridade": 37.6,
+  "sinistros": 9,
+  "vias": 10,
+  "metrosDeVia": 2034,
+  "parcelas": {
+   "sinistros": 0.4068543738121793,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9634014375344369,
+   "alunos": 0.749607440182597
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Jose Moises Medeiros Neto",
+    "sinistros": 9
+   }
+  ]
+ },
+ {
+  "id": "cm-maria-ceci",
+  "nome": "CM Maria Ceci",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Alto Branco",
+  "endereco": "Rua General Newton Estilac Leal, s/n",
+  "lat": -7.207361,
+  "lng": -35.88609,
+  "alunos": 170,
+  "isve": 52.9,
+  "prioridade": 40.5,
+  "sinistros": 9,
+  "vias": 11,
+  "metrosDeVia": 1903,
+  "parcelas": {
+   "sinistros": 0.4068543738121793,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9549609575051031,
+   "alunos": 0.7220986903171255
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Ademar Maia Paiva",
+    "sinistros": 4
+   },
+   {
+    "nome": "Franklin Araujo",
+    "sinistros": 3
+   },
+   {
+    "nome": "Rua Adauto Travassos de Moura",
+    "sinistros": 1
+   },
+   {
+    "nome": "Severino Veronica",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-maria-de-lourdes-cavalcante",
+  "nome": "CM Maria de Lourdes Cavalcante",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Cidades",
+  "endereco": "Rua Ivaldo Barbosa Pessoa, s/n",
+  "lat": -7.269031,
+  "lng": -35.922389,
+  "alunos": 212,
+  "isve": 81.6,
+  "prioridade": 16.1,
+  "sinistros": 0,
+  "vias": 11,
+  "metrosDeVia": 1771,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9459021756081549,
+   "alunos": 0.7529434800085482
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "cm-maria-emilia-cordeiro-pedrosa",
+  "nome": "CM Maria Emilia Cordeiro Pedrosa",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Araxá",
+  "endereco": "Eixo das Naçoes, s/n",
+  "lat": -7.203567,
+  "lng": -35.905799,
+  "alunos": 125,
+  "isve": 52.5,
+  "prioridade": 39.9,
+  "sinistros": 10,
+  "vias": 7,
+  "metrosDeVia": 1376,
+  "parcelas": {
+   "sinistros": 0.42369516881263364,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9139934157668158,
+   "alunos": 0.6792106859262302
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Alcides Carneiro",
+    "sinistros": 7
+   },
+   {
+    "nome": "Claudino César de Castro",
+    "sinistros": 2
+   },
+   {
+    "nome": "Rua José Antônio de Moura",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-maria-salete-gomes-pinheiro",
+  "nome": "CM Maria Salete Gomes Pinheiro",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Distrito de São José da Mata",
+  "endereco": "Rodovia Antonio Verissimo de Souza, s/n",
+  "lat": -7.172997,
+  "lng": -35.980019,
+  "alunos": 146,
+  "isve": 83.5,
+  "prioridade": 14,
+  "sinistros": 0,
+  "vias": 7,
+  "metrosDeVia": 663,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.821809500036871,
+   "alunos": 0.7008597111476454
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "cm-maria-tereza-nepomuceno",
+  "nome": "CM Maria Tereza Nepomuceno",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Monte Santo",
+  "endereco": "Rua Joao Suassuna, s/n",
+  "lat": -7.211775,
+  "lng": -35.898225,
+  "alunos": 107,
+  "isve": 31.1,
+  "prioridade": 57.1,
+  "sinistros": 55,
+  "vias": 10,
+  "metrosDeVia": 1371,
+  "parcelas": {
+   "sinistros": 0.7112579450335569,
+   "hierarquia": 0.5,
+   "rede": 0.9135192895401393,
+   "alunos": 0.657561660704815
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Joao Suassuna",
+    "sinistros": 39
+   },
+   {
+    "nome": "Olegario Maciel",
+    "sinistros": 9
+   },
+   {
+    "nome": "Jose Augusto Trindade",
+    "sinistros": 3
+   },
+   {
+    "nome": "Francisco Rosa de Farias",
+    "sinistros": 2
+   },
+   {
+    "nome": "Probo Camara",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "cm-marines-almeida-da-silva",
+  "nome": "CM Marines Almeida da Silva",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Cruzeiro",
+  "endereco": "Rua Flavio Antonio Agra Ramos, s/n",
+  "lat": -7.253491,
+  "lng": -35.90541,
+  "alunos": 219,
+  "isve": 62.8,
+  "prioridade": 32.7,
+  "sinistros": 5,
+  "vias": 12,
+  "metrosDeVia": 1656,
+  "parcelas": {
+   "sinistros": 0.31659423970600165,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9374076581205258,
+   "alunos": 0.7574846826283966
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Francisco Alves",
+    "sinistros": 3
+   },
+   {
+    "nome": "Antonio Cirilo Gomes",
+    "sinistros": 1
+   },
+   {
+    "nome": "Joao Goncalves Lucena",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-nenzinha-cunha-lima",
+  "nome": "CM Nenzinha Cunha Lima",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Presidente Médici",
+  "endereco": "Rua Dr. Paulo Roberto Mayer, s/n",
+  "lat": -7.253544,
+  "lng": -35.911227,
+  "alunos": 116,
+  "isve": 64.5,
+  "prioridade": 29.6,
+  "sinistros": 4,
+  "vias": 11,
+  "metrosDeVia": 1833,
+  "parcelas": {
+   "sinistros": 0.2843790034276272,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9502307436589633,
+   "alunos": 0.6688029124408216
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Francisco Alves",
+    "sinistros": 3
+   },
+   {
+    "nome": "Joao da Cunha Lima",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-nila-dunda",
+  "nome": "CM Nila Dunda",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Distrito de Galante",
+  "endereco": "Rua da Cha, s/n",
+  "lat": -7.305702,
+  "lng": -35.787146,
+  "alunos": 130,
+  "isve": 78,
+  "prioridade": 18.6,
+  "sinistros": 0,
+  "vias": 13,
+  "metrosDeVia": 1374,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9138575624326297,
+   "alunos": 0.6846759931751839
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "cm-passinha-agra",
+  "nome": "CM Passinha Agra",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "São Januário",
+  "endereco": "Travessa Maria Amelia Sobrinho, s/n",
+  "lat": -7.208875,
+  "lng": -35.941446,
+  "alunos": 103,
+  "isve": 41.1,
+  "prioridade": 48.6,
+  "sinistros": 16,
+  "vias": 4,
+  "metrosDeVia": 612,
+  "parcelas": {
+   "sinistros": 0.5006135254152291,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.8117188534960854,
+   "alunos": 0.6522613836429121
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Manoel Mota",
+    "sinistros": 16
+   }
+  ]
+ },
+ {
+  "id": "cm-profa-gitana-maria-figueiredo-lira",
+  "nome": "CM Profa. Gitana Maria Figueiredo Lira",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Velame",
+  "endereco": "Rua Daniel Luis Rodrigues, s/n",
+  "lat": -7.275605,
+  "lng": -35.914481,
+  "alunos": 191,
+  "isve": 85,
+  "prioridade": 13,
+  "sinistros": 0,
+  "vias": 1,
+  "metrosDeVia": 302,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.7224816342205351,
+   "alunos": 0.7383661884465904
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "cm-severino-cabral",
+  "nome": "CM Severino Cabral",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Malvinas",
+  "endereco": "Rua Jamila Abraao Jorge, s/n",
+  "lat": -7.242533,
+  "lng": -35.923252,
+  "alunos": 148,
+  "isve": 49.9,
+  "prioridade": 42.7,
+  "sinistros": 13,
+  "vias": 12,
+  "metrosDeVia": 1431,
+  "parcelas": {
+   "sinistros": 0.46630720426445266,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9189787177233172,
+   "alunos": 0.702757586962422
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Jamila Abraao Jorge",
+    "sinistros": 8
+   },
+   {
+    "nome": "Jamila Abrahao Jorge",
+    "sinistros": 4
+   },
+   {
+    "nome": "Quixabeiras",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-sinhazinha-celino",
+  "nome": "CM Sinhazinha Celino",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Acácio Figueiredo",
+  "endereco": "Rua Felizardo Sevefredo de Almeida, s/n",
+  "lat": -7.273715,
+  "lng": -35.923795,
+  "alunos": 155,
+  "isve": 51.8,
+  "prioridade": 41.2,
+  "sinistros": 10,
+  "vias": 15,
+  "metrosDeVia": 1987,
+  "parcelas": {
+   "sinistros": 0.42369516881263364,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.960450582445346,
+   "alunos": 0.7092051763117092
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Joao Viana Amorim Guedes",
+    "sinistros": 3
+   },
+   {
+    "nome": "Rua Juvino Nepomuceno",
+    "sinistros": 2
+   },
+   {
+    "nome": "Manuel Batista",
+    "sinistros": 2
+   },
+   {
+    "nome": "Vicosa",
+    "sinistros": 2
+   },
+   {
+    "nome": "Felizardo Sezefredo de Almeida",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-soraya-magnolia",
+  "nome": "CM Soraya Magnolia",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Liberdade",
+  "endereco": "Rua Pernambuco, s/n",
+  "lat": -7.233295,
+  "lng": -35.893809,
+  "alunos": 102,
+  "isve": 14.8,
+  "prioridade": 70.4,
+  "sinistros": 168,
+  "vias": 11,
+  "metrosDeVia": 1766,
+  "parcelas": {
+   "sinistros": 0.9064254501300758,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.9455184048981675,
+   "alunos": 0.6509044583718095
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Almirante Barroso",
+    "sinistros": 122
+   },
+   {
+    "nome": "Severino Pimentel",
+    "sinistros": 22
+   },
+   {
+    "nome": "Rio de Janeiro",
+    "sinistros": 9
+   },
+   {
+    "nome": "Espirito Santo",
+    "sinistros": 8
+   },
+   {
+    "nome": "Santa Filomena",
+    "sinistros": 3
+   },
+   {
+    "nome": "Gilberto Pereira",
+    "sinistros": 2
+   },
+   {
+    "nome": "Riachuelo",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "cm-teresa-gioia",
+  "nome": "CM Teresa Gioia",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Catolé",
+  "endereco": "Rua Otacilio Nepomuceno, s/n",
+  "lat": -7.233771,
+  "lng": -35.873503,
+  "alunos": 137,
+  "isve": 33.8,
+  "prioridade": 56,
+  "sinistros": 41,
+  "vias": 5,
+  "metrosDeVia": 1702,
+  "parcelas": {
+   "sinistros": 0.6604260735859022,
+   "hierarquia": 0.5,
+   "rede": 0.9408513662849383,
+   "alunos": 0.6919868236832596
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Otacílio Nepomuceno",
+    "sinistros": 29
+   },
+   {
+    "nome": "Raimundo Nonato de Araujo",
+    "sinistros": 12
+   }
+  ]
+ },
+ {
+  "id": "cm-vania-figueiredo",
+  "nome": "CM Vania Figueiredo",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Tambor",
+  "endereco": "Rua Manoel Viriato de Souza, s/n",
+  "lat": -7.254002,
+  "lng": -35.88891,
+  "alunos": 123,
+  "isve": 52.5,
+  "prioridade": 39.8,
+  "sinistros": 16,
+  "vias": 4,
+  "metrosDeVia": 1078,
+  "parcelas": {
+   "sinistros": 0.5006135254152291,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.8831888504461758,
+   "alunos": 0.676963587218988
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Sergipe",
+    "sinistros": 12
+   },
+   {
+    "nome": "Santa Catarina",
+    "sinistros": 3
+   },
+   {
+    "nome": "Manoel Viriato de Souza",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-ver-antonio-luiz-cabral",
+  "nome": "CM Ver. Antonio Luiz Cabral",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Aluízio Campos",
+  "endereco": "Rua Vereador Antonio Alves Pimentel, s/n",
+  "lat": -7.294595,
+  "lng": -35.872907,
+  "alunos": 197,
+  "isve": 71.6,
+  "prioridade": 24.7,
+  "sinistros": 1,
+  "vias": 6,
+  "metrosDeVia": 808,
+  "parcelas": {
+   "sinistros": 0.12247537038455211,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.846745484056022,
+   "alunos": 0.7426877808996879
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Rua Dona Milda Cremilda Almeida de Lucena",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-virgilia-henriques-de-oliveira-carlos",
+  "nome": "CM Virgilia Henriques de Oliveira Carlos",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Aluízio Campos",
+  "endereco": "Rua Radialista Hilton Carneiro Mota, s/n",
+  "lat": -7.288765,
+  "lng": -35.884546,
+  "alunos": 288,
+  "isve": 48.6,
+  "prioridade": 46.2,
+  "sinistros": 10,
+  "vias": 11,
+  "metrosDeVia": 1240,
+  "parcelas": {
+   "sinistros": 0.42369516881263364,
+   "hierarquia": 0.5,
+   "rede": 0.9008459044335624,
+   "alunos": 0.7957967776964321
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Ronaldo Jose da Cunha Lima",
+    "sinistros": 7
+   },
+   {
+    "nome": "José Ferreira da Silva",
+    "sinistros": 2
+   },
+   {
+    "nome": "Dr. Francisco Celestino Filho",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-vovo-adalgisa-cesar-de-almeida",
+  "nome": "CM Vovo Adalgisa Cesar de Almeida",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Serrotão",
+  "endereco": "Rua Rafaela Souza Silva 300",
+  "lat": -7.227791,
+  "lng": -35.952377,
+  "alunos": 117,
+  "isve": 71.4,
+  "prioridade": 23.9,
+  "sinistros": 1,
+  "vias": 8,
+  "metrosDeVia": 893,
+  "parcelas": {
+   "sinistros": 0.12247537038455211,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.8594184720181913,
+   "alunos": 0.6699981594256461
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Rafaela Sousa Silva",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "cm-vovo-clotilde",
+  "nome": "CM Vovo Clotilde",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Três Irmãs",
+  "endereco": "Rua Alice de Araujo Cruz",
+  "lat": -7.254948,
+  "lng": -35.925867,
+  "alunos": 191,
+  "isve": 61,
+  "prioridade": 33.9,
+  "sinistros": 6,
+  "vias": 13,
+  "metrosDeVia": 1761,
+  "parcelas": {
+   "sinistros": 0.34383183387990046,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9451941282422829,
+   "alunos": 0.7383661884465904
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Carmelita Silva Araujo",
+    "sinistros": 4
+   },
+   {
+    "nome": "Alice Araújo Cruz",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "cm-walnyza-borborema-cunha-lima",
+  "nome": "CM Walnyza Borborema Cunha Lima",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Acácio Figueiredo",
+  "endereco": "Rua Jose Toscano de Medeiros, s/n",
+  "lat": -7.268374,
+  "lng": -35.929449,
+  "alunos": 230,
+  "isve": 39.6,
+  "prioridade": 53.3,
+  "sinistros": 35,
+  "vias": 12,
+  "metrosDeVia": 1640,
+  "parcelas": {
+   "sinistros": 0.6331884794120033,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.936151740943688,
+   "alunos": 0.7643368061211031
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Tres Irmas",
+    "sinistros": 33
+   },
+   {
+    "nome": "Maria Porto de Farias",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "cm-zeferina-gaudencio",
+  "nome": "CM Zeferina Gaudencio",
+  "tipo": "CM",
+  "tipoNome": "Creche municipal",
+  "bairro": "Catolé",
+  "endereco": "Rua Joao Pequeno, s/n",
+  "lat": -7.233545,
+  "lng": -35.877493,
+  "alunos": 119,
+  "isve": 14.4,
+  "prioridade": 71.5,
+  "sinistros": 167,
+  "vias": 14,
+  "metrosDeVia": 2163,
+  "parcelas": {
+   "sinistros": 0.9053768143550064,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.9711448815554156,
+   "alunos": 0.6723585624335238
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Vigario Calixto",
+    "sinistros": 82
+   },
+   {
+    "nome": "Elpidio de Almeida",
+    "sinistros": 80
+   },
+   {
+    "nome": "Sebastiao Vieira da Silva",
+    "sinistros": 4
+   },
+   {
+    "nome": "Joao Pequeno",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emef-adv-otavio-amorim",
+  "nome": "EMEF Adv. Otavio Amorim",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Malvinas",
+  "endereco": "Rua Frei Geraldo, s/n",
+  "lat": -7.233768,
+  "lng": -35.923719,
+  "alunos": 468,
+  "isve": 43.3,
+  "prioridade": 52.8,
+  "sinistros": 25,
+  "vias": 9,
+  "metrosDeVia": 1437,
+  "parcelas": {
+   "sinistros": 0.57568809544959,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.919452622443219,
+   "alunos": 0.8637947922786546
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Plinio Lemos",
+    "sinistros": 23
+   },
+   {
+    "nome": "Dr. Jose Medeiros Neto",
+    "sinistros": 1
+   },
+   {
+    "nome": "Rua Olinda Pedro Santos",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emef-anis-timani",
+  "nome": "EMEF Anis Timani",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Acácio Figueiredo",
+  "endereco": "Rua Luis Ferreira da Silva, s/n",
+  "lat": -7.273426,
+  "lng": -35.923574,
+  "alunos": 1127,
+  "isve": 54,
+  "prioridade": 45.7,
+  "sinistros": 8,
+  "vias": 14,
+  "metrosDeVia": 1919,
+  "parcelas": {
+   "sinistros": 0.3882377386428991,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9560640561135483,
+   "alunos": 0.98704533923765
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Joao Viana Amorim Guedes",
+    "sinistros": 3
+   },
+   {
+    "nome": "Rua Juvino Nepomuceno",
+    "sinistros": 2
+   },
+   {
+    "nome": "Manuel Batista",
+    "sinistros": 2
+   },
+   {
+    "nome": "Felizardo Sezefredo de Almeida",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emef-antonio-alves-de-araujo",
+  "nome": "EMEF Antonio Alves de Araujo",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Distrito de São José da Mata",
+  "endereco": "Sitio Tambor, s/n",
+  "lat": -7.171181,
+  "lng": -35.999242,
+  "alunos": 113,
+  "isve": 84.3,
+  "prioridade": 13.1,
+  "sinistros": 0,
+  "vias": 2,
+  "metrosDeVia": 445,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.7715679039835736,
+   "alunos": 0.6651548976483284
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emef-cap-severiano-fabio-da-silva-amorim",
+  "nome": "EMEF Cap. Severiano Fabio da Silva Amorim",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Distrito de Galante",
+  "endereco": "Sitio Brito, s/n",
+  "lat": -7.284485,
+  "lng": -35.725473,
+  "alunos": 9,
+  "isve": 100,
+  "prioridade": 0,
+  "sinistros": 0,
+  "vias": 0,
+  "metrosDeVia": 0,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0,
+   "rede": 0,
+   "alunos": 0.3233766001456725
+  },
+  "semDados": true,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emef-ceai-dr-joao-pereira-de-assis",
+  "nome": "EMEF CEAI Dr. Joao Pereira de Assis",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Catolé",
+  "endereco": "Rua Manoel Alves de Oliveira, s/n",
+  "lat": -7.249527,
+  "lng": -35.88239,
+  "alunos": 411,
+  "isve": 69.8,
+  "prioridade": 27.9,
+  "sinistros": 2,
+  "vias": 12,
+  "metrosDeVia": 1949,
+  "parcelas": {
+   "sinistros": 0.19411886932144953,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9580223403248637,
+   "alunos": 0.8455965714511791
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Manoel Alves de Oliveira",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emef-dr-williams-de-souza-arruda",
+  "nome": "EMEF Dr. Williams de Souza Arruda",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Bodocongó",
+  "endereco": "Rua Doutor Paulo Acacio Galvao, s/n",
+  "lat": -7.226402,
+  "lng": -35.92896,
+  "alunos": 400,
+  "isve": 37.1,
+  "prioridade": 57.9,
+  "sinistros": 44,
+  "vias": 13,
+  "metrosDeVia": 1755,
+  "parcelas": {
+   "sinistros": 0.6726167420705262,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9447624318810142,
+   "alunos": 0.8417959769062541
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Plinio Lemos",
+    "sinistros": 23
+   },
+   {
+    "nome": "Joaquim Amorim Junior",
+    "sinistros": 9
+   },
+   {
+    "nome": "Caico",
+    "sinistros": 7
+   },
+   {
+    "nome": "Dr. Paulo Acacio Galvao",
+    "sinistros": 4
+   },
+   {
+    "nome": "Joao Amaro de Lima",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emef-escritora-lourdes-ramalho",
+  "nome": "EMEF Escritora Lourdes Ramalho",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Aluízio Campos",
+  "endereco": "Rua Desembargador Miguel Levino de Oliveira Ramos, s/n",
+  "lat": -7.28954,
+  "lng": -35.883366,
+  "alunos": 1236,
+  "isve": 52.4,
+  "prioridade": 47.6,
+  "sinistros": 7,
+  "vias": 7,
+  "metrosDeVia": 961,
+  "parcelas": {
+   "sinistros": 0.3674261111536563,
+   "hierarquia": 0.5,
+   "rede": 0.8685939335303823,
+   "alunos": 0.9999999998595593
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Ronaldo Jose da Cunha Lima",
+    "sinistros": 7
+   }
+  ]
+ },
+ {
+  "id": "emef-frei-dagoberto-stucker",
+  "nome": "EMEF Frei Dagoberto Stucker",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Alto Branco",
+  "endereco": "Rua General Newton Estilac Leal, s/n",
+  "lat": -7.207369,
+  "lng": -35.885692,
+  "alunos": 187,
+  "isve": 53.2,
+  "prioridade": 40.6,
+  "sinistros": 9,
+  "vias": 11,
+  "metrosDeVia": 1675,
+  "parcelas": {
+   "sinistros": 0.4068543738121793,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.938883842013106,
+   "alunos": 0.7354094334894834
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Ademar Maia Paiva",
+    "sinistros": 4
+   },
+   {
+    "nome": "Franklin Araujo",
+    "sinistros": 3
+   },
+   {
+    "nome": "Rua Adauto Travassos de Moura",
+    "sinistros": 1
+   },
+   {
+    "nome": "Severino Veronica",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emef-henrique-guilhermino-barbosa",
+  "nome": "EMEF Henrique Guilhermino Barbosa",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Acácio Figueiredo",
+  "endereco": "Rua Daniel Luis Rodrigues, s/n",
+  "lat": -7.275569,
+  "lng": -35.914687,
+  "alunos": 462,
+  "isve": 85,
+  "prioridade": 14,
+  "sinistros": 0,
+  "vias": 1,
+  "metrosDeVia": 300,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.7218743885294874,
+   "alunos": 0.861986518288318
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emef-jose-gomes-filho",
+  "nome": "EMEF Jose Gomes Filho",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Distrito de Galante",
+  "endereco": "Sitio Massape, s/n",
+  "lat": -7.315484,
+  "lng": -35.832989,
+  "alunos": 20,
+  "isve": 100,
+  "prioridade": 0,
+  "sinistros": 0,
+  "vias": 0,
+  "metrosDeVia": 0,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0,
+   "rede": 0,
+   "alunos": 0.42757478017806366
+  },
+  "semDados": true,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emef-liliosa-barreto",
+  "nome": "EMEF Liliosa Barreto",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Monte Castelo",
+  "endereco": "Rua Mato Grosso, s/n",
+  "lat": -7.21951,
+  "lng": -35.865656,
+  "alunos": 308,
+  "isve": 47.3,
+  "prioridade": 47.6,
+  "sinistros": 11,
+  "vias": 9,
+  "metrosDeVia": 1487,
+  "parcelas": {
+   "sinistros": 0.4390696100905538,
+   "hierarquia": 0.5,
+   "rede": 0.9238231286222943,
+   "alunos": 0.8051943075802914
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Chile",
+    "sinistros": 6
+   },
+   {
+    "nome": "Paraná",
+    "sinistros": 2
+   },
+   {
+    "nome": "Rua Deputado José Galdêncio",
+    "sinistros": 1
+   },
+   {
+    "nome": "Mato Grosso",
+    "sinistros": 1
+   },
+   {
+    "nome": "Sao Luis",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emef-lions-prata",
+  "nome": "EMEF Lions Prata",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Catolé",
+  "endereco": "Rua Joao Quirino, s/n",
+  "lat": -7.23443,
+  "lng": -35.875474,
+  "alunos": 262,
+  "isve": 21.1,
+  "prioridade": 70.3,
+  "sinistros": 132,
+  "vias": 10,
+  "metrosDeVia": 2180,
+  "parcelas": {
+   "sinistros": 0.8640983294556331,
+   "hierarquia": 0.5,
+   "rede": 0.9721441457346526,
+   "alunos": 0.782557062449594
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Elpidio de Almeida",
+    "sinistros": 80
+   },
+   {
+    "nome": "Joao Quirino",
+    "sinistros": 33
+   },
+   {
+    "nome": "Raimundo Nonato de Araujo",
+    "sinistros": 12
+   },
+   {
+    "nome": "Eduardo Oliveira Lobo",
+    "sinistros": 6
+   },
+   {
+    "nome": "Joao Pequeno",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emef-lucia-de-fatima-gayoso-meira",
+  "nome": "EMEF Lucia de Fatima Gayoso Meira",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Lauritzen",
+  "endereco": "Rua Napoleao Laureano, s/n",
+  "lat": -7.213539,
+  "lng": -35.88317,
+  "alunos": 132,
+  "isve": 46.4,
+  "prioridade": 45.2,
+  "sinistros": 18,
+  "vias": 8,
+  "metrosDeVia": 1623,
+  "parcelas": {
+   "sinistros": 0.5202664955757326,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9348328618517469,
+   "alunos": 0.6868039228697436
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Januncio Ferreira",
+    "sinistros": 13
+   },
+   {
+    "nome": "João Alves de Oliveira",
+    "sinistros": 3
+   },
+   {
+    "nome": "Napoleao Laureano",
+    "sinistros": 1
+   },
+   {
+    "nome": "Vigolvino Vanderley",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emef-luiz-cambeba",
+  "nome": "EMEF Luiz Cambeba",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Velame",
+  "endereco": "Rua Igarassu, s/n",
+  "lat": -7.273922,
+  "lng": -35.930437,
+  "alunos": 265,
+  "isve": 63,
+  "prioridade": 33,
+  "sinistros": 3,
+  "vias": 7,
+  "metrosDeVia": 1579,
+  "parcelas": {
+   "sinistros": 0.24495074076910422,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9314278990357538,
+   "alunos": 0.7841499794094283
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Aratuba",
+    "sinistros": 2
+   },
+   {
+    "nome": "Palmares",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emef-padre-antonino",
+  "nome": "EMEF Padre Antonino",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Bodocongó",
+  "endereco": "Rua Carlos Alberto Souza 255",
+  "lat": -7.218755,
+  "lng": -35.915348,
+  "alunos": 750,
+  "isve": 35.1,
+  "prioridade": 62.6,
+  "sinistros": 38,
+  "vias": 8,
+  "metrosDeVia": 1287,
+  "parcelas": {
+   "sinistros": 0.6473315943864875,
+   "hierarquia": 0.5,
+   "rede": 0.9055375414669856,
+   "alunos": 0.9299146660715236
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Vinte e Sete de Julho",
+    "sinistros": 28
+   },
+   {
+    "nome": "Jose de Alencar",
+    "sinistros": 7
+   },
+   {
+    "nome": "Carlos Alberto Souza",
+    "sinistros": 3
+   }
+  ]
+ },
+ {
+  "id": "emef-prof-anisio-teixeira",
+  "nome": "EMEF Prof. Anisio Teixeira",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Palmeira",
+  "endereco": "Rua Jose Lins do Rego, s/n",
+  "lat": -7.210149,
+  "lng": -35.895674,
+  "alunos": 278,
+  "isve": 48.7,
+  "prioridade": 45.9,
+  "sinistros": 22,
+  "vias": 6,
+  "metrosDeVia": 1523,
+  "parcelas": {
+   "sinistros": 0.5540249260255516,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9268527876414665,
+   "alunos": 0.790851172556582
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Jose Lins do Rego",
+    "sinistros": 15
+   },
+   {
+    "nome": "Ana de Azevedo",
+    "sinistros": 7
+   }
+  ]
+ },
+ {
+  "id": "emef-profa-laura-menezes-de-amorim",
+  "nome": "EMEF Profa. Laura Menezes de Amorim",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Distrito de Galante",
+  "endereco": "Praca Gumercindo Dunda, s/n",
+  "lat": -7.305615,
+  "lng": -35.778187,
+  "alunos": 428,
+  "isve": 62.9,
+  "prioridade": 34.4,
+  "sinistros": 2,
+  "vias": 7,
+  "metrosDeVia": 947,
+  "parcelas": {
+   "sinistros": 0.19411886932144953,
+   "hierarquia": 0.5,
+   "rede": 0.8667703738382396,
+   "alunos": 0.8512750891753792
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Rodoviaria Nova",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emef-profa-luzia-dantas",
+  "nome": "EMEF Profa. Luzia Dantas",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Alto Branco",
+  "endereco": "Rua Henrimar Castro de Oliveira, s/n",
+  "lat": -7.205148,
+  "lng": -35.885306,
+  "alunos": 103,
+  "isve": 61.2,
+  "prioridade": 32,
+  "sinistros": 6,
+  "vias": 7,
+  "metrosDeVia": 1600,
+  "parcelas": {
+   "sinistros": 0.34383183387990046,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9330738238877321,
+   "alunos": 0.6522613836429121
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Ademar Maia Paiva",
+    "sinistros": 4
+   },
+   {
+    "nome": "Rua Adauto Travassos de Moura",
+    "sinistros": 1
+   },
+   {
+    "nome": "Capitao Ademar Paiva",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emef-profa-maria-anunciada-bezerra",
+  "nome": "EMEF Profa. Maria Anunciada Bezerra",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Três Irmãs",
+  "endereco": "Rua Valter Benvenuto da Silva",
+  "lat": -7.253708,
+  "lng": -35.91994,
+  "alunos": 549,
+  "isve": 45.8,
+  "prioridade": 51.1,
+  "sinistros": 19,
+  "vias": 17,
+  "metrosDeVia": 1725,
+  "parcelas": {
+   "sinistros": 0.5293297441967314,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9425399338445882,
+   "alunos": 0.8861691696946996
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Otavio Batista Cabral",
+    "sinistros": 15
+   },
+   {
+    "nome": "Carmelita Silva Araujo",
+    "sinistros": 4
+   }
+  ]
+ },
+ {
+  "id": "emef-profa-selma-agra-vilarim",
+  "nome": "EMEF Profa. Selma Agra Vilarim",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Cruzeiro",
+  "endereco": "Travessa Augusto Borborema",
+  "lat": -7.24862,
+  "lng": -35.899701,
+  "alunos": 213,
+  "isve": 42,
+  "prioridade": 50.8,
+  "sinistros": 28,
+  "vias": 9,
+  "metrosDeVia": 1542,
+  "parcelas": {
+   "sinistros": 0.5949830216993645,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9283620102639412,
+   "alunos": 0.753601282958309
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Jose Goncalves de Lucena",
+    "sinistros": 21
+   },
+   {
+    "nome": "Francisco Ernesto do Rego",
+    "sinistros": 4
+   },
+   {
+    "nome": "Augusto Borborema",
+    "sinistros": 3
+   }
+  ]
+ },
+ {
+  "id": "emef-roberto-simonsen",
+  "nome": "EMEF Roberto Simonsen",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "São José",
+  "endereco": "Rua Carlos Chagas 261",
+  "lat": -7.227687,
+  "lng": -35.891094,
+  "alunos": 469,
+  "isve": 19.4,
+  "prioridade": 75.1,
+  "sinistros": 120,
+  "vias": 5,
+  "metrosDeVia": 970,
+  "parcelas": {
+   "sinistros": 0.8473903376252673,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.869858659767585,
+   "alunos": 0.8640939205557864
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Almeida Barreto",
+    "sinistros": 118
+   },
+   {
+    "nome": "Aristides Lobo",
+    "sinistros": 1
+   },
+   {
+    "nome": "Carlos Chagas",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emef-romulo-jose-de-gouveia",
+  "nome": "EMEF Romulo Jose de Gouveia",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Aluízio Campos",
+  "endereco": "Rua Vereador Antonio Alves Pimentel, s/n",
+  "lat": -7.294065,
+  "lng": -35.8729,
+  "alunos": 843,
+  "isve": 79.3,
+  "prioridade": 20.1,
+  "sinistros": 0,
+  "vias": 4,
+  "metrosDeVia": 669,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.8228414689678969,
+   "alunos": 0.9463106712517734
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emef-santo-antonio-1",
+  "nome": "EMEF Santo Antônio 1",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Palmeira",
+  "endereco": "Rua 15 de Novembro 1021",
+  "lat": -7.205989,
+  "lng": -35.894436,
+  "alunos": 270,
+  "isve": 34.2,
+  "prioridade": 58.7,
+  "sinistros": 41,
+  "vias": 9,
+  "metrosDeVia": 1322,
+  "parcelas": {
+   "sinistros": 0.6604260735859022,
+   "hierarquia": 0.5,
+   "rede": 0.9089455435445895,
+   "alunos": 0.786765337541793
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Quinze de Novembro",
+    "sinistros": 33
+   },
+   {
+    "nome": "Desembargador Azevedo",
+    "sinistros": 4
+   },
+   {
+    "nome": "Prof. Balbino",
+    "sinistros": 3
+   },
+   {
+    "nome": "Conde Bonfim",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emef-santo-antonio-2",
+  "nome": "EMEF Santo Antônio 2",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Cuités",
+  "endereco": "Avenida Paris, s/n",
+  "lat": -7.187685,
+  "lng": -35.899745,
+  "alunos": 111,
+  "isve": 36.7,
+  "prioridade": 52.6,
+  "sinistros": 36,
+  "vias": 7,
+  "metrosDeVia": 732,
+  "parcelas": {
+   "sinistros": 0.6380297304564572,
+   "hierarquia": 0.5,
+   "rede": 0.8342240818158775,
+   "alunos": 0.6626691571283209
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Arrojado Lisboa",
+    "sinistros": 23
+   },
+   {
+    "nome": "Paris",
+    "sinistros": 13
+   }
+  ]
+ },
+ {
+  "id": "emef-tiradentes",
+  "nome": "EMEF Tiradentes",
+  "tipo": "EMEF",
+  "tipoNome": "EMEF, ensino fundamental",
+  "bairro": "Santa Rosa",
+  "endereco": "Rua Presidente Costa e Silva 420",
+  "lat": -7.233575,
+  "lng": -35.903177,
+  "alunos": 251,
+  "isve": 34.3,
+  "prioridade": 58.3,
+  "sinistros": 59,
+  "vias": 8,
+  "metrosDeVia": 1546,
+  "parcelas": {
+   "sinistros": 0.7234486135181809,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9287283841872559,
+   "alunos": 0.776556742465915
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Costa e Silva",
+    "sinistros": 32
+   },
+   {
+    "nome": "Rua do Sol",
+    "sinistros": 25
+   },
+   {
+    "nome": "Ana Almeida de Castro",
+    "sinistros": 1
+   },
+   {
+    "nome": "Yoyo Cavalcante",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-adalgisa-amorim",
+  "nome": "EMEIF Adalgisa Amorim",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Três Irmãs",
+  "endereco": "Rua Fenelon de Araujo Lucena, s/n",
+  "lat": -7.253461,
+  "lng": -35.935268,
+  "alunos": 470,
+  "isve": 26.1,
+  "prioridade": 68.9,
+  "sinistros": 84,
+  "vias": 18,
+  "metrosDeVia": 1923,
+  "parcelas": {
+   "sinistros": 0.7849925288428563,
+   "hierarquia": 0.5,
+   "rede": 0.9563254604568756,
+   "alunos": 0.8643924130656437
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Francisco Lopes de Almeida",
+    "sinistros": 83
+   },
+   {
+    "nome": "Paulo Luiz Oliveira",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-ageu-genuino-da-silva",
+  "nome": "EMEIF Ageu Genuino da Silva",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Ramadinha",
+  "endereco": "Rua Arquilau da Costa Guimaraes, s/n",
+  "lat": -7.219081,
+  "lng": -35.928459,
+  "alunos": 387,
+  "isve": 69.6,
+  "prioridade": 27.9,
+  "sinistros": 2,
+  "vias": 18,
+  "metrosDeVia": 2144,
+  "parcelas": {
+   "sinistros": 0.19411886932144953,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9700530045432797,
+   "alunos": 0.8371676017719092
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Rua José Soares de Oliveira",
+    "sinistros": 1
+   },
+   {
+    "nome": "Radialista Severino Quirino",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-alice-gaudencio",
+  "nome": "EMEIF Alice Gaudencio",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Monte Castelo",
+  "endereco": "Rua Jose Gomes de Farias, s/n",
+  "lat": -7.21571,
+  "lng": -35.869366,
+  "alunos": 163,
+  "isve": 44.8,
+  "prioridade": 47.3,
+  "sinistros": 14,
+  "vias": 10,
+  "metrosDeVia": 1565,
+  "parcelas": {
+   "sinistros": 0.47849787274907674,
+   "hierarquia": 0.5,
+   "rede": 0.9302967595166386,
+   "alunos": 0.716228673435223
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Sargento Edson Sales",
+    "sinistros": 7
+   },
+   {
+    "nome": "Arruda Camara",
+    "sinistros": 3
+   },
+   {
+    "nome": "R. Lino Gomes Filho",
+    "sinistros": 1
+   },
+   {
+    "nome": "Manoel David de Arruda",
+    "sinistros": 1
+   },
+   {
+    "nome": "Neuza Borborema",
+    "sinistros": 1
+   },
+   {
+    "nome": "Sindolf Montenegro",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-almira-de-oliveira",
+  "nome": "EMEIF Almira de Oliveira",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Universitário",
+  "endereco": "Rua Rodrigues Alves, s/n",
+  "lat": -7.217763,
+  "lng": -35.906494,
+  "alunos": 85,
+  "isve": 23.6,
+  "prioridade": 62.1,
+  "sinistros": 76,
+  "vias": 8,
+  "metrosDeVia": 1366,
+  "parcelas": {
+   "sinistros": 0.7675270026925342,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.9130422626620895,
+   "alunos": 0.6255715321502138
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Dom Pedro Ii",
+    "sinistros": 27
+   },
+   {
+    "nome": "Rodrigues Alves",
+    "sinistros": 23
+   },
+   {
+    "nome": "Silva Barbosa",
+    "sinistros": 15
+   },
+   {
+    "nome": "Joao Alves de Lira",
+    "sinistros": 8
+   },
+   {
+    "nome": "Conego Pequeno",
+    "sinistros": 3
+   }
+  ]
+ },
+ {
+  "id": "emeif-almirante-tamandare",
+  "nome": "EMEIF Almirante Tamandaré",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de Catolé",
+  "endereco": "Sitio Logradouro, s/n",
+  "lat": -7.275693,
+  "lng": -36.034111,
+  "alunos": 52,
+  "isve": 77.1,
+  "prioridade": 17.8,
+  "sinistros": 0,
+  "vias": 1,
+  "metrosDeVia": 240,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.5,
+   "rede": 0.693602266138544,
+   "alunos": 0.557590468424726
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-amaro-da-costa-barros",
+  "nome": "EMEIF Amaro da Costa Barros",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Santa Rosa",
+  "endereco": "Rua Manoel Porto, s/n",
+  "lat": -7.234661,
+  "lng": -35.908707,
+  "alunos": 397,
+  "isve": 44.4,
+  "prioridade": 51.2,
+  "sinistros": 21,
+  "vias": 8,
+  "metrosDeVia": 2126,
+  "parcelas": {
+   "sinistros": 0.5461705391971857,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.969005075548978,
+   "alunos": 0.8407413486234755
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Damasco",
+    "sinistros": 19
+   },
+   {
+    "nome": "Sao Pedro",
+    "sinistros": 1
+   },
+   {
+    "nome": "Yoyo Cavalcante",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-ana-azevedo",
+  "nome": "EMEIF Ana Azevedo",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Naçoes",
+  "endereco": "Rua Santa Cruz, s/n",
+  "lat": -7.195758,
+  "lng": -35.879482,
+  "alunos": 139,
+  "isve": 45.3,
+  "prioridade": 46.3,
+  "sinistros": 20,
+  "vias": 12,
+  "metrosDeVia": 1688,
+  "parcelas": {
+   "sinistros": 0.5379507032013501,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9398204801467597,
+   "alunos": 0.694007587654939
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Benedito Mota",
+    "sinistros": 10
+   },
+   {
+    "nome": "Manoel Elias de Castro",
+    "sinistros": 5
+   },
+   {
+    "nome": "Nacoes",
+    "sinistros": 3
+   },
+   {
+    "nome": "Rua das Castanholas",
+    "sinistros": 1
+   },
+   {
+    "nome": "Santa Cruz",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-anesio-leao",
+  "nome": "EMEIF Anesio Leao",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Monte Castelo",
+  "endereco": "Rua Deputado Jose Gaudêncio, s/n",
+  "lat": -7.222297,
+  "lng": -35.865383,
+  "alunos": 309,
+  "isve": 46.8,
+  "prioridade": 48,
+  "sinistros": 17,
+  "vias": 10,
+  "metrosDeVia": 1824,
+  "parcelas": {
+   "sinistros": 0.5107131090274512,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9496118693843723,
+   "alunos": 0.8056480742852908
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Goncalves Dias",
+    "sinistros": 13
+   },
+   {
+    "nome": "Jose Adelino de Melo",
+    "sinistros": 2
+   },
+   {
+    "nome": "Rua Deputado José Galdêncio",
+    "sinistros": 1
+   },
+   {
+    "nome": "Marinheira Agra",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-antonio-telha",
+  "nome": "EMEIF Antonio Telha",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de Catolé",
+  "endereco": "Rua Arquimedes Souto Maior, s/n",
+  "lat": -7.271686,
+  "lng": -36.096113,
+  "alunos": 90,
+  "isve": 64.6,
+  "prioridade": 28.9,
+  "sinistros": 2,
+  "vias": 2,
+  "metrosDeVia": 383,
+  "parcelas": {
+   "sinistros": 0.19411886932144953,
+   "hierarquia": 0.5,
+   "rede": 0.7523724939365826,
+   "alunos": 0.6335081449934397
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Desembargador Arquimedes Souto Maior",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emeif-apolonia-amorim",
+  "nome": "EMEIF Apolonia Amorim",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Santa Cruz",
+  "endereco": "Avenida Almirante Barroso, s/n",
+  "lat": -7.24632,
+  "lng": -35.909383,
+  "alunos": 221,
+  "isve": 16.1,
+  "prioridade": 73.7,
+  "sinistros": 156,
+  "vias": 12,
+  "metrosDeVia": 1286,
+  "parcelas": {
+   "sinistros": 0.8934113780353409,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.9054391413839851,
+   "alunos": 0.7587556476195334
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Almirante Barroso",
+    "sinistros": 122
+   },
+   {
+    "nome": "Tres Irmas",
+    "sinistros": 33
+   },
+   {
+    "nome": "Jaime Pereira Coelho",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-aroldo-cruz-filho",
+  "nome": "EMEIF Aroldo Cruz Filho",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Estação Velha",
+  "endereco": "Rua Severino Rodrigues de Albuquerque 43",
+  "lat": -7.234963,
+  "lng": -35.886196,
+  "alunos": 152,
+  "isve": 25.9,
+  "prioridade": 63.2,
+  "sinistros": 86,
+  "vias": 12,
+  "metrosDeVia": 1860,
+  "parcelas": {
+   "sinistros": 0.789101891020814,
+   "hierarquia": 0.5,
+   "rede": 0.9520771073174331,
+   "alunos": 0.7064780872651797
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Pedro Leal",
+    "sinistros": 40
+   },
+   {
+    "nome": "Maria da Guia Muniz de Albuquerque",
+    "sinistros": 28
+   },
+   {
+    "nome": "Prudente de Morais",
+    "sinistros": 15
+   },
+   {
+    "nome": "Rua 24 de Maio",
+    "sinistros": 1
+   },
+   {
+    "nome": "Maria de Souza Ribeiro",
+    "sinistros": 1
+   },
+   {
+    "nome": "Rua Paraiba",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-cassiano-pascoal-pereira",
+  "nome": "EMEIF Cassiano Pascoal Pereira",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Liberdade",
+  "endereco": "Rua Getulio Cavalcante, s/n",
+  "lat": -7.240852,
+  "lng": -35.894533,
+  "alunos": 372,
+  "isve": 39.3,
+  "prioridade": 55.6,
+  "sinistros": 37,
+  "vias": 5,
+  "metrosDeVia": 1430,
+  "parcelas": {
+   "sinistros": 0.6427418659602847,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9188958192873214,
+   "alunos": 0.8316304585948925
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Severino Pimentel",
+    "sinistros": 22
+   },
+   {
+    "nome": "Getulio Cavalcante",
+    "sinistros": 13
+   },
+   {
+    "nome": "Amazonas",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emeif-ceai-dr-elpidio-de-almeida",
+  "nome": "EMEIF CEAI Dr. Elpidio de Almeida",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Ramadinha",
+  "endereco": "Rua Joaquim Amorim Junior, s/n",
+  "lat": -7.227475,
+  "lng": -35.925515,
+  "alunos": 704,
+  "isve": 39.7,
+  "prioridade": 57.9,
+  "sinistros": 36,
+  "vias": 12,
+  "metrosDeVia": 1366,
+  "parcelas": {
+   "sinistros": 0.6380297304564572,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9131024318904535,
+   "alunos": 0.9210377132245835
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Plinio Lemos",
+    "sinistros": 23
+   },
+   {
+    "nome": "Joaquim Amorim Junior",
+    "sinistros": 9
+   },
+   {
+    "nome": "Vicente Gomes de Almeida",
+    "sinistros": 4
+   }
+  ]
+ },
+ {
+  "id": "emeif-ceai-gov-antoio-mariz",
+  "nome": "EMEIF CEAI Gov. Antoio Mariz",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Cruzeiro",
+  "endereco": "Rua Marcelino Pereira da Rocha, s/n",
+  "lat": -7.256945,
+  "lng": -35.90564,
+  "alunos": 963,
+  "isve": 50.3,
+  "prioridade": 48.9,
+  "sinistros": 12,
+  "vias": 12,
+  "metrosDeVia": 1787,
+  "parcelas": {
+   "sinistros": 0.4532127250650379,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9470179768448813,
+   "alunos": 0.9649806857962799
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Sebastiana Pereira Brandão",
+    "sinistros": 5
+   },
+   {
+    "nome": "Antônio Pereira Frutuoso",
+    "sinistros": 3
+   },
+   {
+    "nome": "Marcelino Pereira da Rocha",
+    "sinistros": 3
+   },
+   {
+    "nome": "Antonieta Amorim de Souza",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-centenario",
+  "nome": "EMEIF Centenario",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Catolé",
+  "endereco": "Avenida Vigario Calixto, s/n",
+  "lat": -7.234333,
+  "lng": -35.878263,
+  "alunos": 111,
+  "isve": 12.6,
+  "prioridade": 72.7,
+  "sinistros": 200,
+  "vias": 13,
+  "metrosDeVia": 2109,
+  "parcelas": {
+   "sinistros": 0.9370653897084931,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.9679960873228132,
+   "alunos": 0.6626691571283209
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Vigario Calixto",
+    "sinistros": 82
+   },
+   {
+    "nome": "Elpidio de Almeida",
+    "sinistros": 80
+   },
+   {
+    "nome": "Joao Quirino",
+    "sinistros": 33
+   },
+   {
+    "nome": "Sebastiao Vieira da Silva",
+    "sinistros": 4
+   },
+   {
+    "nome": "Joao Pequeno",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-cicero-correia-de-menezes",
+  "nome": "EMEIF Cicero Correia de Menezes",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de Galante",
+  "endereco": "Rua Parana, s/n",
+  "lat": -7.308662,
+  "lng": -35.774738,
+  "alunos": 241,
+  "isve": 65,
+  "prioridade": 31,
+  "sinistros": 2,
+  "vias": 1,
+  "metrosDeVia": 297,
+  "parcelas": {
+   "sinistros": 0.19411886932144953,
+   "hierarquia": 0.5,
+   "rede": 0.7206542588310285,
+   "alunos": 0.7708701084257638
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Paraná",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emeif-cicero-virginio",
+  "nome": "EMEIF Cicero Virginio",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Bodocongó",
+  "endereco": "Rua Manoel Mota, s/n",
+  "lat": -7.214432,
+  "lng": -35.924352,
+  "alunos": 154,
+  "isve": 32.6,
+  "prioridade": 57.5,
+  "sinistros": 33,
+  "vias": 7,
+  "metrosDeVia": 1113,
+  "parcelas": {
+   "sinistros": 0.6230888957997812,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.8871754902446887,
+   "alunos": 0.7083020177456061
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Manoel Mota",
+    "sinistros": 16
+   },
+   {
+    "nome": "Portugal",
+    "sinistros": 7
+   },
+   {
+    "nome": "Vicente Gomes Almeida",
+    "sinistros": 7
+   },
+   {
+    "nome": "Joao Rodrigues",
+    "sinistros": 2
+   },
+   {
+    "nome": "Luiz Motta",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-cristina-procopio",
+  "nome": "EMEIF Cristina Procopio",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Santa Rosa",
+  "endereco": "Rua Presidente Costa e Silva, s/n",
+  "lat": -7.237805,
+  "lng": -35.903315,
+  "alunos": 203,
+  "isve": 20.9,
+  "prioridade": 69.1,
+  "sinistros": 95,
+  "vias": 9,
+  "metrosDeVia": 1657,
+  "parcelas": {
+   "sinistros": 0.8064957212442101,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.9375036139093524,
+   "alunos": 0.7468803511360673
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Juscelino Kubitschek",
+    "sinistros": 56
+   },
+   {
+    "nome": "Costa e Silva",
+    "sinistros": 32
+   },
+   {
+    "nome": "Enfermeira Maria de Lurdes Silva",
+    "sinistros": 5
+   },
+   {
+    "nome": "Francisco de Araujo",
+    "sinistros": 1
+   },
+   {
+    "nome": "José Martins de Andrade",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-dep-petronio-figueiredo",
+  "nome": "EMEIF Dep. Petronio Figueiredo",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Pedregal",
+  "endereco": "Rua Sao Sebastiao, s/n",
+  "lat": -7.22304,
+  "lng": -35.909546,
+  "alunos": 153,
+  "isve": 56.6,
+  "prioridade": 37,
+  "sinistros": 6,
+  "vias": 16,
+  "metrosDeVia": 1979,
+  "parcelas": {
+   "sinistros": 0.34383183387990046,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9599190309887554,
+   "alunos": 0.7073930134523061
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Abel Costa",
+    "sinistros": 4
+   },
+   {
+    "nome": "Santa Luzia",
+    "sinistros": 1
+   },
+   {
+    "nome": "Sao Pedro",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-dezenove-de-marco",
+  "nome": "EMEIF Dezenove de Março",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Jardim Tavares",
+  "endereco": "Rua Clementino Siqueira 738",
+  "lat": -7.204869,
+  "lng": -35.868616,
+  "alunos": 102,
+  "isve": 71.4,
+  "prioridade": 23.6,
+  "sinistros": 2,
+  "vias": 4,
+  "metrosDeVia": 829,
+  "parcelas": {
+   "sinistros": 0.19411886932144953,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.8499728561125414,
+   "alunos": 0.6509044583718095
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Clementino Siqueira",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emeif-dr-chateaubriand",
+  "nome": "EMEIF Dr. Chateaubriand",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "José Pinheiro",
+  "endereco": "Rua Joana D'arc Ferreira de Arruda 925",
+  "lat": -7.221947,
+  "lng": -35.869496,
+  "alunos": 379,
+  "isve": 35.2,
+  "prioridade": 59.5,
+  "sinistros": 36,
+  "vias": 10,
+  "metrosDeVia": 1645,
+  "parcelas": {
+   "sinistros": 0.6380297304564572,
+   "hierarquia": 0.5,
+   "rede": 0.9365427283356567,
+   "alunos": 0.834241648585519
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Goncalves Dias",
+    "sinistros": 13
+   },
+   {
+    "nome": "Sargento Edson Sales",
+    "sinistros": 7
+   },
+   {
+    "nome": "Joana D'arc Ferreira de Arruda",
+    "sinistros": 6
+   },
+   {
+    "nome": "Josino Agra",
+    "sinistros": 4
+   },
+   {
+    "nome": "Estacio de Sa",
+    "sinistros": 3
+   },
+   {
+    "nome": "Tome de Souza",
+    "sinistros": 2
+   },
+   {
+    "nome": "Sindolf Montenegro",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-dr-jose-tavares",
+  "nome": "EMEIF Dr. Jose Tavares",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Monte Castelo",
+  "endereco": "Rua Jose Gomes de Farias, s/n",
+  "lat": -7.215643,
+  "lng": -35.867129,
+  "alunos": 358,
+  "isve": 70.4,
+  "prioridade": 27.1,
+  "sinistros": 2,
+  "vias": 6,
+  "metrosDeVia": 1468,
+  "parcelas": {
+   "sinistros": 0.19411886932144953,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9221461904232241,
+   "alunos": 0.8262577558323385
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "R. Lino Gomes Filho",
+    "sinistros": 1
+   },
+   {
+    "nome": "Neuza Borborema",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-dr-severino-cruz",
+  "nome": "EMEIF Dr. Severino Cruz",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Monte Santo",
+  "endereco": "Rua Tomas de Araujo, s/n",
+  "lat": -7.208968,
+  "lng": -35.900102,
+  "alunos": 178,
+  "isve": 46.3,
+  "prioridade": 46.4,
+  "sinistros": 12,
+  "vias": 10,
+  "metrosDeVia": 1635,
+  "parcelas": {
+   "sinistros": 0.4532127250650379,
+   "hierarquia": 0.5,
+   "rede": 0.9357835276759814,
+   "alunos": 0.7285199537861511
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Olegario Maciel",
+    "sinistros": 9
+   },
+   {
+    "nome": "Agripino Diniz",
+    "sinistros": 2
+   },
+   {
+    "nome": "Carneiro da Cunha",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-epitacio-pessoa",
+  "nome": "EMEIF Epitacio Pessoa",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Centenário",
+  "endereco": "Rua Osvaldo Cruz 674",
+  "lat": -7.225454,
+  "lng": -35.902642,
+  "alunos": 193,
+  "isve": 47.1,
+  "prioridade": 46,
+  "sinistros": 18,
+  "vias": 8,
+  "metrosDeVia": 1117,
+  "parcelas": {
+   "sinistros": 0.5202664955757326,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.8876315669577434,
+   "alunos": 0.7398215452322244
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Carlos Francisco Medeiros de Almeida",
+    "sinistros": 9
+   },
+   {
+    "nome": "Oswaldo Cruz",
+    "sinistros": 5
+   },
+   {
+    "nome": "Conego Pequeno",
+    "sinistros": 3
+   },
+   {
+    "nome": "Manoel Sales",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-estudante-leonardo-vitorino-guimaraes",
+  "nome": "EMEIF Estudante Leonardo Vitorino Guimaraes",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Bela Vista",
+  "endereco": "Rua Luzia Barbosa Leal 519",
+  "lat": -7.223324,
+  "lng": -35.904319,
+  "alunos": 311,
+  "isve": 52.1,
+  "prioridade": 43.3,
+  "sinistros": 10,
+  "vias": 13,
+  "metrosDeVia": 1755,
+  "parcelas": {
+   "sinistros": 0.42369516881263364,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9447389410162379,
+   "alunos": 0.806551232851394
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Carlos Francisco Medeiros de Almeida",
+    "sinistros": 9
+   },
+   {
+    "nome": "Deputado Raimundo Asfora",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-felix-araujo",
+  "nome": "EMEIF Felix Araujo",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Catolé",
+  "endereco": "Rua Otacilio Nepomuceno, s/n",
+  "lat": -7.228944,
+  "lng": -35.876568,
+  "alunos": 230,
+  "isve": 17.9,
+  "prioridade": 72.5,
+  "sinistros": 121,
+  "vias": 14,
+  "metrosDeVia": 2128,
+  "parcelas": {
+   "sinistros": 0.8488446224560591,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.9691360529622387,
+   "alunos": 0.7643368061211031
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Elpidio de Almeida",
+    "sinistros": 80
+   },
+   {
+    "nome": "Otacílio Nepomuceno",
+    "sinistros": 29
+   },
+   {
+    "nome": "Canal",
+    "sinistros": 4
+   },
+   {
+    "nome": "Francisco Camilo",
+    "sinistros": 4
+   },
+   {
+    "nome": "Maria Minervina Figueiredo",
+    "sinistros": 4
+   }
+  ]
+ },
+ {
+  "id": "emeif-fernando-cunha-lima",
+  "nome": "EMEIF Fernando Cunha Lima",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Jeremias",
+  "endereco": "Rua Probo Câmara, s/n",
+  "lat": -7.206716,
+  "lng": -35.896769,
+  "alunos": 185,
+  "isve": 45.7,
+  "prioridade": 47.1,
+  "sinistros": 13,
+  "vias": 11,
+  "metrosDeVia": 1483,
+  "parcelas": {
+   "sinistros": 0.46630720426445266,
+   "hierarquia": 0.5,
+   "rede": 0.9235062866976079,
+   "alunos": 0.733907379887785
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Prof. Balbino",
+    "sinistros": 3
+   },
+   {
+    "nome": "São João",
+    "sinistros": 3
+   },
+   {
+    "nome": "Francisco Maria de Oliveira",
+    "sinistros": 2
+   },
+   {
+    "nome": "Probo Camara",
+    "sinistros": 2
+   },
+   {
+    "nome": "Sao Rafael",
+    "sinistros": 2
+   },
+   {
+    "nome": "Francisco Borges Costa",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-gabriel-soares",
+  "nome": "EMEIF Gabriel Soares",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de São José da Mata",
+  "endereco": "Sitio Monte Alegre, s/n",
+  "lat": -7.200567,
+  "lng": -36.055987,
+  "alunos": 34,
+  "isve": 100,
+  "prioridade": 0,
+  "sinistros": 0,
+  "vias": 0,
+  "metrosDeVia": 0,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0,
+   "rede": 0,
+   "alunos": 0.4993154745755695
+  },
+  "semDados": true,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-gerivaldo-luna-de-oliveira",
+  "nome": "EMEIF Gerivaldo Luna de Oliveira",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Jardim Continental",
+  "endereco": "Rua Joao Domingos dos Santos, s/n",
+  "lat": -7.196504,
+  "lng": -35.893747,
+  "alunos": 162,
+  "isve": 56.3,
+  "prioridade": 37.4,
+  "sinistros": 7,
+  "vias": 9,
+  "metrosDeVia": 1099,
+  "parcelas": {
+   "sinistros": 0.3674261111536563,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.8856550154844549,
+   "alunos": 0.7153697063965517
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Antonio Alves de Lima",
+    "sinistros": 4
+   },
+   {
+    "nome": "Joao Viana Amorim Guedes",
+    "sinistros": 3
+   }
+  ]
+ },
+ {
+  "id": "emeif-gracita-melo",
+  "nome": "EMEIF Gracita Melo",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "José Pinheiro",
+  "endereco": "Rua Campos Sales 2115",
+  "lat": -7.230925,
+  "lng": -35.870893,
+  "alunos": 207,
+  "isve": 30.7,
+  "prioridade": 60.7,
+  "sinistros": 36,
+  "vias": 10,
+  "metrosDeVia": 1961,
+  "parcelas": {
+   "sinistros": 0.6380297304564572,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.9587901988366129,
+   "alunos": 0.749607440182597
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Campos Sales",
+    "sinistros": 21
+   },
+   {
+    "nome": "Raimundo Nonato de Araujo",
+    "sinistros": 12
+   },
+   {
+    "nome": "Avenida Prefeito Severino Cabral",
+    "sinistros": 3
+   }
+  ]
+ },
+ {
+  "id": "emeif-gustavo-adolfo-candido-alves",
+  "nome": "EMEIF Gustavo Adolfo Candido Alves",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Sandra Cavalcante",
+  "endereco": "Rua Pedro Aragao, s/n",
+  "lat": -7.243568,
+  "lng": -35.878347,
+  "alunos": 145,
+  "isve": 21.3,
+  "prioridade": 66.9,
+  "sinistros": 92,
+  "vias": 9,
+  "metrosDeVia": 1587,
+  "parcelas": {
+   "sinistros": 0.8008858973938636,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.932041453830845,
+   "alunos": 0.6999010680191482
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Vigario Calixto",
+    "sinistros": 82
+   },
+   {
+    "nome": "Luis Sodre Filho",
+    "sinistros": 4
+   },
+   {
+    "nome": "Sebastiao Vieira da Silva",
+    "sinistros": 4
+   },
+   {
+    "nome": "Alzira de Figueiredo",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emeif-heleno-henriques",
+  "nome": "EMEIF Heleno Henriques",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Palmeira",
+  "endereco": "Rua 15 de Novembro, s/n",
+  "lat": -7.203635,
+  "lng": -35.894658,
+  "alunos": 127,
+  "isve": 36.1,
+  "prioridade": 53.7,
+  "sinistros": 38,
+  "vias": 6,
+  "metrosDeVia": 760,
+  "parcelas": {
+   "sinistros": 0.6473315943864875,
+   "hierarquia": 0.5,
+   "rede": 0.8390611563335796,
+   "alunos": 0.6814223957777933
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Quinze de Novembro",
+    "sinistros": 33
+   },
+   {
+    "nome": "Sao Lucas",
+    "sinistros": 3
+   },
+   {
+    "nome": "Simao Bolivar",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emeif-inacio-luiz-de-lima",
+  "nome": "EMEIF Inacio Luiz de Lima",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de São José da Mata",
+  "endereco": "Sitio Gaspar, s/n",
+  "lat": -7.235367,
+  "lng": -35.976312,
+  "alunos": 42,
+  "isve": 100,
+  "prioridade": 0,
+  "sinistros": 0,
+  "vias": 0,
+  "metrosDeVia": 0,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0,
+   "rede": 0,
+   "alunos": 0.528225475610529
+  },
+  "semDados": true,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-iracema-pimentel",
+  "nome": "EMEIF Iracema Pimentel",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de Galante",
+  "endereco": "Rua Maria Costa Agra, s/n",
+  "lat": -7.306699,
+  "lng": -35.78293,
+  "alunos": 285,
+  "isve": 78.4,
+  "prioridade": 19.4,
+  "sinistros": 0,
+  "vias": 7,
+  "metrosDeVia": 1081,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.8835005918285321,
+   "alunos": 0.7943312965065821
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-joao-francisco-da-mota",
+  "nome": "EMEIF Joao Francisco da Mota",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de Catolé",
+  "endereco": "Sitio Lucas, s/n",
+  "lat": -7.254756,
+  "lng": -35.965369,
+  "alunos": 165,
+  "isve": 76.7,
+  "prioridade": 20,
+  "sinistros": 0,
+  "vias": 1,
+  "metrosDeVia": 290,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.5,
+   "rede": 0.7173026111200145,
+   "alunos": 0.7179310054663023
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-jose-guilhermino-barbosa",
+  "nome": "EMEIF Jose Guilhermino Barbosa",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Presidente Médici",
+  "endereco": "Rua da Conceicao 18",
+  "lat": -7.258092,
+  "lng": -35.912356,
+  "alunos": 480,
+  "isve": 64.8,
+  "prioridade": 32.9,
+  "sinistros": 4,
+  "vias": 11,
+  "metrosDeVia": 1609,
+  "parcelas": {
+   "sinistros": 0.2843790034276272,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9337942220231721,
+   "alunos": 0.8673429558952247
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Severino Pereira Rodrigues",
+    "sinistros": 3
+   },
+   {
+    "nome": "Jose Augusto Brayner",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-jose-virginio-de-lima",
+  "nome": "EMEIF Jose Virginio de Lima",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Jeremias",
+  "endereco": "Rua Olegario Maciel, s/n",
+  "lat": -7.206295,
+  "lng": -35.902169,
+  "alunos": 164,
+  "isve": 48.1,
+  "prioridade": 44.5,
+  "sinistros": 11,
+  "vias": 7,
+  "metrosDeVia": 950,
+  "parcelas": {
+   "sinistros": 0.4390696100905538,
+   "hierarquia": 0.5,
+   "rede": 0.8672140895235183,
+   "alunos": 0.717082418757509
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Olegario Maciel",
+    "sinistros": 9
+   },
+   {
+    "nome": "Leniel Sucupira M Deajmeira",
+    "sinistros": 1
+   },
+   {
+    "nome": "Manoel Alexandrino de Araujo",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-joselita-brasileiro",
+  "nome": "EMEIF Joselita Brasileiro",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Vila Cabral",
+  "endereco": "Rua Sao Jose, s/n",
+  "lat": -7.239742,
+  "lng": -35.864437,
+  "alunos": 163,
+  "isve": 25.9,
+  "prioridade": 63.6,
+  "sinistros": 36,
+  "vias": 16,
+  "metrosDeVia": 2717,
+  "parcelas": {
+   "sinistros": 0.6380297304564572,
+   "hierarquia": 0.8333333333333334,
+   "rede": 1,
+   "alunos": 0.716228673435223
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Severino Bezerra Cabral",
+    "sinistros": 33
+   },
+   {
+    "nome": "Avenida Prefeito Severino Cabral",
+    "sinistros": 3
+   }
+  ]
+ },
+ {
+  "id": "emeif-lafayete-cavalcante",
+  "nome": "EMEIF Lafayete Cavalcante",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Malvinas",
+  "endereco": "Rua Maestro Nestor Gomes Santiago, s/n",
+  "lat": -7.242147,
+  "lng": -35.922622,
+  "alunos": 581,
+  "isve": 50.3,
+  "prioridade": 47.1,
+  "sinistros": 13,
+  "vias": 10,
+  "metrosDeVia": 1191,
+  "parcelas": {
+   "sinistros": 0.46630720426445266,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.8957181938483847,
+   "alunos": 0.8941113944407063
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Jamila Abraao Jorge",
+    "sinistros": 8
+   },
+   {
+    "nome": "Jamila Abrahao Jorge",
+    "sinistros": 4
+   },
+   {
+    "nome": "Quixabeiras",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-lindolf-montenegro",
+  "nome": "EMEIF Lindolf Montenegro",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Aluízio Campos",
+  "endereco": "Avenida Assis Chateaubriand, s/n",
+  "lat": -7.2862,
+  "lng": -35.889274,
+  "alunos": 185,
+  "isve": 45.2,
+  "prioridade": 47.5,
+  "sinistros": 7,
+  "vias": 3,
+  "metrosDeVia": 528,
+  "parcelas": {
+   "sinistros": 0.3674261111536563,
+   "hierarquia": 0.8333333333333334,
+   "rede": 0.7929366059422023,
+   "alunos": 0.733907379887785
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Ronaldo Jose da Cunha Lima",
+    "sinistros": 7
+   }
+  ]
+ },
+ {
+  "id": "emeif-luis-gomes-da-silva",
+  "nome": "EMEIF Luis Gomes da Silva",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Alto Branco",
+  "endereco": "Rua Franklin Araujo, s/n",
+  "lat": -7.208626,
+  "lng": -35.884245,
+  "alunos": 157,
+  "isve": 49.9,
+  "prioridade": 42.8,
+  "sinistros": 13,
+  "vias": 8,
+  "metrosDeVia": 1400,
+  "parcelas": {
+   "sinistros": 0.46630720426445266,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9162160809912238,
+   "alunos": 0.7109942536655093
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Manoel Elias de Castro",
+    "sinistros": 5
+   },
+   {
+    "nome": "Ademar Maia Paiva",
+    "sinistros": 4
+   },
+   {
+    "nome": "Franklin Araujo",
+    "sinistros": 3
+   },
+   {
+    "nome": "Monteiro Lobato",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-luis-juvino-lopes",
+  "nome": "EMEIF Luis Juvino Lopes",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de São José da Mata",
+  "endereco": "Sitio Campo D'angola",
+  "lat": -7.176438,
+  "lng": -35.980054,
+  "alunos": 198,
+  "isve": 52.3,
+  "prioridade": 41.6,
+  "sinistros": 4,
+  "vias": 17,
+  "metrosDeVia": 1609,
+  "parcelas": {
+   "sinistros": 0.2843790034276272,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.9337415380929951,
+   "alunos": 0.7433952920837907
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Cicero Alexandrino",
+    "sinistros": 1
+   },
+   {
+    "nome": "Napoleao F. Coutinho",
+    "sinistros": 1
+   },
+   {
+    "nome": "Professora Luiza Castro",
+    "sinistros": 1
+   },
+   {
+    "nome": "Sao Luis",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-luiz-joaquim-avelino",
+  "nome": "EMEIF Luiz Joaquim Avelino",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Araxá",
+  "endereco": "Rua Antônio Barbosa Lima, s/n",
+  "lat": -7.202175,
+  "lng": -35.899453,
+  "alunos": 148,
+  "isve": 56.8,
+  "prioridade": 36.8,
+  "sinistros": 6,
+  "vias": 13,
+  "metrosDeVia": 1825,
+  "parcelas": {
+   "sinistros": 0.34383183387990046,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9497110720363923,
+   "alunos": 0.702757586962422
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Conde de Monte Cristo",
+    "sinistros": 2
+   },
+   {
+    "nome": "Sao Rafael",
+    "sinistros": 2
+   },
+   {
+    "nome": "Ceu do Nascimento Barborema",
+    "sinistros": 1
+   },
+   {
+    "nome": "Euripedes Gomes da Cruz",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-manoel-da-costa-cirne",
+  "nome": "EMEIF Manoel da Costa Cirne",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Pedregal",
+  "endereco": "Rua Joaquim Gonçalves Ledo, s/n",
+  "lat": -7.224933,
+  "lng": -35.908706,
+  "alunos": 415,
+  "isve": 54.3,
+  "prioridade": 42.2,
+  "sinistros": 8,
+  "vias": 13,
+  "metrosDeVia": 1698,
+  "parcelas": {
+   "sinistros": 0.3882377386428991,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9406115518556725,
+   "alunos": 0.8469534967222817
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Abel Costa",
+    "sinistros": 4
+   },
+   {
+    "nome": "Severina Monteiro Viana",
+    "sinistros": 2
+   },
+   {
+    "nome": "Santa Luzia",
+    "sinistros": 1
+   },
+   {
+    "nome": "Geografo Milton Almeira dos Santos",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-manoel-francisco-da-motta",
+  "nome": "EMEIF Manoel Francisco da Motta",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Bodocongó",
+  "endereco": "Rua Antonio Vieira da Rocha 355",
+  "lat": -7.219182,
+  "lng": -35.918331,
+  "alunos": 141,
+  "isve": 26.9,
+  "prioridade": 62,
+  "sinistros": 56,
+  "vias": 6,
+  "metrosDeVia": 1289,
+  "parcelas": {
+   "sinistros": 0.7143853648971822,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.905716272196621,
+   "alunos": 0.695999687339751
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Engenheiro Lourival de Andrade",
+    "sinistros": 46
+   },
+   {
+    "nome": "Manoel Joaquim Ribeiro",
+    "sinistros": 9
+   },
+   {
+    "nome": "Eduardo Ferreira Ramos",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-manoel-joaquim-de-aguiar",
+  "nome": "EMEIF Manoel Joaquim de Aguiar",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de Catolé",
+  "endereco": "Sitio Queimada da Ema, s/n",
+  "lat": -7.297183,
+  "lng": -36.056986,
+  "alunos": 141,
+  "isve": 100,
+  "prioridade": 0,
+  "sinistros": 0,
+  "vias": 0,
+  "metrosDeVia": 0,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0,
+   "rede": 0,
+   "alunos": 0.695999687339751
+  },
+  "semDados": true,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-manoel-sabino-de-farias",
+  "nome": "EMEIF Manoel Sabino de Farias",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de Galante",
+  "endereco": "Sitio Marinho, s/n",
+  "lat": -7.199818,
+  "lng": -35.834681,
+  "alunos": 35,
+  "isve": 100,
+  "prioridade": 0,
+  "sinistros": 0,
+  "vias": 0,
+  "metrosDeVia": 0,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0,
+   "rede": 0,
+   "alunos": 0.5032718114963332
+  },
+  "semDados": true,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-maria-candida-de-oliveira",
+  "nome": "EMEIF Maria Candida de Oliveira",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Nova Brasília",
+  "endereco": "Rua Dr. Antonio Bezerra Camboim, s/n",
+  "lat": -7.219255,
+  "lng": -35.861443,
+  "alunos": 373,
+  "isve": 58.3,
+  "prioridade": 38.2,
+  "sinistros": 8,
+  "vias": 13,
+  "metrosDeVia": 1844,
+  "parcelas": {
+   "sinistros": 0.3882377386428991,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9510334529309078,
+   "alunos": 0.8320064713309403
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Chile",
+    "sinistros": 6
+   },
+   {
+    "nome": "Juiz Orlando Tejo",
+    "sinistros": 1
+   },
+   {
+    "nome": "Papa Joao Paulo I",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-maria-da-luz",
+  "nome": "EMEIF Maria da Luz",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de Galante",
+  "endereco": "Fazenda Maria da Luz, s/n",
+  "lat": -7.260678,
+  "lng": -35.807987,
+  "alunos": 108,
+  "isve": 68.4,
+  "prioridade": 26.2,
+  "sinistros": 0,
+  "vias": 1,
+  "metrosDeVia": 290,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.8333333333333334,
+   "rede": 0.7174584675710471,
+   "alunos": 0.6588560539507428
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-maria-das-vitorias-pires-uchoa-queiroz",
+  "nome": "EMEIF Maria das Vitorias Pires Uchoa Queiroz",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Cidades",
+  "endereco": "Rua Goiana 280",
+  "lat": -7.274147,
+  "lng": -35.931858,
+  "alunos": 886,
+  "isve": 74.3,
+  "prioridade": 25.1,
+  "sinistros": 1,
+  "vias": 11,
+  "metrosDeVia": 1786,
+  "parcelas": {
+   "sinistros": 0.12247537038455211,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.946983897553662,
+   "alunos": 0.9532895176703075
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Palmares",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-maria-jose-de-carvalho-de-souza",
+  "nome": "EMEIF Maria Jose de Carvalho de Souza",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Vila Cabral",
+  "endereco": "Rua Santissima, s/n",
+  "lat": -7.239072,
+  "lng": -35.866411,
+  "alunos": 217,
+  "isve": 50.3,
+  "prioridade": 43.6,
+  "sinistros": 3,
+  "vias": 11,
+  "metrosDeVia": 1733,
+  "parcelas": {
+   "sinistros": 0.24495074076910422,
+   "hierarquia": 0.8333333333333334,
+   "rede": 0.9431576013394798,
+   "alunos": 0.7562021104904275
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Avenida Prefeito Severino Cabral",
+    "sinistros": 3
+   }
+  ]
+ },
+ {
+  "id": "emeif-maria-minervino-de-figueiredo",
+  "nome": "EMEIF Maria Minervino de Figueiredo",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Bodocongó",
+  "endereco": "Rua Conego Pequeno, s/n",
+  "lat": -7.217687,
+  "lng": -35.900836,
+  "alunos": 96,
+  "isve": 26.9,
+  "prioridade": 60,
+  "sinistros": 55,
+  "vias": 6,
+  "metrosDeVia": 1375,
+  "parcelas": {
+   "sinistros": 0.7112579450335569,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.9139606240846663,
+   "alunos": 0.6424754886925397
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Dom Pedro Ii",
+    "sinistros": 27
+   },
+   {
+    "nome": "Carlos Francisco Medeiros de Almeida",
+    "sinistros": 9
+   },
+   {
+    "nome": "Joao Alves de Lira",
+    "sinistros": 8
+   },
+   {
+    "nome": "Barao Rio Branco",
+    "sinistros": 7
+   },
+   {
+    "nome": "Conego Pequeno",
+    "sinistros": 3
+   },
+   {
+    "nome": "Idelfonso Aires",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-maria-salome-alves-dos-santos",
+  "nome": "EMEIF Maria Salome Alves dos Santos",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de São José da Mata",
+  "endereco": "Rodovia Antonio Verissimo de Souza, s/n",
+  "lat": -7.17351,
+  "lng": -35.979497,
+  "alunos": 157,
+  "isve": 70.8,
+  "prioridade": 25,
+  "sinistros": 0,
+  "vias": 8,
+  "metrosDeVia": 740,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.8355678437365004,
+   "alunos": 0.7109942536655093
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-mariinha-borborema",
+  "nome": "EMEIF Mariinha Borborema",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Três Irmãs",
+  "endereco": "Rua Joao Tamandua, s/n",
+  "lat": -7.261205,
+  "lng": -35.920878,
+  "alunos": 264,
+  "isve": 36.6,
+  "prioridade": 56.6,
+  "sinistros": 50,
+  "vias": 7,
+  "metrosDeVia": 1185,
+  "parcelas": {
+   "sinistros": 0.6947323947366786,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.8951387718949977,
+   "alunos": 0.7836210120307137
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Tres Irmas",
+    "sinistros": 33
+   },
+   {
+    "nome": "Otavio Batista Cabral",
+    "sinistros": 15
+   },
+   {
+    "nome": "Ronaldo Cunha Lima",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emeif-melo-leitao",
+  "nome": "EMEIF Melo Leitao",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Quarenta",
+  "endereco": "Rua Anacleto Eloy, s/n",
+  "lat": -7.232816,
+  "lng": -35.899536,
+  "alunos": 229,
+  "isve": 46.1,
+  "prioridade": 47.5,
+  "sinistros": 29,
+  "vias": 5,
+  "metrosDeVia": 1360,
+  "parcelas": {
+   "sinistros": 0.6009732431336289,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9125263702377371,
+   "alunos": 0.7637275180807654
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Rua do Sol",
+    "sinistros": 25
+   },
+   {
+    "nome": "Rua da Republica",
+    "sinistros": 4
+   }
+  ]
+ },
+ {
+  "id": "emeif-monsenhor-sales",
+  "nome": "EMEIF Monsenhor Sales",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Tambor",
+  "endereco": "Avenida Assis Chateaubriand 2067",
+  "lat": -7.246418,
+  "lng": -35.88718,
+  "alunos": 205,
+  "isve": 28.6,
+  "prioridade": 62.4,
+  "sinistros": 33,
+  "vias": 7,
+  "metrosDeVia": 1044,
+  "parcelas": {
+   "sinistros": 0.6230888957997812,
+   "hierarquia": 0.8333333333333334,
+   "rede": 0.879064826045255,
+   "alunos": 0.7482505149114943
+  },
+  "semDados": false,
+  "ruasConferem": false,
+  "ruas": [
+   {
+    "nome": "Avenida Assis Chateubriand",
+    "sinistros": 175
+   },
+   {
+    "nome": "Noujaim Habib",
+    "sinistros": 24
+   },
+   {
+    "nome": "Vinte e Quatro de Maio",
+    "sinistros": 7
+   },
+   {
+    "nome": "Venezuela",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emeif-nossa-senhora-do-perpetuo-socorro",
+  "nome": "EMEIF Nossa Senhora do Perpetuo Socorro",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de Catolé",
+  "endereco": "Sitio Estreito, s/n",
+  "lat": -7.268262,
+  "lng": -36.002397,
+  "alunos": 157,
+  "isve": 75.5,
+  "prioridade": 20.9,
+  "sinistros": 0,
+  "vias": 3,
+  "metrosDeVia": 547,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.5,
+   "rede": 0.7974003412543142,
+   "alunos": 0.7109942536655093
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-padre-cornelio-boer",
+  "nome": "EMEIF Padre Cornelio Boer",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Santa Cruz",
+  "endereco": "Rua Francisco Lopes de Almeida, s/n",
+  "lat": -7.246169,
+  "lng": -35.912868,
+  "alunos": 212,
+  "isve": 19.2,
+  "prioridade": 70.8,
+  "sinistros": 166,
+  "vias": 13,
+  "metrosDeVia": 1639,
+  "parcelas": {
+   "sinistros": 0.9043219180307669,
+   "hierarquia": 0.5,
+   "rede": 0.9361309727982723,
+   "alunos": 0.7529434800085482
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Francisco Lopes de Almeida",
+    "sinistros": 83
+   },
+   {
+    "nome": "Dinamerica",
+    "sinistros": 73
+   },
+   {
+    "nome": "Joao Tavares",
+    "sinistros": 7
+   },
+   {
+    "nome": "Luiz Gil",
+    "sinistros": 3
+   }
+  ]
+ },
+ {
+  "id": "emeif-padre-emidio-viana-correia",
+  "nome": "EMEIF Padre Emidio Viana Correia",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Jeremias",
+  "endereco": "Rua Manoel Alexandrino Araujo, s/n",
+  "lat": -7.205592,
+  "lng": -35.900973,
+  "alunos": 518,
+  "isve": 61.8,
+  "prioridade": 35.9,
+  "sinistros": 6,
+  "vias": 8,
+  "metrosDeVia": 1180,
+  "parcelas": {
+   "sinistros": 0.34383183387990046,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.8945470591081104,
+   "alunos": 0.8780215890075427
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Sao Lucas",
+    "sinistros": 3
+   },
+   {
+    "nome": "Simao Bolivar",
+    "sinistros": 2
+   },
+   {
+    "nome": "Manoel Alexandrino de Araujo",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-paulo-freire",
+  "nome": "EMEIF Paulo Freire",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Serrotão",
+  "endereco": "Rua Rafaela Souza Silva, s/n",
+  "lat": -7.228498,
+  "lng": -35.946955,
+  "alunos": 383,
+  "isve": 71.8,
+  "prioridade": 25.9,
+  "sinistros": 1,
+  "vias": 9,
+  "metrosDeVia": 746,
+  "parcelas": {
+   "sinistros": 0.12247537038455211,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.8366016200107808,
+   "alunos": 0.8357122449862752
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Rafaela Sousa Silva",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-poeta-alvaro-guedes-pinheiro",
+  "nome": "EMEIF Poeta Alvaro Guedes Pinheiro",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Tambor",
+  "endereco": "Rua Jose Firmino da Silva, s/n",
+  "lat": -7.252322,
+  "lng": -35.895033,
+  "alunos": 317,
+  "isve": 55.4,
+  "prioridade": 40.4,
+  "sinistros": 7,
+  "vias": 12,
+  "metrosDeVia": 1807,
+  "parcelas": {
+   "sinistros": 0.3674261111536563,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9484093991822802,
+   "alunos": 0.8092263741728926
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Manoel Leonardo Gomes",
+    "sinistros": 5
+   },
+   {
+    "nome": "Jose Firmino da Silva",
+    "sinistros": 1
+   },
+   {
+    "nome": "Maria Gomes Carneiro",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-presidente-kennedy",
+  "nome": "EMEIF Presidente Kennedy",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Bodocongó",
+  "endereco": "Rua Floripedes Coutinho, s/n",
+  "lat": -7.219084,
+  "lng": -35.920952,
+  "alunos": 388,
+  "isve": 44.4,
+  "prioridade": 51.1,
+  "sinistros": 33,
+  "vias": 8,
+  "metrosDeVia": 1621,
+  "parcelas": {
+   "sinistros": 0.6230888957997812,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.9346999846498892,
+   "alunos": 0.8375290966253471
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Floripedes Coutinho",
+    "sinistros": 23
+   },
+   {
+    "nome": "Manoel Joaquim Ribeiro",
+    "sinistros": 9
+   },
+   {
+    "nome": "Eduardo Ferreira Ramos",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-prof-eraldo-cesar-de-araujo",
+  "nome": "EMEIF Prof. Eraldo Cesar de Araujo",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Três Irmãs",
+  "endereco": "Rua Maria Porto de Farias, s/n",
+  "lat": -7.265908,
+  "lng": -35.931563,
+  "alunos": 614,
+  "isve": 62.7,
+  "prioridade": 35.5,
+  "sinistros": 3,
+  "vias": 15,
+  "metrosDeVia": 1881,
+  "parcelas": {
+   "sinistros": 0.24495074076910422,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.953512540665571,
+   "alunos": 0.9018569531703229
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Maria Porto de Farias",
+    "sinistros": 2
+   },
+   {
+    "nome": "Antonio Quirino de Melo",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-prof-jose-de-almeida-junior",
+  "nome": "EMEIF Prof. Jose de Almeida Junior",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "José Pinheiro",
+  "endereco": "Rua Parana, s/n",
+  "lat": -7.225056,
+  "lng": -35.866154,
+  "alunos": 197,
+  "isve": 57.4,
+  "prioridade": 37.1,
+  "sinistros": 4,
+  "vias": 5,
+  "metrosDeVia": 943,
+  "parcelas": {
+   "sinistros": 0.2843790034276272,
+   "hierarquia": 0.5,
+   "rede": 0.8662416215244944,
+   "alunos": 0.7426877808996879
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Jose Adelino de Melo",
+    "sinistros": 2
+   },
+   {
+    "nome": "Paraná",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emeif-prof-luiz-gil",
+  "nome": "EMEIF Prof. Luiz Gil",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de São José da Mata",
+  "endereco": "Sitio Capim Grande, s/n",
+  "lat": -7.220131,
+  "lng": -35.997894,
+  "alunos": 145,
+  "isve": 45.5,
+  "prioridade": 46.3,
+  "sinistros": 38,
+  "vias": 2,
+  "metrosDeVia": 418,
+  "parcelas": {
+   "sinistros": 0.6473315943864875,
+   "hierarquia": 0.16666666666666666,
+   "rede": 0.7635783301670748,
+   "alunos": 0.6999010680191482
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Raimundo Alves da Silva",
+    "sinistros": 38
+   }
+  ]
+ },
+ {
+  "id": "emeif-prof-mauro-luna",
+  "nome": "EMEIF Prof. Mauro Luna",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de São José da Mata",
+  "endereco": "Sitio Lagoa de Dentro, s/n",
+  "lat": -7.200822,
+  "lng": -35.952886,
+  "alunos": 98,
+  "isve": 66.6,
+  "prioridade": 27.5,
+  "sinistros": 0,
+  "vias": 5,
+  "metrosDeVia": 747,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0.8333333333333334,
+   "rede": 0.8367752574779018,
+   "alunos": 0.6453417243600031
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-profa-francisca-zena-brasileiro",
+  "nome": "EMEIF Profa. Francisca Zena Brasileiro",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Centenário",
+  "endereco": "Rua Osvaldo Cruz, s/n",
+  "lat": -7.227512,
+  "lng": -35.909122,
+  "alunos": 249,
+  "isve": 51.4,
+  "prioridade": 43.2,
+  "sinistros": 11,
+  "vias": 8,
+  "metrosDeVia": 1569,
+  "parcelas": {
+   "sinistros": 0.4390696100905538,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9305549931649408,
+   "alunos": 0.7754376873576477
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Carlos Francisco Medeiros de Almeida",
+    "sinistros": 9
+   },
+   {
+    "nome": "Severina Monteiro Viana",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emeif-profa-nely-de-lima-e-melo",
+  "nome": "EMEIF Profa. Nely de Lima e Melo",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Bodocongó",
+  "endereco": "Rua Manoel Gonçalves Melo, s/n",
+  "lat": -7.210024,
+  "lng": -35.923811,
+  "alunos": 191,
+  "isve": 50,
+  "prioridade": 43.5,
+  "sinistros": 14,
+  "vias": 5,
+  "metrosDeVia": 945,
+  "parcelas": {
+   "sinistros": 0.47849787274907674,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.8664699707381566,
+   "alunos": 0.7383661884465904
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Juvencio Arruda",
+    "sinistros": 9
+   },
+   {
+    "nome": "Bodocongó",
+    "sinistros": 3
+   },
+   {
+    "nome": "Francisco Afonso",
+    "sinistros": 1
+   },
+   {
+    "nome": "Maria Goncalves de Melo",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-raimundo-asfora",
+  "nome": "EMEIF Raimundo Asfora",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Serrotão",
+  "endereco": "Rua Santa Terezinha, s/n",
+  "lat": -7.20917,
+  "lng": -35.932989,
+  "alunos": 255,
+  "isve": 28.3,
+  "prioridade": 63.7,
+  "sinistros": 50,
+  "vias": 6,
+  "metrosDeVia": 1111,
+  "parcelas": {
+   "sinistros": 0.6947323947366786,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.8869713985893005,
+   "alunos": 0.778768452317478
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Santo Antonio",
+    "sinistros": 34
+   },
+   {
+    "nome": "Manoel Mota",
+    "sinistros": 16
+   }
+  ]
+ },
+ {
+  "id": "emeif-rivanildo-sandro-arcoverde",
+  "nome": "EMEIF Rivanildo Sandro Arcoverde",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Presidente Médici",
+  "endereco": "Praca Paulo Roberto Mayer, s/n",
+  "lat": -7.250862,
+  "lng": -35.91111,
+  "alunos": 344,
+  "isve": 58.7,
+  "prioridade": 37.6,
+  "sinistros": 5,
+  "vias": 13,
+  "metrosDeVia": 1586,
+  "parcelas": {
+   "sinistros": 0.31659423970600165,
+   "hierarquia": 0.3333333333333333,
+   "rede": 0.9319883902715088,
+   "alunos": 0.8206713107495626
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Francisco Brasileiro",
+    "sinistros": 2
+   },
+   {
+    "nome": "Joao Alves de Almeida",
+    "sinistros": 2
+   },
+   {
+    "nome": "Cavalcante Arruda",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-rotary-dr-francisco-brasileiro",
+  "nome": "EMEIF Rotary Dr. Francisco Brasileiro",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Santa Teresinha",
+  "endereco": "Rua Jose Rodrigues de Lima 80",
+  "lat": -7.251734,
+  "lng": -35.836372,
+  "alunos": 403,
+  "isve": 59.2,
+  "prioridade": 37.6,
+  "sinistros": 1,
+  "vias": 2,
+  "metrosDeVia": 758,
+  "parcelas": {
+   "sinistros": 0.12247537038455211,
+   "hierarquia": 0.8333333333333334,
+   "rede": 0.8387355484040495,
+   "alunos": 0.8428427445325041
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Jose Rodrigues de Lima",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-sandra-cavalcante",
+  "nome": "EMEIF Sandra Cavalcante",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Sandra Cavalcante",
+  "endereco": "Avenida Elpidio de Almeida, s/n",
+  "lat": -7.243905,
+  "lng": -35.874398,
+  "alunos": 148,
+  "isve": 25.1,
+  "prioridade": 63.8,
+  "sinistros": 89,
+  "vias": 16,
+  "metrosDeVia": 2359,
+  "parcelas": {
+   "sinistros": 0.7950921124550784,
+   "hierarquia": 0.5,
+   "rede": 0.9821544835787754,
+   "alunos": 0.702757586962422
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Elpidio de Almeida",
+    "sinistros": 80
+   },
+   {
+    "nome": "Luis Sodre Filho",
+    "sinistros": 4
+   },
+   {
+    "nome": "Alzira de Figueiredo",
+    "sinistros": 2
+   },
+   {
+    "nome": "Antonio Vilarim",
+    "sinistros": 2
+   },
+   {
+    "nome": "Quintino Leoncio de Castro",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-santo-afonso",
+  "nome": "EMEIF Santo Afonso",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Monte Santo",
+  "endereco": "Rua Francisco Rosa de Farias, s/n",
+  "lat": -7.212304,
+  "lng": -35.898615,
+  "alunos": 210,
+  "isve": 32.4,
+  "prioridade": 59.2,
+  "sinistros": 48,
+  "vias": 14,
+  "metrosDeVia": 1451,
+  "parcelas": {
+   "sinistros": 0.6876636677598009,
+   "hierarquia": 0.5,
+   "rede": 0.9207484140622997,
+   "alunos": 0.7516185581724038
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Joao Suassuna",
+    "sinistros": 39
+   },
+   {
+    "nome": "Jose Augusto Trindade",
+    "sinistros": 3
+   },
+   {
+    "nome": "Francisco Rosa de Farias",
+    "sinistros": 2
+   },
+   {
+    "nome": "Probo Camara",
+    "sinistros": 2
+   },
+   {
+    "nome": "Antonieta Cavalcante",
+    "sinistros": 1
+   },
+   {
+    "nome": "Carneiro da Cunha",
+    "sinistros": 1
+   }
+  ]
+ },
+ {
+  "id": "emeif-sao-clemente",
+  "nome": "EMEIF Sao Clemente",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de São José da Mata",
+  "endereco": "Rua Arnaldo Luiz de Melo 55",
+  "lat": -7.184966,
+  "lng": -35.984737,
+  "alunos": 564,
+  "isve": 48.3,
+  "prioridade": 48.9,
+  "sinistros": 7,
+  "vias": 7,
+  "metrosDeVia": 943,
+  "parcelas": {
+   "sinistros": 0.3674261111536563,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.8662309456819909,
+   "alunos": 0.8899480704920252
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Salvino de Oliveira Neto",
+    "sinistros": 7
+   }
+  ]
+ },
+ {
+  "id": "emeif-severino-dionisio-do-nascimento",
+  "nome": "EMEIF Severino Dionisio do Nascimento",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de Catolé",
+  "endereco": "Sitio Santo Izidro",
+  "lat": -7.188042,
+  "lng": -35.918714,
+  "alunos": 29,
+  "isve": 100,
+  "prioridade": 0,
+  "sinistros": 0,
+  "vias": 0,
+  "metrosDeVia": 0,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0,
+   "rede": 0,
+   "alunos": 0.47766644935415425
+  },
+  "semDados": true,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-severino-jose-de-souza",
+  "nome": "EMEIF Severino Jose de Souza",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de Catolé",
+  "endereco": "Sitio Salgadinho, s/n",
+  "lat": -7.27345,
+  "lng": -35.956894,
+  "alunos": 29,
+  "isve": 100,
+  "prioridade": 0,
+  "sinistros": 0,
+  "vias": 0,
+  "metrosDeVia": 0,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0,
+   "rede": 0,
+   "alunos": 0.47766644935415425
+  },
+  "semDados": true,
+  "ruasConferem": true,
+  "ruas": []
+ },
+ {
+  "id": "emeif-stellita-cruz",
+  "nome": "EMEIF Stellita Cruz",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Cruzeiro",
+  "endereco": "Rua Aprigio Nepomuceno, s/n",
+  "lat": -7.244392,
+  "lng": -35.901858,
+  "alunos": 250,
+  "isve": 11.7,
+  "prioridade": 78.4,
+  "sinistros": 226,
+  "vias": 8,
+  "metrosDeVia": 1673,
+  "parcelas": {
+   "sinistros": 0.9585594248136109,
+   "hierarquia": 0.6666666666666666,
+   "rede": 0.9387182712629902,
+   "alunos": 0.7759983295114514
+  },
+  "semDados": false,
+  "ruasConferem": true,
+  "ruas": [
+   {
+    "nome": "Almirante Barroso",
+    "sinistros": 122
+   },
+   {
+    "nome": "Juscelino Kubitschek",
+    "sinistros": 56
+   },
+   {
+    "nome": "Aprigio Pereira Nepomuceno",
+    "sinistros": 25
+   },
+   {
+    "nome": "Jose Goncalves de Lucena",
+    "sinistros": 21
+   },
+   {
+    "nome": "Ana Vilar",
+    "sinistros": 2
+   }
+  ]
+ },
+ {
+  "id": "emeif-ver-antonio-jose-rodrigues",
+  "nome": "EMEIF Ver. Antonio Jose Rodrigues",
+  "tipo": "EMEIF",
+  "tipoNome": "EMEIF, educação infantil e ensino fundamental",
+  "bairro": "Distrito de Galante",
+  "endereco": "Sitio Varzea, s/n",
+  "lat": -7.303836,
+  "lng": -35.737958,
+  "alunos": 58,
+  "isve": 100,
+  "prioridade": 0,
+  "sinistros": 0,
+  "vias": 0,
+  "metrosDeVia": 0,
+  "parcelas": {
+   "sinistros": 0,
+   "hierarquia": 0,
+   "rede": 0,
+   "alunos": 0.5726521028859614
+  },
+  "semDados": true,
+  "ruasConferem": true,
+  "ruas": []
+ }
+]

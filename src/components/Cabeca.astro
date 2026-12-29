@@ -1,0 +1,11 @@
+---
+interface Props { titulo: string }
+const { titulo } = Astro.props;
+---
+<div class="granulado border-b-2 border-ink bg-nu">
+  <div class="miolo py-8 sm:py-10">
+    <slot name="antes" />
+    <h1 class="text-3xl sm:text-5xl">{titulo}</h1>
+    <div class="mt-3 max-w-[60ch] text-lg"><slot /></div>
+  </div>
+</div>

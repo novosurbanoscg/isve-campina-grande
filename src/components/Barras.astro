@@ -1,0 +1,18 @@
+---
+// Gráfico de barras que também é uma tabela: o valor está sempre escrito.
+interface Props { legenda: string; coluna: string; unidade: string; itens: { rotulo: string; detalhe?: string; valor: number; cor?: string }[] }
+const { legenda, coluna, unidade, itens } = Astro.props;
+const max = Math.max(...itens.map((i) => i.valor));
+---
+<table class="mt-1 w-full border-collapse text-left">
+  <caption class="pb-3 text-left text-muted-foreground">{legenda}</caption>
+  <thead class="sr-only"><tr><th scope="col">{coluna}</th><th scope="col">{unidade}</th></tr></thead>
+  <tbody>
+    {itens.map((i) => (
+      <tr>
+        <th scope="row" class="w-28 border-r-2 border-ink py-1.5 pr-3 align-middle leading-tight font-bold sm:w-44">{i.rotulo}{i.detalhe && <span class="block text-sm font-normal">{i.detalhe}</span>}</th>
+        <td class="py-1.5"><span class="flex items-center gap-2"><span class="h-6 rounded-r" style={`width:calc(${(i.valor / max) * 100}% * 0.86);background:${i.cor ?? "var(--color-roxo)"}`}></span><span class="font-bold tabular-nums">{i.valor}</span></span></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -1,0 +1,18 @@
+---
+import { FAIXAS, nota } from "@/lib/escolas";
+interface Props { valor?: number }
+const { valor } = Astro.props;
+---
+<div class="pt-1">
+  {valor !== undefined && (
+    <div class="relative h-9" aria-hidden="true">
+      <span class="absolute bottom-0 -translate-x-1/2 text-roxo-escuro" style={`left:clamp(0.9rem, ${valor}%, calc(100% - 0.9rem))`}>
+        <svg width="28" height="32" viewBox="0 0 28 32"><path d="M14 31C10 22 2 20 2 12a12 12 0 0 1 24 0c0 8-8 10-12 19Z" fill="currentColor" stroke="#fff" stroke-width="2" /><circle cx="14" cy="12" r="4.5" fill="#ffd426" /></svg>
+      </span>
+    </div>
+  )}
+  <div class="flex gap-0.5 overflow-hidden rounded-lg border-2 border-ink bg-ink" role="img" aria-label={valor !== undefined ? `Régua de 0 a 100 com a nota em ${nota(valor)}` : "Régua do ISVE, de 0, menos segura, a 100, mais segura"}>
+    {FAIXAS.map((f) => <span class="h-7 flex-1" style={`background:${f.cor}`} />)}
+  </div>
+  <div class="mt-1.5 flex justify-between text-sm font-bold" aria-hidden="true"><span>0 · menos segura</span><span>mais segura · 100</span></div>
+</div>

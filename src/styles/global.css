@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/londrina-solid/latin-900.css";
+
+/* Identidade da série Ruas Contam Histórias.
+   Para mudar uma cor no site inteiro, mude aqui. */
+@theme {
+  --color-nu: #f9f39d; /* amarelo da logo */
+  --color-sol: #ffd426; /* amarelo forte */
+  --color-roxo: #5a3fb0;
+  --color-roxo-escuro: #35217a;
+  --color-ink: #14121a; /* preto */
+  --color-papel: #fffbe3;
+  --color-coral: #f2622e; /* apoio, em pequenas doses */
+  --color-lima: #d8e268;
+  --color-azul: #2f6fd0;
+  --color-verde: #4e9a3b;
+  --color-asfalto: #3b3744;
+
+  /* faixas do ISVE, da menos à mais segura; também usadas no mapa (lib/escolas.ts) */
+  --color-faixa-1: #c2301a;
+  --color-faixa-2: #f2622e;
+  --color-faixa-3: #ffd426;
+  --color-faixa-4: #9cc3f5;
+  --color-faixa-5: #2f6fd0;
+
+  /* nomes que os componentes do shadcn/ui esperam */
+  --color-background: var(--color-papel);
+  --color-foreground: var(--color-ink);
+  --color-primary: var(--color-roxo);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-sol);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-nu);
+  --color-muted-foreground: #4a4654;
+  --color-accent: var(--color-sol);
+  --color-accent-foreground: var(--color-ink);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-ink);
+  --color-border: var(--color-ink);
+  --color-input: var(--color-ink);
+  --color-ring: var(--color-roxo);
+
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-gibi: "Londrina Solid", "Archivo Variable", sans-serif;
+  --shadow-papel: 4px 4px 0 var(--color-roxo-escuro);
+  --shadow-papel-lg: 7px 7px 0 var(--color-roxo-escuro);
+}
+
+@layer base {
+  html {
+    /* o que recebe foco não pode ficar atrás das barras fixas (WCAG 2.4.11) */
+    scroll-padding-top: 5.5rem;
+    scroll-padding-bottom: 6rem;
+  }
+  body {
+    @apply bg-papel font-sans text-base text-ink;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 118%;
+    font-weight: 850;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-roxo);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .fundo-escuro :focus-visible,
+  .fundo-escuro:focus-visible {
+    outline-color: var(--color-sol);
+  }
+}
+
+@layer components {
+  .miolo {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .papel {
+    @apply rounded-2xl border-2 border-ink bg-white;
+  }
+  .link {
+    @apply font-semibold text-roxo-escuro underline decoration-2 underline-offset-4 hover:decoration-4;
+  }
+  .etiqueta {
+    @apply inline-block rounded-lg px-3 py-1.5;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .prosa {
+    @apply max-w-[68ch] space-y-4;
+  }
+  .prosa ul {
+    @apply list-disc space-y-1 pl-6 marker:text-roxo;
+  }
+}
+
+/* granulado de papel, bem leve */
+.granulado {
+  background-image: radial-gradient(rgb(20 18 26 / 0.07) 1px, transparent 1.4px), radial-gradient(rgb(20 18 26 / 0.05) 1px, transparent 1.4px);
+  background-size: 23px 19px, 31px 37px;
+  background-position: 0 0, 11px 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
