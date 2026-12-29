@@ -33,6 +33,14 @@ export const FAIXAS = [
 ] as const;
 export const SEM_DADOS = { nome: "Sem dados de ruas", cor: "#d9d6df", texto: "#14121a" } as const;
 
+/** Cor das ruas no mapa, pelo número de sinistros registrados nelas. */
+export const RUAS = [
+  { min: 0, cor: "#4b4658", largura: 1, nome: "nenhum" },
+  { min: 1, cor: "#94503a", largura: 1.6, nome: "1 a 3" },
+  { min: 4, cor: "#d0562f", largura: 2.2, nome: "4 a 15" },
+  { min: 16, cor: "#ff8a5c", largura: 3.4, nome: "16 ou mais" },
+] as const;
+
 export const indiceDaFaixa = (isve: number) => FAIXAS.findIndex((f) => isve < f.ate);
 export const faixaDe = (e: Pick<EscolaResumo, "isve" | "semDados">) =>
   e.semDados ? SEM_DADOS : FAIXAS[indiceDaFaixa(e.isve)];

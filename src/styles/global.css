@@ -50,9 +50,8 @@
 
 @layer base {
   html {
-    /* o que recebe foco não pode ficar atrás das barras fixas (WCAG 2.4.11) */
+    /* o que recebe foco não pode ficar atrás das menu preso no topo (WCAG 2.4.11) */
     scroll-padding-top: 5.5rem;
-    scroll-padding-bottom: 6rem;
   }
   body {
     @apply bg-papel font-sans text-base text-ink;

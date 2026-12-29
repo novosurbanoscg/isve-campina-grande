@@ -1,7 +1,6 @@
 ---
 import "@/styles/global.css";
-import { BarChart3, House, Map as IconeMapa, School } from "lucide-react";
-import { MenuMais } from "@/components/MenuMais";
+import { BarChart3, Calculator, CircleHelp, Info, Map as IconeMapa, School } from "lucide-react";
 import { caminho } from "@/lib/caminho";
 import { PAGINAS, REPOSITORIO } from "@/lib/navegacao";
 
@@ -12,12 +11,8 @@ const {
 } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} | ISVE Campina Grande` : "ISVE: como é a rua da sua escola? | Campina Grande";
 const aqui = Astro.url.pathname.replace(/\/?$/, "/");
-const inicio = aqui === caminho();
-const itens = PAGINAS.map((p) => ({ ...p, href: caminho(p.rota), atual: aqui.startsWith(caminho(p.rota)) }));
-const daBarra = [
-  { href: caminho(), nome: "Início", atual: inicio, Icone: House },
-  ...itens.slice(0, 3).map((p, i) => ({ ...p, Icone: [IconeMapa, School, BarChart3][i]! })),
-];
+const ICONES = { "": IconeMapa, "entenda/": CircleHelp, "escolas/": School, "numeros/": BarChart3, "metodologia/": Calculator, "sobre/": Info };
+const itens = PAGINAS.map((p) => ({ ...p, href: caminho(p.rota), Icone: ICONES[p.rota], atual: p.rota ? aqui.startsWith(caminho(p.rota)) : aqui === caminho() }));
 const imagem = new URL(caminho("compartilhar.png"), Astro.site).href;
 ---
 <!doctype html>
@@ -39,19 +34,24 @@ const imagem = new URL(caminho("compartilhar.png"), Astro.site).href;
     <meta property="og:image:alt" content="Desenho de uma escola em recorte de papel, com crianças e uma pessoa de bicicleta na rua" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class="flex min-h-svh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
+  <body class="flex min-h-svh flex-col">
     <a href="#conteudo" class="sr-only z-[2000] rounded-lg bg-ink px-4 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Pular para o conteúdo</a>
 
-    <header class="border-b-2 border-ink bg-sol lg:sticky lg:top-0 lg:z-50">
-      <div class="miolo flex min-h-16 items-center justify-between gap-6">
-        <a href={caminho()} class="flex min-h-11 items-center gap-3">
-          <img src={caminho("logos/novos_urbanos.png")} alt="Novos Urbanos" width="410" height="217" class="h-11 w-auto mix-blend-multiply" />
+    {/* no celular, a linha da marca sai da tela ao rolar e só o menu fica preso no topo */}
+    <header class="sticky -top-14 z-50 border-b-2 border-ink bg-sol lg:top-0">
+      <div class="miolo max-w-[100rem] lg:flex lg:items-center lg:justify-between lg:gap-6">
+        <a href={caminho()} class="flex h-14 w-fit items-center gap-3 lg:h-16">
+          <img src={caminho("logos/novos_urbanos.png")} alt="Novos Urbanos" width="410" height="217" class="h-10 w-auto mix-blend-multiply lg:h-11" />
           <span class="border-l-2 border-ink pl-3 leading-tight font-extrabold"><span class="block text-xl">ISVE</span><span class="block text-xs font-bold">Campina Grande</span></span>
         </a>
-        <nav aria-label="Principal" class="hidden lg:block">
-          <ul class="flex gap-1">
-            {itens.map((p) => (
-              <li><a href={p.href} aria-current={p.atual ? "page" : undefined} class="flex h-11 items-center rounded-lg px-4 font-bold hover:bg-nu aria-[current=page]:bg-ink aria-[current=page]:text-white">{p.nome}</a></li>
+        <nav aria-label="Principal" class="-mx-4 border-t-2 border-ink bg-white sm:-mx-6 lg:mx-0 lg:border-0 lg:bg-transparent">
+          <ul class="mx-auto grid max-w-2xl grid-cols-6 lg:flex lg:max-w-none lg:gap-1">
+            {itens.map(({ href, nome, atual, Icone }) => (
+              <li class="min-w-0">
+                <a href={href} aria-current={atual ? "page" : undefined} class="flex h-14 flex-col items-center justify-center gap-0.5 text-xs leading-tight font-bold hover:bg-nu aria-[current=page]:bg-ink aria-[current=page]:text-white min-[380px]:text-[0.8125rem] lg:h-11 lg:flex-row lg:gap-2 lg:rounded-lg lg:px-3.5 lg:text-base">
+                  <Icone className="size-5.5 lg:size-5" aria-hidden="true" />{nome}
+                </a>
+              </li>
             ))}
           </ul>
         </nav>
@@ -64,7 +64,8 @@ const imagem = new URL(caminho("compartilhar.png"), Astro.site).href;
       <div class="miolo grid gap-8 py-10 md:grid-cols-[1fr_auto]">
         <div class="max-w-prose space-y-3">
           <p class="text-xl font-extrabold">Índice de Segurança Viária Escolar</p>
-          <p>Um projeto do Coletivo Novos Urbanos, com dados da STTP e da Secretaria de Educação de Campina Grande.</p>
+          <p>Um projeto do Coletivo Novos Urbanos, com apoio da União dos Ciclistas do Brasil (UCB).</p>
+          <p class="text-sm">Dados oferecidos pela STTP e pela Secretaria de Educação da Prefeitura Municipal de Campina Grande (PMCG).</p>
         </div>
         <nav aria-label="Rodapé">
           <ul class="grid grid-cols-2 gap-x-8">
@@ -74,26 +75,12 @@ const imagem = new URL(caminho("compartilhar.png"), Astro.site).href;
         </nav>
       </div>
       <div class="bg-white">
-        <ul class="miolo flex flex-wrap items-center justify-center gap-x-10 gap-y-5 py-6" aria-label="Quem faz e apoia">
-          <li><img src={caminho("logos/novos_urbanos.png")} alt="Coletivo Novos Urbanos" width="410" height="217" class="h-14 w-auto" loading="lazy" /></li>
-          <li><img src={caminho("logos/ucb.png")} alt="União dos Ciclistas do Brasil" width="1366" height="703" class="h-14 w-auto" loading="lazy" /></li>
-          <li><img src={caminho("logos/prefeitura.png")} alt="Prefeitura de Campina Grande" width="300" height="78" class="h-10 w-auto" loading="lazy" /></li>
-          <li><img src={caminho("logos/sttp.png")} alt="STTP, Superintendência de Trânsito e Transportes Públicos" width="207" height="60" class="h-10 w-auto" loading="lazy" /></li>
+        <ul class="miolo flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-3" aria-label="Quem faz e apoia">
+          <li><img src={caminho("logos/novos_urbanos.png")} alt="Coletivo Novos Urbanos" width="410" height="217" class="h-9 w-auto" loading="lazy" /></li>
+          <li><img src={caminho("logos/ucb.png")} alt="União dos Ciclistas do Brasil" width="1366" height="703" class="h-9 w-auto" loading="lazy" /></li>
         </ul>
       </div>
     </footer>
 
-    <nav aria-label="Principal" class="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
-      <ul class="mx-auto grid max-w-xl grid-cols-5">
-        {daBarra.map(({ href, nome, atual, Icone }) => (
-          <li>
-            <a href={href} aria-current={atual ? "page" : undefined} class="flex h-16 flex-col items-center justify-center gap-0.5 text-sm font-bold aria-[current=page]:bg-sol">
-              <Icone className="size-6" aria-hidden="true" />{nome}
-            </a>
-          </li>
-        ))}
-        <li><MenuMais client:load itens={itens.slice(3)} /></li>
-      </ul>
-    </nav>
   </body>
 </html>

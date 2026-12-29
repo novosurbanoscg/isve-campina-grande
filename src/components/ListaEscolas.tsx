@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronRight, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
@@ -52,6 +52,16 @@ export function ListaEscolas() {
   const visiveis = ordenadas.filter(
     (e) => (!f.busca || combina(e, f.busca.trim())) && (!f.bairro || e.bairro === f.bairro) && (!f.tipo || e.tipo === f.tipo),
   );
+  const temMais = visiveis.length > limite;
+
+  // carrega as próximas antes de a pessoa chegar ao fim; repete enquanto o fim estiver por perto
+  const fim = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!temMais || !fim.current) return;
+    const io = new IntersectionObserver(([x]) => x?.isIntersecting && setLimite((l) => l + POR_VEZ), { rootMargin: "0px 0px 800px" });
+    io.observe(fim.current);
+    return () => io.disconnect();
+  }, [temMais, limite]);
   const filtrada = f.busca || f.bairro || f.tipo;
 
   return (
@@ -122,11 +132,7 @@ export function ListaEscolas() {
           </li>
         ))}
       </ul>
-      {visiveis.length > limite && (
-        <div className="mt-6 text-center">
-          <Button variant="secondary" size="lg" onClick={() => setLimite(limite + POR_VEZ)}>Mostrar mais {Math.min(POR_VEZ, visiveis.length - limite)}</Button>
-        </div>
-      )}
+      {temMais && <div ref={fim} className="py-6 text-center">Carregando mais escolas…</div>}
     </div>
   );
 }

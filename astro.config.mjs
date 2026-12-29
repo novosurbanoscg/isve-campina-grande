@@ -9,6 +9,6 @@ export default defineConfig({
   site: process.env.SITE_URL || "https://novosurbanoscg.github.io",
   base: process.env.SITE_URL ? process.env.SITE_BASE || "/" : "/isve-campina-grande",
   trailingSlash: "always",
-  integrations: [react(), sitemap()],
+  integrations: [react(), sitemap({ filter: (url) => !url.endsWith("/mapa/") })],
   vite: { plugins: [tailwindcss()] },
 });

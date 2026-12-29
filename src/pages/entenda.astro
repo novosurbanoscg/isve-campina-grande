@@ -1,0 +1,95 @@
+---
+import Base from "@/layouts/Base.astro";
+import Cena from "@/components/Cena.astro";
+import Regua from "@/components/Regua.astro";
+import { buttonVariants } from "@/components/ui/button";
+import escolas from "@/data/escolas.json";
+import { caminho } from "@/lib/caminho";
+import { FAIXAS, RUAS, SEM_DADOS, numero } from "@/lib/escolas";
+
+const alunos = escolas.reduce((s, e) => s + (e.alunos ?? 0), 0);
+const comNota = escolas.filter((e) => !e.semDados);
+const abaixo40 = comNota.filter((e) => e.isve < 40).length;
+const fatos = [
+  { n: numero(escolas.length), t: "escolas e creches da rede municipal" },
+  { n: numero(alunos), t: "estudantes nessas escolas" },
+  { n: numero(abaixo40), t: "escolas com nota abaixo de 40" },
+];
+---
+<Base titulo="Como é a rua da sua escola?" descricao="O que significam as bolinhas, as cores e os números do mapa de segurança viária das escolas de Campina Grande.">
+  <section class="granulado overflow-x-clip border-b-2 border-ink bg-nu">
+    <div class="miolo grid items-end gap-x-10 gap-y-6 pt-8 lg:grid-cols-[1.05fr_1fr] lg:pt-12">
+      <div class="relative z-10 lg:pb-36">
+        <h1 class="font-gibi text-[clamp(2.9rem,13vw,5.4rem)] leading-[0.95] font-black tracking-wide uppercase" style="font-stretch:100%">
+          Como é a rua da sua escola?
+        </h1>
+        <p class="mt-4 max-w-[46ch] text-lg sm:text-xl">
+          O ISVE dá uma nota de 0 a 100 para a segurança no trânsito em volta de cada escola municipal de Campina Grande.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class={buttonVariants({ size: "lg" })} href={caminho()}>Voltar ao mapa</a>
+          <a class={buttonVariants({ variant: "outline", size: "lg" })} href="#como-ler">Entender as cores</a>
+        </div>
+      </div>
+      <Cena />
+    </div>
+  </section>
+
+  <section class="miolo py-12 sm:py-16" aria-labelledby="como-ler">
+    <h2 id="como-ler" class="text-3xl sm:text-4xl">O que você vê no mapa</h2>
+    <div class="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-12">
+      <div>
+        <h3 class="text-xl sm:text-2xl">Cada bolinha é uma escola</h3>
+        <p class="mt-1 mb-4 text-lg">A cor mostra a nota dela, de 0 a 100.</p>
+        <Regua />
+        <ul class="mt-5 space-y-2">
+          {FAIXAS.map((f) => (
+            <li class="flex items-center gap-3">
+              <span class="size-7 shrink-0 rounded-full border-2 border-ink" style={`background:${f.cor}`}></span>
+              <span><strong>{f.intervalo}:</strong> {f.nome.toLowerCase()}</span>
+            </li>
+          ))}
+          <li class="flex items-center gap-3">
+            <span class="size-7 shrink-0 rounded-full border-2 border-ink" style={`background:${SEM_DADOS.cor}`}></span>
+            <span><strong>Sem nota:</strong> não há rua mapeada perto da escola</span>
+          </li>
+        </ul>
+        <h3 class="mt-8 text-xl sm:text-2xl">Cada linha é uma rua</h3>
+        <p class="mt-1 mb-3 text-lg">Quanto mais grossa e laranja, mais sinistros de 2021 a 2025.</p>
+        <ul class="grid grid-cols-2 gap-2 rounded-xl bg-ink p-4 text-white">
+          {RUAS.map((r) => <li class="flex items-center gap-3"><span class="w-9 shrink-0 rounded" style={`background:${r.cor};height:${r.largura + 1.5}px`}></span>{r.nome}</li>)}
+        </ul>
+      </div>
+      <div class="prosa text-lg">
+        <h3 class="text-xl sm:text-2xl">O que o número quer dizer</h3>
+        <p>Quanto maior a nota, mais segura é a rua. A conta olha para um raio de <strong>150 metros</strong> em volta da escola, onde as crianças chegam e saem, e junta três coisas:</p>
+        <ul>
+          <li>os sinistros de trânsito registrados nas ruas que passam ali, de 2021 a 2025;</li>
+          <li>o tipo dessas ruas, da rua de bairro à avenida;</li>
+          <li>a quantidade de ruas em volta.</li>
+        </ul>
+        <p>Sinistro é o nome técnico para batidas, quedas e atropelamentos.</p>
+        <p><a class="link" href={caminho("metodologia/")}>Entenda a conta, passo a passo</a></p>
+        <p><a class={buttonVariants({ size: "lg" })} href={caminho()}>Voltar ao mapa</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fundo-escuro bg-roxo text-white" aria-labelledby="rede">
+    <div class="miolo py-12 sm:py-16">
+      <h2 id="rede" class="text-3xl sm:text-4xl">A rede inteira, em dados abertos</h2>
+      <dl class="mt-8 grid gap-6 sm:grid-cols-3">
+        {fatos.map((f) => (
+          <div class="flex flex-col-reverse justify-end border-t-4 border-sol pt-3">
+            <dt class="text-lg">{f.t}</dt>
+            <dd class="text-5xl font-extrabold text-nu sm:text-6xl">{f.n}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a class={buttonVariants({ variant: "secondary", size: "lg" })} href={caminho("numeros/")}>Ver os números</a>
+        <a class={buttonVariants({ variant: "outline", size: "lg" })} href={caminho()}>Voltar ao mapa</a>
+      </div>
+    </div>
+  </section>
+</Base>

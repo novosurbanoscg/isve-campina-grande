@@ -57,15 +57,15 @@ Configure o domínio em Settings > Pages. A action lê o endereço de lá, sem m
 
 ## Como o projeto é organizado
 
-O site usa [Astro](https://astro.build), que gera páginas HTML prontas, e [React](https://react.dev) só nas partes interativas: busca, lista, mapa e menu do celular.
+O site usa [Astro](https://astro.build), que gera páginas HTML prontas, e [React](https://react.dev) só nas partes interativas: busca, lista e mapa.
 
 | Pasta | O que tem |
 | --- | --- |
 | `src/pages/` | Uma página por arquivo. `escolas/[id].astro` gera a página de cada escola |
 | `src/components/ui/` | Componentes do [shadcn/ui](https://ui.shadcn.com), já com a nossa identidade |
 | `src/components/` | Peças do site: busca, lista, mapa, régua, gráficos |
-| `src/layouts/Base.astro` | Cabeçalho, barra do celular e rodapé |
-| `src/lib/` | Itens do menu, faixas do ISVE e funções de apoio |
+| `src/layouts/Base.astro` | Cabeçalho com o menu e rodapé |
+| `src/lib/` | Itens do menu (`navegacao.ts`), faixas do ISVE e funções de apoio |
 | `src/styles/global.css` | Cores, letras e sombras da identidade visual |
 | `public/dados/` | Bases abertas e as ruas simplificadas para o mapa |
 | `scripts/` | Preparo dos dados e testes |
