@@ -1,6 +1,7 @@
 ---
 import "@/styles/global.css";
-import { BarChart3, Calculator, CircleHelp, Info, Map as IconeMapa, School } from "lucide-react";
+import { ArrowUp, BarChart3, Calculator, CircleHelp, Info, Map as IconeMapa, School } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { caminho } from "@/lib/caminho";
 import { PAGINAS, REPOSITORIO } from "@/lib/navegacao";
 
@@ -34,7 +35,7 @@ const imagem = new URL(caminho("compartilhar.png"), Astro.site).href;
     <meta property="og:image:alt" content="Desenho de uma escola em recorte de papel, com crianças e uma pessoa de bicicleta na rua" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class="flex min-h-svh flex-col">
+  <body id="topo" class="flex min-h-svh flex-col">
     <a href="#conteudo" class="sr-only z-[2000] rounded-lg bg-ink px-4 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Pular para o conteúdo</a>
 
     {/* no celular, a linha da marca sai da tela ao rolar e só o menu fica preso no topo */}
@@ -58,9 +59,14 @@ const imagem = new URL(caminho("compartilhar.png"), Astro.site).href;
       </div>
     </header>
 
-    <main id="conteudo" tabindex="-1" class="flex-1 outline-none"><slot /></main>
+    <main id="conteudo" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+      <div class="miolo mt-12 flex justify-center">
+        <a href="#topo" class={buttonVariants({ variant: "outline" })}><ArrowUp aria-hidden="true" />Voltar ao topo</a>
+      </div>
+    </main>
 
-    <footer class="fundo-escuro mt-16 bg-ink text-white">
+    <footer class="fundo-escuro mt-12 bg-ink text-white">
       <div class="miolo grid gap-8 py-10 md:grid-cols-[1fr_auto]">
         <div class="max-w-prose space-y-3">
           <p class="text-xl font-extrabold">Índice de Segurança Viária Escolar</p>
