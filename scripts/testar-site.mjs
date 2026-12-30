@@ -101,6 +101,8 @@ const usos = [
       const p = await abrir("escolas/", largura);
       const menu = p.getByRole("navigation", { name: "Principal" });
       espera((await menu.getByRole("link").count()) === 6 && (await menu.getByRole("button").count()) === 0, "o menu precisa das 6 seções, sem submenu");
+      const nomes = (await menu.getByRole("link").allInnerTexts()).join(" ");
+      espera(nomes === "Mapa Escolas Entenda Números Método Sobre", `ordem do menu: ${nomes}`);
       const apertados = await menu.getByRole("link").evaluateAll((l) => l.filter((a) => a.scrollWidth > a.clientWidth).map((a) => a.textContent.trim()));
       espera(!apertados.length, `nomes não cabem no menu @${largura}: ${apertados}`);
       await p.evaluate(() => window.scrollTo(0, 1500));
@@ -163,6 +165,53 @@ const usos = [
     espera((await arrasta(q.x - 80, q.y + 20)) === 0, "arrastar no mapa rolou a página");
     await p.context().close();
   },
+  async function controlesDoMapa() {
+    // telas baixas, onde o resumo da escola chega mais perto dos botões
+    for (const [largura, height] of [[320, 568], [390, 664], [1280, 720]]) {
+      const p = await abrir("", largura, { viewport: { width: largura, height } });
+      const mapa = p.getByRole("region", { name: "Mapa das escolas" });
+      const escala = () => p.locator(".leaflet-control-scale-line").innerText();
+      const botao = (name) => p.getByRole("button", { name, exact: true });
+      await p.locator(".leaflet-container canvas").waitFor();
+      const antes = await escala();
+      const pontoInicial = await mapa.locator(".leaflet-map-pane").evaluate((e) => e.style.transform);
+      await botao("Aproximar").click();
+      await botao("Aproximar").click();
+      await p.waitForTimeout(400);
+      espera((await escala()) !== antes, `o zoom não mudou @${largura}`);
+      await botao("Recentralizar o mapa").click();
+      await p.waitForTimeout(400);
+      espera((await escala()) === antes, `recentralizar não voltou ao zoom inicial @${largura}`);
+      espera((await mapa.locator(".leaflet-map-pane").evaluate((e) => e.style.transform)) === pontoInicial, `recentralizar não voltou ao centro @${largura}`);
+      const nomes = botao("Mostrar nomes das ruas");
+      await nomes.click();
+      espera((await nomes.getAttribute("aria-pressed")) === "true", "o botão de nomes não ficou ligado");
+      await p.locator(".leaflet-tile-loaded").first().waitFor({ state: "attached" });
+      await nomes.click();
+      espera((await p.locator(".leaflet-tile").count()) === 0, "os nomes não saíram do mapa");
+      // com uma escola aberta, nenhum botão fica coberto
+      await p.goto(`${raiz}?escola=cm-ana-paula`, { waitUntil: "networkidle" });
+      await botao("Fechar resumo").waitFor();
+      for (const nome of ["Aproximar", "Afastar", "Recentralizar o mapa", "Mostrar nomes das ruas"]) {
+        const livre = await botao(nome).evaluate((b) => { b.scrollIntoView({ block: "center" }); const q = b.getBoundingClientRect(); return [[4, 4], [q.width - 4, q.height - 4]].every(([x, y]) => b.contains(document.elementFromPoint(q.x + x, q.y + y))) && q.width >= 44 && q.height >= 44; });
+        espera(livre, `botão "${nome}" coberto ou pequeno @${largura}x${height}`);
+      }
+      if (fotos) await p.screenshot({ path: `capturas/uso-controles-${largura}.png` });
+      await p.context().close();
+    }
+  },
+  async function voltarAoTopo() {
+    for (const rota of ["", "numeros/", "escolas/emef-tiradentes/"]) {
+      const p = await abrir(rota, 390);
+      const link = p.getByRole("link", { name: "Voltar ao topo" });
+      await link.scrollIntoViewIfNeeded();
+      espera((await p.evaluate(() => window.scrollY)) > 100, `a página não rolou: ${rota}`);
+      await link.click();
+      await p.waitForTimeout(200);
+      espera((await p.evaluate(() => window.scrollY)) === 0, `voltar ao topo não funcionou: ${rota}`);
+      await p.context().close();
+    }
+  },
   async function filtrosDaLista() {
     const p = await abrir("escolas/", 390);
     const primeira = () => p.locator("main ul > li").first().innerText();
@@ -178,7 +227,7 @@ const usos = [
   async function escolaNoMapa() {
     const p = await abrir("mapa/?escola=emef-tiradentes", 390) /* endereço antigo, leva ao início */;
     await p.getByRole("link", { name: "Ver a escola" }).waitFor();
-    await p.getByRole("switch", { name: "Mostrar nomes das ruas" }).click();
+    await p.getByRole("button", { name: "Mostrar nomes das ruas" }).click();
     await p.locator(".leaflet-tile-loaded").first().waitFor({ state: "attached" });
     await p.evaluate(() => window.scrollTo(0, 0));
     if (fotos) await p.screenshot({ path: "capturas/uso-mapa.png" });

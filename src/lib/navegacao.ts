@@ -1,8 +1,8 @@
 /** Menu do site: todas as seções, sem submenu. O cabeçalho e o rodapé leem daqui; os ícones ficam em Base.astro. */
 export const PAGINAS = [
   { rota: "", nome: "Mapa" },
-  { rota: "entenda/", nome: "Entenda" },
   { rota: "escolas/", nome: "Escolas" },
+  { rota: "entenda/", nome: "Entenda" },
   { rota: "numeros/", nome: "Números" },
   { rota: "metodologia/", nome: "Método" },
   { rota: "sobre/", nome: "Sobre" },

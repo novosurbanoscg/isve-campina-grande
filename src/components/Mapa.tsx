@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { ChevronsDown, CircleHelp, X } from "lucide-react";
+import { CircleHelp, Locate, Minus, Plus, Signpost, X, type LucideIcon } from "lucide-react";
 import { BuscaEscola } from "@/components/BuscaEscola";
 import { Nota } from "@/components/Nota";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
 import lista from "@/data/escolas-lista.json";
 import { caminho } from "@/lib/caminho";
 import { FAIXAS, RUAS, SEM_DADOS, faixaDe, nota, numero, type EscolaResumo } from "@/lib/escolas";
@@ -13,6 +12,7 @@ import { TOTAL_COM_NOTA, semelhantes } from "@/lib/semelhantes";
 
 const escolas = lista as EscolaResumo[];
 const CENTRO: L.LatLngTuple = [-7.232, -35.892];
+const ZOOM = { min: 10, inicial: 13, escola: 17, max: 19 };
 type Via = { n: number; l: L.LatLngTuple[][] };
 
 type Props = {
@@ -28,6 +28,7 @@ export function Mapa({ destaque }: Props) {
   const anel = useRef<L.CircleMarker | null>(null);
   const [aberta, setAberta] = useState<EscolaResumo | null>(null);
   const [nomes, setNomes] = useState(false);
+  const [zoom, setZoom] = useState(ZOOM.inicial);
   const [erro, setErro] = useState(false);
 
   function mostrar(e: EscolaResumo, voar = true) {
@@ -56,10 +57,10 @@ export function Mapa({ destaque }: Props) {
     const toque = window.matchMedia("(pointer: coarse)").matches;
     const m = L.map(div.current, {
       center: CENTRO,
-      zoom: 13,
-      minZoom: 10,
-      maxZoom: 19,
-      zoomControl: false,
+      zoom: ZOOM.inicial,
+      minZoom: ZOOM.min,
+      maxZoom: ZOOM.max,
+      zoomControl: false, // os botões são os de <Controles />
       attributionControl: false, // os créditos ficam logo abaixo do mapa
       // no recorte da página da escola, o dedo precisa rolar a página
       dragging: !(destaque && toque),
@@ -67,9 +68,9 @@ export function Mapa({ destaque }: Props) {
       renderer: L.canvas({ tolerance: toque ? 10 : 4, padding: 0.3 }),
     });
     mapa.current = m;
-    L.control.zoom({ zoomInTitle: "Aproximar", zoomOutTitle: "Afastar", position: "topright" }).addTo(m);
+    m.on("zoomend", () => setZoom(m.getZoom()));
     L.control.scale({ imperial: false }).addTo(m);
-    fundo.current = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 });
+    fundo.current = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: ZOOM.max });
 
     const aborta = new AbortController();
     fetch(caminho("dados/vias.json"), { signal: aborta.signal })
@@ -99,7 +100,7 @@ export function Mapa({ destaque }: Props) {
       const e = escolas.find((x) => x.id === destaque);
       if (e) {
         L.circle([e.lat, e.lng], { radius: 150, color: "#ffd426", weight: 2, dashArray: "6 6", fillColor: "#ffd426", fillOpacity: 0.1, interactive: false }).addTo(m);
-        m.setView([e.lat, e.lng], 17, { animate: false });
+        m.setView([e.lat, e.lng], ZOOM.escola, { animate: false });
       }
     } else {
       // tocar no mapa centraliza ali: dá para navegar sem arrastar (WCAG 2.5.7)
@@ -112,11 +113,18 @@ export function Mapa({ destaque }: Props) {
     return () => { aborta.abort(); ro.disconnect(); m.remove(); };
   }, []);
 
-  function alternaNomes(liga: boolean) {
-    setNomes(liga);
+  function alternaNomes() {
     if (!mapa.current || !fundo.current) return;
-    if (liga) fundo.current.addTo(mapa.current);
-    else fundo.current.remove();
+    if (nomes) fundo.current.remove();
+    else fundo.current.addTo(mapa.current);
+    setNomes(!nomes);
+  }
+
+  /** Volta ao enquadramento com que o mapa abriu: a cidade, ou a escola na página dela. */
+  function recentralizar() {
+    const e = escolas.find((x) => x.id === destaque);
+    const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    mapa.current?.setView(e ? [e.lat, e.lng] : CENTRO, e ? ZOOM.escola : ZOOM.inicial, { animate });
   }
 
   function mostrarDaLista(e: EscolaResumo) {
@@ -125,17 +133,25 @@ export function Mapa({ destaque }: Props) {
   }
   const parecidas = aberta && !destaque ? semelhantes(aberta.id) : [];
 
-  const chave = (
-    <label className="flex min-h-11 items-center gap-3 font-bold">
-      <Switch checked={nomes} onCheckedChange={alternaNomes} />
-      Mostrar nomes das ruas
-    </label>
+  // em tela pequena os nomes ficam ao lado do zoom: numa coluna só, o resumo da escola cobriria o último botão
+  const controles = (
+    <div className="fundo-escuro absolute top-3 right-3 z-[900] flex flex-row-reverse items-start gap-2 lg:flex-col">
+      <div role="group" aria-label="Zoom do mapa" className="divide-y-2 divide-ink rounded-lg border-2 border-ink bg-white">
+        <Controle nome="Aproximar" Icone={Plus} aoClicar={() => mapa.current?.zoomIn()} inativo={zoom >= ZOOM.max} />
+        <Controle nome="Afastar" Icone={Minus} aoClicar={() => mapa.current?.zoomOut()} inativo={zoom <= ZOOM.min} />
+        <Controle nome="Recentralizar o mapa" Icone={Locate} aoClicar={recentralizar} />
+      </div>
+      <div className="rounded-lg border-2 border-ink bg-white">
+        <Controle nome="Mostrar nomes das ruas" Icone={Signpost} aoClicar={alternaNomes} ligado={nomes} />
+      </div>
+    </div>
   );
   const tela = (altura: string) => (
     <div ref={quadro} className={`relative isolate scroll-mt-20 ${altura}`}>
       <div className="fundo-escuro size-full overflow-hidden rounded-2xl border-2 border-ink">
         <div ref={div} role="region" aria-label={destaque ? "Mapa do entorno da escola" : "Mapa das escolas"} className="size-full" style={{ background: "#14121a" }} />
       </div>
+      {controles}
       {!destaque && !aberta && <Vinco />}
       {aberta && !destaque && (
         <div className="absolute inset-x-2 bottom-2 z-[1000] rounded-xl border-2 border-ink bg-white p-3 text-ink shadow-papel sm:right-auto sm:left-3 sm:w-96 lg:bottom-9">
@@ -171,7 +187,6 @@ export function Mapa({ destaque }: Props) {
         {tela("h-80 sm:h-96")}
         {creditos}
         {aviso}
-        <div className="mt-2">{chave}</div>
       </div>
     );
 
@@ -208,7 +223,6 @@ export function Mapa({ destaque }: Props) {
           </section>
         )}
         <a href={caminho("entenda/")} className={buttonVariants({ variant: "secondary", className: "w-full" })}><CircleHelp aria-hidden="true" />O que significam as bolinhas?</a>
-        {chave}
         <section aria-labelledby="legenda-escolas">
           <h2 id="legenda-escolas" className="text-lg">Cor da escola: nota do ISVE</h2>
           <ul className="mt-2 grid grid-cols-1 gap-1.5 min-[420px]:grid-cols-2 lg:grid-cols-1">
@@ -231,6 +245,25 @@ export function Mapa({ destaque }: Props) {
   );
 }
 
+type ControleProps = { nome: string; Icone: LucideIcon; aoClicar: () => void; inativo?: boolean; ligado?: boolean };
+
+/** Botão só de ícone sobre o mapa. O nome aparece ao passar o mouse e é lido pelo leitor de tela. */
+function Controle({ nome, Icone, aoClicar, inativo, ligado }: ControleProps) {
+  return (
+    <button
+      type="button"
+      title={nome}
+      aria-label={nome}
+      aria-pressed={ligado}
+      aria-disabled={inativo || undefined}
+      onClick={aoClicar}
+      className="grid size-11 place-items-center text-ink first:rounded-t-md last:rounded-b-md focus-visible:relative hover:bg-nu aria-disabled:cursor-default aria-disabled:text-ink/40 aria-pressed:bg-sol"
+    >
+      <Icone className="size-5.5" strokeWidth={2.5} aria-hidden="true" />
+    </button>
+  );
+}
+
 /**
  * Recorte no canto do mapa, onde o polegar costuma ficar. Ele está fora do Leaflet,
  * então arrastar ali rola a página em vez de mover o mapa.
@@ -242,7 +275,6 @@ function Vinco() {
         <path d="M128 0C126 34 98 30 70 58C42 86 40 142 0 144H128Z" className="pointer-events-auto fill-papel" />
         <path d="M127 0C125 34 98 30 70 58C42 86 40 141 0 143" className="fill-none stroke-ink" strokeWidth="2" />
       </svg>
-      <span className="absolute right-2 bottom-3 flex flex-col items-center text-xs leading-tight font-bold"><ChevronsDown className="size-6" />Role aqui</span>
     </div>
   );
 }
