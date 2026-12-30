@@ -2,16 +2,20 @@
 import Base from "@/layouts/Base.astro";
 import Cabeca from "@/components/Cabeca.astro";
 import { ListaEscolas } from "@/components/ListaEscolas";
-import escolas from "@/data/escolas-lista.json";
+import dados from "@/data/escolas-lista.json";
 import { caminho } from "@/lib/caminho";
-const semDados = escolas.filter((e) => e.semDados).length;
+import { EDICAO } from "@/lib/edicao";
+import { temNota, type EscolaResumo } from "@/lib/escolas";
+const escolas = dados as EscolaResumo[];
+const semNota = escolas.filter((e) => !temNota(e)).length;
 ---
-<Base titulo="Escolas" descricao="Lista das 147 escolas e creches municipais de Campina Grande com a nota do ISVE, a prioridade e os sinistros no entorno.">
+<Base titulo="Escolas" descricao={`Lista das ${escolas.length} escolas e creches municipais de Campina Grande com a nota do ISVE, a prioridade e os sinistros no entorno.`}>
   <Cabeca titulo="Escolas e creches">
     <p>Compare as notas da rede municipal. Toque em uma escola para ver o que pesa na nota dela.</p>
+    <p class="text-base">Edição {EDICAO.nome}</p>
   </Cabeca>
   <div class="miolo pt-6">
     <ListaEscolas client:load />
-    <p class="mt-8 max-w-[68ch]">{semDados} escolas da zona rural aparecem no fim, sem nota: a base não tem rua mapeada a 150 metros delas. <a class="link" href={caminho("metodologia/#limites")}>Entenda por quê</a>.</p>
+    <p class="mt-8 max-w-[68ch]">{semNota} escolas aparecem no fim, sem nota, porque faltam dados para calcular. <a class="link" href={caminho("metodologia/#limites")}>Entenda por quê</a>.</p>
   </div>
 </Base>

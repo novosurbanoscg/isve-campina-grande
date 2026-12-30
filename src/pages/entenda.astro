@@ -3,17 +3,19 @@ import Base from "@/layouts/Base.astro";
 import Cena from "@/components/Cena.astro";
 import Regua from "@/components/Regua.astro";
 import { buttonVariants } from "@/components/ui/button";
-import escolas from "@/data/escolas.json";
+import dados from "@/data/escolas.json";
 import { caminho } from "@/lib/caminho";
-import { FAIXAS, RUAS, SEM_DADOS, numero } from "@/lib/escolas";
+import { EDICAO } from "@/lib/edicao";
+import { FAIXAS, RUAS, SEM_DADOS, numero, temNota, type Escola } from "@/lib/escolas";
 
+const escolas = dados as Escola[];
 const alunos = escolas.reduce((s, e) => s + (e.alunos ?? 0), 0);
-const comNota = escolas.filter((e) => !e.semDados);
+const comNota = escolas.filter(temNota);
 const abaixo40 = comNota.filter((e) => e.isve < 40).length;
 const fatos = [
   { n: numero(escolas.length), t: "escolas e creches da rede municipal" },
   { n: numero(alunos), t: "estudantes nessas escolas" },
-  { n: numero(abaixo40), t: "escolas com nota abaixo de 40" },
+  { n: numero(abaixo40), t: `escolas com nota abaixo de 40, entre as ${comNota.length} avaliadas` },
 ];
 ---
 <Base titulo="Como é a rua da sua escola?" descricao="O que significam as bolinhas, as cores e os números do mapa de segurança viária das escolas de Campina Grande.">
@@ -51,11 +53,11 @@ const fatos = [
           ))}
           <li class="flex items-center gap-3">
             <span class="size-7 shrink-0 rounded-full border-2 border-ink" style={`background:${SEM_DADOS.cor}`}></span>
-            <span><strong>Sem nota:</strong> não há rua mapeada perto da escola</span>
+            <span><strong>Sem nota:</strong> faltam dados para calcular</span>
           </li>
         </ul>
         <h3 class="mt-8 text-xl sm:text-2xl">Cada linha é uma rua</h3>
-        <p class="mt-1 mb-3 text-lg">Quanto mais grossa e laranja, mais sinistros de 2021 a 2025.</p>
+        <p class="mt-1 mb-3 text-lg">Quanto mais grossa e laranja, mais sinistros de {EDICAO.periodo}.</p>
         <ul class="grid grid-cols-2 gap-2 rounded-xl bg-ink p-4 text-white">
           {RUAS.map((r) => <li class="flex items-center gap-3"><span class="w-9 shrink-0 rounded" style={`background:${r.cor};height:${r.largura + 1.5}px`}></span>{r.nome}</li>)}
         </ul>
@@ -64,7 +66,7 @@ const fatos = [
         <h3 class="text-xl sm:text-2xl">O que o número quer dizer</h3>
         <p>Quanto maior a nota, mais segura é a rua. A conta olha para um raio de <strong>150 metros</strong> em volta da escola, onde as crianças chegam e saem, e junta três coisas:</p>
         <ul>
-          <li>os sinistros de trânsito registrados nas ruas que passam ali, de 2021 a 2025;</li>
+          <li>os sinistros de trânsito registrados nas ruas que passam ali, de {EDICAO.periodo};</li>
           <li>o tipo dessas ruas, da rua de bairro à avenida;</li>
           <li>a quantidade de ruas em volta.</li>
         </ul>

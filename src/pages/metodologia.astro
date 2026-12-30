@@ -4,11 +4,15 @@ import Cabeca from "@/components/Cabeca.astro";
 import Regua from "@/components/Regua.astro";
 import dados from "@/data/escolas.json";
 import { caminho } from "@/lib/caminho";
-import { PESOS, nota, numero, type Escola } from "@/lib/escolas";
+import { DATASET, EDICAO, LIMITACOES, dataPorExtenso } from "@/lib/edicao";
+import { PESOS, nota, numero, temNota, type Escola } from "@/lib/escolas";
 
-const ex = (dados as Escola[]).find((e) => e.id === "emef-tiradentes")!;
-const semDados = (dados as Escola[]).filter((e) => e.semDados).length;
+const escolas = dados as Escola[];
+const ex = escolas.filter(temNota).find((e) => e.id === "emef-tiradentes")!;
+const semRua = escolas.filter((e) => e.situacao === "sem_rua_no_mapa").length;
+const semLocal = escolas.filter((e) => e.situacao === "sem_coordenada").length;
 const partes = [
+  { id: "edicao", t: "Edição no ar" },
   { id: "raio", t: "Onde olhamos" },
   { id: "sinistros", t: "Como os sinistros contam" },
   { id: "conta", t: "A conta" },
@@ -18,7 +22,7 @@ const partes = [
   { id: "replicar", t: "Como replicar em outra cidade" },
 ];
 ---
-<Base titulo="Metodologia" descricao="Como o ISVE é calculado: raio de 150 metros, sinistros de 2021 a 2025, tipo e quantidade de ruas em volta de cada escola.">
+<Base titulo="Metodologia" descricao={`Como o ISVE é calculado: raio de 150 metros, sinistros de ${EDICAO.periodo}, tipo e quantidade de ruas em volta de cada escola.`}>
   <Cabeca titulo="Como a nota é calculada">
     <p>O ISVE avalia a segurança viária em volta das escolas municipais de Campina Grande, com foco em crianças e adolescentes no caminho da escola.</p>
   </Cabeca>
@@ -28,6 +32,14 @@ const partes = [
       <ul class="mt-1">{partes.map((p) => <li><a class="link flex min-h-11 items-center" href={`#${p.id}`}>{p.t}</a></li>)}</ul>
     </nav>
     <div class="space-y-12 text-lg">
+      <section class="prosa" aria-labelledby="edicao">
+        <h2 id="edicao" class="text-2xl sm:text-3xl">Edição no ar</h2>
+        <p>Este site mostra a <strong>edição {EDICAO.nome}</strong>, versão {EDICAO.versao}, com {numero(EDICAO.sinistros)} sinistros registrados de {dataPorExtenso(EDICAO.inicio)} a {dataPorExtenso(EDICAO.fim)}.</p>
+        <p>O ISVE é um índice vivo: quando chegam mais dados, publicamos uma nova edição.</p>
+        <p>A nota compara as escolas entre si, dentro de cada edição. Por isso ela pode mudar de uma edição para outra sem que a rua tenha mudado. Para comparar, olhe também o número de sinistros.</p>
+        <p>O <a class="link" href={DATASET}>dataset do ISVE</a> guarda as edições e o histórico de versões.</p>
+      </section>
+
       <section class="prosa" aria-labelledby="raio">
         <h2 id="raio" class="text-2xl sm:text-3xl">Onde olhamos</h2>
         <p>Para cada escola, consideramos um raio de <strong>150 metros</strong>. É o entorno imediato, onde acontece a maior parte da chegada e da saída de estudantes.</p>
@@ -38,6 +50,7 @@ const partes = [
         <p>Sinistro de trânsito é o nome técnico para batidas, quedas e atropelamentos. Contamos os sinistros das <strong>ruas que passam pelo raio de 150 metros</strong>.</p>
         <p>Quando uma avenida com sinistros cruza o entorno da escola, todos os sinistros dela entram na conta, mesmo os que aconteceram fora do raio.</p>
         <p>Fizemos assim porque os registros nem sempre dizem o ponto exato do sinistro. Olhar para a rua inteira reduz essa distorção e mostra melhor o risco a que a escola está exposta.</p>
+        <p>A ligação entre o sinistro e o mapa é feita pelo nome da rua. Quando o registro cita um cruzamento, conta só a via principal.</p>
       </section>
 
       <section class="prosa" aria-labelledby="conta">
@@ -53,7 +66,7 @@ const partes = [
         <p>Sinistros e metros de rua entram em escala logarítmica. Na prática, passar de 0 para 10 sinistros pesa muito mais do que passar de 100 para 110.</p>
         <div class="papel p-5">
           <h3 class="text-xl">Um exemplo: {ex.nome}</h3>
-          <p class="mt-2">As ruas do entorno somam {numero(ex.sinistros)} sinistros. A escola perde {nota(ex.parcelas.sinistros * PESOS.sinistros)} pontos por eles, {nota(ex.parcelas.hierarquia * PESOS.hierarquia)} pelo tipo de rua e {nota(ex.parcelas.rede * PESOS.rede)} pela quantidade de ruas. Sobra a nota <strong>{nota(ex.isve)}</strong>.</p>
+          <p class="mt-2">As ruas do entorno somam {numero(ex.sinistros)} sinistros. A escola perde {nota(ex.parcelas!.sinistros * PESOS.sinistros)} pontos por eles, {nota(ex.parcelas!.hierarquia * PESOS.hierarquia)} pelo tipo de rua e {nota(ex.parcelas!.rede * PESOS.rede)} pela quantidade de ruas. Sobra a nota <strong>{nota(ex.isve)}</strong>.</p>
           <p class="mt-2"><a class="link" href={caminho(`escolas/${ex.id}/`)}>Veja a página dessa escola</a></p>
         </div>
       </section>
@@ -67,21 +80,24 @@ const partes = [
       <section class="prosa" aria-labelledby="dados">
         <h2 id="dados" class="text-2xl sm:text-3xl">De onde vêm os dados</h2>
         <ul>
-          <li><strong>Sinistros:</strong> registros administrativos da Superintendência de Trânsito e Transportes Públicos (STTP), de 2021 a 2025.</li>
+          <li><strong>Sinistros:</strong> registros administrativos da Superintendência de Trânsito e Transportes Públicos (STTP), de {EDICAO.periodo}.</li>
           <li><strong>Escolas:</strong> Secretaria de Educação de Campina Grande.</li>
           <li><strong>Ruas:</strong> colaboradores do OpenStreetMap.</li>
         </ul>
-        <p>Entre 2021 e 2025, a forma de registrar os sinistros mudou: as planilhas, as coordenadas e a descrição das ruas variam. Contar por rua ajuda a comparar esses anos.</p>
-        <p>Você pode <a class="link" href={caminho("numeros/#t4")}>baixar as bases</a> e refazer a conta.</p>
+        <p>A forma de registrar os sinistros muda de um ano para outro: as planilhas, as coordenadas e a descrição das ruas variam. Contar por rua ajuda a juntar esses anos.</p>
+        <p>Você pode <a class="link" href={DATASET}>baixar os dados e refazer a conta</a>.</p>
       </section>
 
       <section class="prosa" aria-labelledby="limites">
         <h2 id="limites" class="text-2xl sm:text-3xl">Limites do índice</h2>
         <ul>
-          <li><strong>Escolas sem rua mapeada.</strong> Em {semDados} escolas da zona rural, a base não tem rua a 150 metros. A conta daria 100, mas por falta de dado. Por isso o site mostra “sem dados” no lugar da nota.</li>
+          <li><strong>Escolas sem nota.</strong> São {semRua + semLocal}: {semRua} não têm rua mapeada a 150 metros e {semLocal} ainda não têm a localização confirmada. Falta dado para calcular, e isso não quer dizer que o lugar é seguro.</li>
+          <li><strong>Sinistros sem rua no mapa.</strong> {numero(EDICAO.sinistrosSemRua)} dos {numero(EDICAO.sinistros)} registros citam ruas que não encontramos no mapa e não entram em nenhuma nota.</li>
+          <li><strong>Nomes de rua.</strong> Ruas de mesmo nome em bairros diferentes não podem ser separadas, e algumas ligações de nomes ainda estão em revisão.</li>
           <li><strong>Só entra o que foi registrado.</strong> Sinistro que não chegou à STTP não aparece aqui.</li>
           <li><strong>A nota não mede tudo.</strong> Calçada, travessia, iluminação e velocidade dos veículos não entram na conta.</li>
         </ul>
+        <p>A lista completa está nas <a class="link" href={LIMITACOES}>limitações do dataset</a>.</p>
       </section>
 
       <section class="prosa" aria-labelledby="replicar">
@@ -93,7 +109,7 @@ const partes = [
           <li>o mapa das ruas da cidade;</li>
           <li>os registros de sinistros de trânsito.</li>
         </ul>
-        <p>Todo o processamento usou ferramentas abertas: Python, GeoPandas e QGIS.</p>
+        <p>O cálculo usa ferramentas abertas, e os <a class="link" href={DATASET}>scripts em Python</a> estão publicados com os dados.</p>
       </section>
     </div>
   </div>

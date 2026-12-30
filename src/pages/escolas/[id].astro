@@ -8,27 +8,29 @@ import { Nota } from "@/components/Nota";
 import { buttonVariants } from "@/components/ui/button";
 import dados from "@/data/escolas.json";
 import { caminho } from "@/lib/caminho";
-import { PESOS, faixaDe, nota, numero, type Escola } from "@/lib/escolas";
+import { EDICAO } from "@/lib/edicao";
+import { PESOS, faixaDe, motivoSemNota, noMapa, nota, numero, temNota, type Escola } from "@/lib/escolas";
 
 export function getStaticPaths() {
-  const comNota = (dados as Escola[]).filter((e) => !e.semDados);
+  const comNota = (dados as Escola[]).filter(temNota);
   return (dados as Escola[]).map((e) => ({
     params: { id: e.id },
-    props: { e, comNota: comNota.length, menores: comNota.filter((x) => x.isve < e.isve).length },
+    props: { e, comNota: comNota.length, menores: comNota.filter((x) => x.isve < (e.isve ?? 0)).length },
   }));
 }
 interface Props { e: Escola; comNota: number; menores: number }
 const { e, comNota, menores } = Astro.props;
 const faixa = faixaDe(e);
-const descontos = [
+const motivo = motivoSemNota(e);
+const descontos = !e.parcelas ? [] : [
   { o: "Sinistros nas ruas do entorno", v: e.parcelas.sinistros * PESOS.sinistros, max: PESOS.sinistros },
   { o: "Tipo da maior rua do entorno", v: e.parcelas.hierarquia * PESOS.hierarquia, max: PESOS.hierarquia },
   { o: "Quantidade de ruas em volta", v: e.parcelas.rede * PESOS.rede, max: PESOS.rede },
 ];
 const MAX_RUAS = 8;
-const descricao = e.semDados
-  ? `${e.nome}: a base não tem rua mapeada a 150 metros desta escola.`
-  : `${e.nome}: nota ${nota(e.isve)} de 100 em segurança viária, com ${numero(e.sinistros)} sinistros nas ruas do entorno.`;
+const descricao = !temNota(e)
+  ? `${e.nome}: ainda sem nota de segurança viária, por falta de dados.`
+  : `${e.nome}: nota ${nota(e.isve)} de 100 em segurança viária, com ${numero(e.sinistros)} ${e.sinistros === 1 ? "sinistro" : "sinistros"} nas ruas do entorno.`;
 ---
 <Base titulo={e.nome} descricao={descricao}>
   <Cabeca titulo={e.nome}>
@@ -42,10 +44,10 @@ const descricao = e.semDados
   <div class="miolo grid gap-10 pt-8 lg:grid-cols-2">
     <section aria-labelledby="nota">
       <h2 id="nota" class="text-2xl sm:text-3xl">Nota do ISVE</h2>
-      {e.semDados ? (
+      {!temNota(e) ? (
         <div class="papel mt-4 space-y-3 p-5">
-          <p class="text-xl font-extrabold">Sem dados de ruas</p>
-          <p>A base não tem nenhuma rua mapeada a 150 metros desta escola. A conta, nesse caso, resulta em 100, mas esse 100 vem da falta de dado e não quer dizer que o lugar é seguro.</p>
+          <p class="text-xl font-extrabold">Escola sem nota nesta edição</p>
+          <p>{motivo?.longo} Isso não quer dizer que o lugar é seguro.</p>
           <p><a class="link" href={caminho("metodologia/#limites")}>Veja os limites do índice</a></p>
         </div>
       ) : (
@@ -57,28 +59,29 @@ const descricao = e.semDados
           <div class="mt-5"><Regua valor={e.isve} /></div>
         </>
       )}
-      <dl class="mt-6 grid grid-cols-2 gap-3">
+      <p class="mt-6 text-sm">Edição <a class="link" href={caminho("metodologia/#edicao")}>{EDICAO.nome}</a></p>
+      <dl class="mt-2 grid grid-cols-2 gap-3">
         {[
-          ...(e.semDados ? [] : [["Prioridade de intervenção", nota(e.prioridade)], ["Sinistros, 2021 a 2025", numero(e.sinistros)], ["Ruas a até 150 m", numero(e.vias)]]),
+          ...(!temNota(e) ? [] : [["Prioridade de intervenção", nota(e.prioridade)], [`Sinistros, ${EDICAO.periodo}`, numero(e.sinistros)], ["Ruas a até 150 m", numero(e.vias)]]),
           ["Estudantes", e.alunos ? numero(e.alunos) : "não informado"],
         ].map(([t, v]) => (
           <div class="papel flex flex-col-reverse justify-end p-4"><dt class="text-sm">{t}</dt><dd class:list={["font-extrabold", v === "não informado" ? "text-lg" : "text-3xl"]}>{v}</dd></div>
         ))}
       </dl>
-      {!e.semDados && <p class="mt-3 text-sm">A prioridade junta o risco com o número de estudantes. Quanto maior, mais gente ganha com uma melhoria ali.</p>}
+      {temNota(e) && <p class="mt-3 text-sm">A prioridade junta o risco com o número de estudantes. Quanto maior, mais gente ganha com uma melhoria ali.</p>}
       <div class="mt-6 flex flex-wrap gap-3">
-        <a class={buttonVariants()} href={caminho(`?escola=${e.id}`)}>Ver no mapa da cidade</a>
+        {noMapa(e) && <a class={buttonVariants()} href={caminho(`?escola=${e.id}`)}>Ver no mapa da cidade</a>}
         <Compartilhar client:idle titulo={`${e.nome} no ISVE`} />
       </div>
     </section>
 
-    <section aria-labelledby="entorno">
+    {noMapa(e) && <section aria-labelledby="entorno">
       <h2 id="entorno" class="mb-4 text-2xl sm:text-3xl">O entorno</h2>
       <Mapa client:only="react" destaque={e.id}><p slot="fallback" class="papel h-80 p-6 sm:h-96">Carregando o mapa.</p></Mapa>
       <p class="mt-1 text-sm">O círculo marca 150 metros em volta da escola. Quanto mais laranja a rua, mais sinistros ela tem.</p>
-    </section>
+    </section>}
 
-    {!e.semDados && (
+    {temNota(e) && (
       <>
         <section aria-labelledby="conta">
           <h2 id="conta" class="text-2xl sm:text-3xl">O que tirou pontos</h2>
@@ -102,10 +105,8 @@ const descricao = e.semDados
 
         <section aria-labelledby="ruas">
           <h2 id="ruas" class="text-2xl sm:text-3xl">As ruas que pesam na nota</h2>
-          {!e.ruasConferem ? (
-            <p class="mt-2">A soma das ruas não bate com o total de sinistros publicado para esta escola, por isso a lista não aparece aqui.</p>
-          ) : e.ruas.length === 0 ? (
-            <p class="mt-2">Nenhuma rua a até 150 metros tem sinistro registrado de 2021 a 2025.</p>
+          {e.ruas.length === 0 ? (
+            <p class="mt-2">Nenhuma rua a até 150 metros tem sinistro registrado de {EDICAO.periodo}.</p>
           ) : (
             <>
               <p class="mt-2">Contam todos os sinistros de cada rua que passa a até 150 metros da escola, mesmo os que aconteceram em outro trecho dela.</p>

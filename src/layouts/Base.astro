@@ -3,6 +3,7 @@ import "@/styles/global.css";
 import { ArrowUp, BarChart3, Calculator, CircleHelp, Info, Map as IconeMapa, School } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { caminho } from "@/lib/caminho";
+import { DATASET, EDICAO } from "@/lib/edicao";
 import { PAGINAS, REPOSITORIO } from "@/lib/navegacao";
 
 interface Props { titulo?: string; descricao?: string }
@@ -71,12 +72,14 @@ const imagem = new URL(caminho("compartilhar.png"), Astro.site).href;
         <div class="max-w-prose space-y-3">
           <p class="text-xl font-extrabold">Índice de Segurança Viária Escolar</p>
           <p>Um projeto do Coletivo Novos Urbanos, com apoio da União dos Ciclistas do Brasil (UCB).</p>
+          <p>No ar: <a href={caminho("metodologia/#edicao")} class="font-bold underline underline-offset-4 hover:text-sol">edição {EDICAO.nome}, versão {EDICAO.versao}</a>.</p>
           <p class="text-sm">Dados oferecidos pela STTP e pela Secretaria de Educação da Prefeitura Municipal de Campina Grande (PMCG).</p>
         </div>
         <nav aria-label="Rodapé">
           <ul class="grid grid-cols-2 gap-x-8">
             {itens.map((p) => <li><a href={p.href} class="flex min-h-11 items-center font-bold underline underline-offset-4 hover:text-sol">{p.nome}</a></li>)}
             <li><a href={REPOSITORIO} class="flex min-h-11 items-center font-bold underline underline-offset-4 hover:text-sol">Código no GitHub</a></li>
+            <li><a href={DATASET} class="flex min-h-11 items-center font-bold underline underline-offset-4 hover:text-sol">Dados no GitHub</a></li>
           </ul>
         </nav>
       </div>

@@ -7,10 +7,12 @@ import { Nota } from "@/components/Nota";
 import { Button, buttonVariants } from "@/components/ui/button";
 import lista from "@/data/escolas-lista.json";
 import { caminho } from "@/lib/caminho";
-import { FAIXAS, RUAS, SEM_DADOS, faixaDe, nota, numero, type EscolaResumo } from "@/lib/escolas";
+import { EDICAO } from "@/lib/edicao";
+import { FAIXAS, RUAS, SEM_DADOS, faixaDe, motivoSemNota, noMapa, nota, numero, temNota, type EscolaResumo } from "@/lib/escolas";
 import { TOTAL_COM_NOTA, semelhantes } from "@/lib/semelhantes";
 
 const escolas = lista as EscolaResumo[];
+const localizadas = escolas.filter(noMapa);
 const CENTRO: L.LatLngTuple = [-7.232, -35.892];
 const ZOOM = { min: 10, inicial: 13, escola: 17, max: 19 };
 type Via = { n: number; l: L.LatLngTuple[][] };
@@ -36,6 +38,8 @@ export function Mapa({ destaque }: Props) {
     if (!m) return;
     setAberta(e);
     anel.current?.remove();
+    if (!destaque) window.history.replaceState(null, "", `?escola=${e.id}`);
+    if (!noMapa(e)) return; // sem localização: só o resumo, que explica o motivo
     anel.current = L.circleMarker([e.lat, e.lng], { radius: 15, color: "#fff", weight: 3, fill: false, interactive: false }).addTo(m);
     const parado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (voar) {
@@ -44,7 +48,6 @@ export function Mapa({ destaque }: Props) {
       const centro = m.unproject(m.project([e.lat, e.lng], zoom).add([0, m.getSize().y / 5]), zoom);
       m.setView(centro, zoom, { animate: !parado });
     }
-    if (!destaque) window.history.replaceState(null, "", `?escola=${e.id}`);
   }
   function fechar() {
     setAberta(null);
@@ -87,7 +90,7 @@ export function Mapa({ destaque }: Props) {
       .catch((e) => e.name !== "AbortError" && setErro(true));
 
     const pontos = L.featureGroup();
-    for (const e of [...escolas].sort((a, b) => b.isve - a.isve)) {
+    for (const e of [...localizadas].sort((a, b) => (b.isve ?? 101) - (a.isve ?? 101))) {
       const eu = e.id === destaque;
       L.circleMarker([e.lat, e.lng], { radius: eu ? 11 : destaque ? 5 : 7, color: eu ? "#fff" : "#14121a", weight: eu ? 3 : 1.5, fillColor: faixaDe(e).cor, fillOpacity: 1, interactive: !destaque })
         .on("click", (ev) => { L.DomEvent.stop(ev); mostrar(e, false); })
@@ -97,7 +100,7 @@ export function Mapa({ destaque }: Props) {
     pontos.addTo(m);
 
     if (destaque) {
-      const e = escolas.find((x) => x.id === destaque);
+      const e = localizadas.find((x) => x.id === destaque);
       if (e) {
         L.circle([e.lat, e.lng], { radius: 150, color: "#ffd426", weight: 2, dashArray: "6 6", fillColor: "#ffd426", fillOpacity: 0.1, interactive: false }).addTo(m);
         m.setView([e.lat, e.lng], ZOOM.escola, { animate: false });
@@ -122,7 +125,7 @@ export function Mapa({ destaque }: Props) {
 
   /** Volta ao enquadramento com que o mapa abriu: a cidade, ou a escola na página dela. */
   function recentralizar() {
-    const e = escolas.find((x) => x.id === destaque);
+    const e = localizadas.find((x) => x.id === destaque);
     const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     mapa.current?.setView(e ? [e.lat, e.lng] : CENTRO, e ? ZOOM.escola : ZOOM.inicial, { animate });
   }
@@ -164,7 +167,7 @@ export function Mapa({ destaque }: Props) {
             <Button variant="ghost" size="icon" onClick={fechar} aria-label="Fechar resumo" className="-mt-1 -mr-1"><X aria-hidden="true" /></Button>
           </div>
           <p className="mt-2 text-sm">
-            {aberta.semDados ? "Não há rua mapeada a 150 m na base, então a nota não diz nada sobre esta escola." : `${faixaDe(aberta).nome}. ${numero(aberta.sinistros)} sinistros nas ruas do entorno. Prioridade ${nota(aberta.prioridade)}.`}
+            {!temNota(aberta) ? motivoSemNota(aberta)?.longo : `${faixaDe(aberta).nome}. ${numero(aberta.sinistros)} ${aberta.sinistros === 1 ? "sinistro" : "sinistros"} nas ruas do entorno. Prioridade ${nota(aberta.prioridade)}.`}
           </p>
           <div className="mt-3 flex gap-2">
             <Button asChild className="flex-1 px-3"><a href={caminho(`escolas/${aberta.id}/`)}>Ver a escola</a></Button>
@@ -226,13 +229,13 @@ export function Mapa({ destaque }: Props) {
         <section aria-labelledby="legenda-escolas">
           <h2 id="legenda-escolas" className="text-lg">Cor da escola: nota do ISVE</h2>
           <ul className="mt-2 grid grid-cols-1 gap-1.5 min-[420px]:grid-cols-2 lg:grid-cols-1">
-            {[...FAIXAS.map((x) => ({ cor: x.cor, nome: `${x.intervalo}: ${x.nome.replace("Segurança ", "")}` })), { cor: SEM_DADOS.cor, nome: "Sem dados de ruas" }].map((x) => (
+            {[...FAIXAS.map((x) => ({ cor: x.cor, nome: `${x.intervalo}: ${x.nome.replace("Segurança ", "")}` })), { cor: SEM_DADOS.cor, nome: SEM_DADOS.nome }].map((x) => (
               <li key={x.nome} className="flex items-center gap-2"><span className="size-5 shrink-0 rounded-full border-2 border-ink" style={{ background: x.cor }} />{x.nome}</li>
             ))}
           </ul>
         </section>
         <section aria-labelledby="legenda-ruas">
-          <h2 id="legenda-ruas" className="text-lg">Cor da rua: sinistros, 2021 a 2025</h2>
+          <h2 id="legenda-ruas" className="text-lg">Cor da rua: sinistros, {EDICAO.periodo}</h2>
           <ul className="mt-2 grid grid-cols-2 gap-1.5 rounded-xl bg-ink p-3 text-white">
             {RUAS.map((x) => (
               <li key={x.nome} className="flex items-center gap-2"><span className="w-7 shrink-0 rounded" style={{ background: x.cor, height: x.largura + 1.5 }} />{x.nome}</li>

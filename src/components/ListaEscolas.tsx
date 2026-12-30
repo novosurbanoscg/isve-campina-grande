@@ -5,17 +5,20 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Nota } from "@/components/Nota";
 import lista from "@/data/escolas-lista.json";
 import { caminho } from "@/lib/caminho";
-import { combina, faixaDe, nota, numero, NOME_DO_TIPO, type EscolaResumo } from "@/lib/escolas";
+import { combina, faixaDe, motivoSemNota, nota, numero, NOME_DO_TIPO, temNota, type EscolaResumo } from "@/lib/escolas";
 
-const escolas = lista as EscolaResumo[];
+const escolas = lista as EscolaResumo[]; // já em ordem alfabética
+const comNota = escolas.filter(temNota);
+const semNota = escolas.filter((e) => !temNota(e));
+type ComNota = (typeof comNota)[number];
 const bairros = [...new Set(escolas.flatMap((e) => e.bairro ?? []))].sort((a, b) => a.localeCompare(b, "pt-BR"));
 const POR_VEZ = 20;
 
 const ORDENS = {
-  "menor-nota": { nome: "Menor nota primeiro", compara: (a: EscolaResumo, b: EscolaResumo) => a.isve - b.isve },
-  prioridade: { nome: "Maior prioridade de intervenção", compara: (a: EscolaResumo, b: EscolaResumo) => b.prioridade - a.prioridade },
-  "maior-nota": { nome: "Maior nota primeiro", compara: (a: EscolaResumo, b: EscolaResumo) => b.isve - a.isve },
-  nome: { nome: "Nome, de A a Z", compara: (a: EscolaResumo, b: EscolaResumo) => a.nome.localeCompare(b.nome, "pt-BR") },
+  "menor-nota": { nome: "Menor nota primeiro", compara: (a: ComNota, b: ComNota) => a.posicao - b.posicao },
+  prioridade: { nome: "Maior prioridade de intervenção", compara: (a: ComNota, b: ComNota) => b.prioridade - a.prioridade },
+  "maior-nota": { nome: "Maior nota primeiro", compara: (a: ComNota, b: ComNota) => b.posicao - a.posicao },
+  nome: { nome: "Nome, de A a Z", compara: null },
 };
 type Ordem = keyof typeof ORDENS;
 const INICIAL = { busca: "", bairro: "", tipo: "", ordem: "menor-nota" as Ordem };
@@ -43,11 +46,11 @@ export function ListaEscolas() {
     window.history.replaceState(null, "", `${window.location.pathname}${q.size ? `?${q}` : ""}`);
   }
 
-  // escola sem dado de rua vai para o fim em qualquer ordem que compare notas
-  const ordenadas = useMemo(
-    () => [...escolas].sort((a, b) => (f.ordem === "nome" ? 0 : +a.semDados - +b.semDados) || ORDENS[f.ordem].compara(a, b)),
-    [f.ordem],
-  );
+  // escola sem nota vai para o fim em qualquer ordem que compare notas
+  const ordenadas = useMemo<EscolaResumo[]>(() => {
+    const { compara } = ORDENS[f.ordem];
+    return compara ? [...[...comNota].sort(compara), ...semNota] : escolas;
+  }, [f.ordem]);
   const posicao = useMemo(() => new Map(ordenadas.map((e, i) => [e.id, i + 1])), [ordenadas]);
   const visiveis = ordenadas.filter(
     (e) => (!f.busca || combina(e, f.busca.trim())) && (!f.bairro || e.bairro === f.bairro) && (!f.tipo || e.tipo === f.tipo),
@@ -117,7 +120,7 @@ export function ListaEscolas() {
                 <span className="block text-lg leading-snug font-extrabold group-hover:underline">{e.nome}</span>
                 <span className="block text-muted-foreground">{e.bairro ?? "Bairro não informado"}</span>
                 <span className="mt-1 flex flex-wrap gap-x-4 text-sm">
-                  {e.semDados ? <span>Nenhuma rua mapeada a 150 m</span> : (
+                  {!temNota(e) ? <span>{motivoSemNota(e)?.curto}</span> : (
                     <>
                       {f.ordem !== "nome" && <span className="font-bold">{posicao.get(e.id)}ª da lista</span>}
                       <span>{faixaDe(e).nome}</span>
