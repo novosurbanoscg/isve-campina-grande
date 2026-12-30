@@ -2,12 +2,13 @@
 import Base from "@/layouts/Base.astro";
 import { Mapa } from "@/components/Mapa";
 import { caminho } from "@/lib/caminho";
+import { EDICAO } from "@/lib/edicao";
 ---
 <Base>
   <div class="miolo max-w-[100rem] pt-3 lg:pt-5">
     <div class="mb-3 lg:flex lg:items-baseline lg:gap-4">
       <h1 class="text-2xl sm:text-3xl">Mapa das escolas</h1>
-      <p>Toque numa bolinha para ver a nota da escola.</p>
+      <p>Toque numa bolinha para ver a nota da escola. <a class="link whitespace-nowrap" href={caminho("metodologia/#edicao")}>Edição {EDICAO.nome}</a></p>
     </div>
     <Mapa client:only="react">
       <p slot="fallback" class="papel min-h-[60svh] p-6">Carregando o mapa. Se ele não abrir, <a class="link" href={caminho("escolas/")}>veja a lista de escolas</a>.</p>

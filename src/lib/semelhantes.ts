@@ -1,7 +1,7 @@
 import lista from "@/data/escolas-lista.json";
-import type { EscolaResumo } from "@/lib/escolas";
+import { temNota, type EscolaResumo } from "@/lib/escolas";
 
-const comNota = (lista as EscolaResumo[]).filter((e) => !e.semDados).sort((a, b) => a.isve - b.isve);
+const comNota = (lista as EscolaResumo[]).filter(temNota).sort((a, b) => a.posicao - b.posicao);
 export const TOTAL_COM_NOTA = comNota.length;
 const DE_CADA_LADO = 5;
 
@@ -14,5 +14,5 @@ export function semelhantes(id: string) {
   if (i < 0) return [];
   const tamanho = 2 * DE_CADA_LADO + 1;
   const inicio = Math.max(0, Math.min(i - DE_CADA_LADO, comNota.length - tamanho));
-  return comNota.slice(inicio, inicio + tamanho).map((escola, k) => ({ escola, posicao: inicio + k + 1 }));
+  return comNota.slice(inicio, inicio + tamanho).map((escola) => ({ escola, posicao: escola.posicao }));
 }

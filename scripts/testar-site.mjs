@@ -54,7 +54,13 @@ const enderecoDev = new Promise((ok, falha) => {
 enderecoDev.catch(() => {});
 const navegador = await chromium.launch({ channel: "chrome" });
 
-const ROTAS = { inicio: "", entenda: "entenda/", escolas: "escolas/", escola: "escolas/emef-tiradentes/", "sem-dados": "escolas/emeif-gabriel-soares/", "ruas-divergentes": "escolas/cm-ana-paula/", numeros: "numeros/", metodologia: "metodologia/", sobre: "sobre/", erro: "404.html" };
+// as expectativas saem dos dados, para o teste valer também nas próximas edições
+const escolas = JSON.parse(readFileSync("src/data/escolas-lista.json", "utf8"));
+const edicao = JSON.parse(readFileSync("src/data/edicao.json", "utf8"));
+const ordem = escolas.filter((e) => e.isve !== null).sort((a, b) => a.posicao - b.posicao);
+const semRua = escolas.find((e) => e.situacao === "sem_rua_no_mapa");
+const semLocal = escolas.find((e) => e.situacao === "sem_coordenada");
+const ROTAS = { inicio: "", entenda: "entenda/", escolas: "escolas/", escola: "escolas/emef-tiradentes/", "sem-rua": `escolas/${semRua.id}/`, "sem-local": `escolas/${semLocal.id}/`, numeros: "numeros/", metodologia: "metodologia/", sobre: "sobre/", erro: "404.html" };
 const LARGURAS = [320, 390, 768, 1280];
 
 async function abrir(rota, largura, extra = {}) {
@@ -115,14 +121,12 @@ const usos = [
   async function listaCarregaAoRolar() {
     const p = await abrir("escolas/", 390);
     const itens = p.locator("main ul > li");
-    espera((await itens.count()) < 147, "a lista carregou tudo de uma vez");
-    for (let i = 0; i < 40 && (await itens.count()) < 147; i++) { await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(100); }
-    espera((await itens.count()) === 147, `a lista parou em ${await itens.count()}`);
+    espera((await itens.count()) < escolas.length, "a lista carregou tudo de uma vez");
+    for (let i = 0; i < 40 && (await itens.count()) < escolas.length; i++) { await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(100); }
+    espera((await itens.count()) === escolas.length, `a lista parou em ${await itens.count()}`);
     await p.context().close();
   },
   async function escolasSemelhantes() {
-    const escolas = JSON.parse(readFileSync("src/data/escolas-lista.json", "utf8"));
-    const ordem = escolas.filter((e) => !e.semDados).sort((a, b) => a.isve - b.isve);
     const n = ordem.length;
     // [posição da escola, linha em que ela deve aparecer na lista de 11]
     for (const [i, linha] of [[0, 0], [2, 2], [5, 5], [60, 5], [n - 6, 5], [n - 3, 8], [n - 1, 10]]) {
@@ -140,11 +144,35 @@ const usos = [
       if (fotos && i < 6) await p.screenshot({ path: `capturas/uso-semelhantes-${i}.png`, fullPage: true });
       await p.context().close();
     }
-    const s = escolas.find((e) => e.semDados);
-    const p = await abrir(`?escola=${s.id}`, 390);
-    await p.getByRole("heading", { name: s.nome, exact: true }).waitFor();
-    espera((await p.locator("#semelhantes").count()) === 0, "escola sem nota não tem semelhantes");
+  },
+  async function escolasSemNota() {
+    for (const s of [semRua, semLocal]) {
+      const p = await abrir(`?escola=${s.id}`, 390);
+      await p.getByRole("heading", { name: s.nome, exact: true }).waitFor();
+      espera((await p.locator("#semelhantes").count()) === 0, "escola sem nota não tem semelhantes");
+      if (fotos) await p.screenshot({ path: `capturas/uso-${s.situacao}.png` });
+      await p.goto(`${raiz}escolas/${s.id}/`, { waitUntil: "networkidle" });
+      const texto = await p.locator("main").innerText();
+      espera(texto.includes("Escola sem nota nesta edição") && !/Prioridade de intervenção|Nota final/.test(texto), `${s.id} aparece com nota`);
+      espera((await p.locator(".leaflet-container").count()) === (s.lat === null ? 0 : 1), `mapa da escola ${s.id}`);
+      await p.context().close();
+    }
+  },
+  async function dadosNoRepositorio() {
+    const p = await abrir("numeros/", 390);
+    const url = await p.locator("#t4 ~ p a").getAttribute("href");
+    espera(url === "https://github.com/novosurbanoscg/dados/blob/main/datasets/isve-campina-grande-pb/README.md", `link dos dados: ${url}`);
+    const r = await p.request.get(url);
+    // 429 é o GitHub limitando acessos seguidos, não um link quebrado
+    espera(r.ok() || r.status() === 429, `o link dos dados respondeu ${r.status()}`);
     await p.context().close();
+  },
+  async function edicaoNoAr() {
+    for (const rota of ["", "escolas/", "numeros/", "metodologia/", "escolas/emef-tiradentes/"]) {
+      const p = await abrir(rota, 390);
+      espera((await p.locator("main").innerText()).includes(edicao.nome), `a edição não aparece em ${rota || "início"}`);
+      await p.context().close();
+    }
   },
   async function polegarNoVinco() {
     const p = await abrir("", 390);
@@ -215,13 +243,14 @@ const usos = [
   async function filtrosDaLista() {
     const p = await abrir("escolas/", 390);
     const primeira = () => p.locator("main ul > li").first().innerText();
-    espera((await primeira()).includes("10,6"), "a lista não começa pela menor nota");
+    espera((await primeira()).includes(ordem[0].isve.toFixed(1).replace(".", ",")), "a lista não começa pela menor nota");
     await p.getByLabel("Ordenar por").selectOption("maior-nota");
-    espera(!(await primeira()).includes("Nenhuma rua"), "escola sem dados no topo da maior nota");
+    espera(!(await primeira()).includes("s/d"), "escola sem nota no topo da maior nota");
+    const malvinas = `${escolas.filter((e) => e.bairro === "Malvinas").length} escolas`;
     await p.getByLabel("Bairro ou distrito").selectOption("Malvinas");
-    espera((await p.getByRole("status").first().innerText()) === "7 escolas", "filtro de bairro");
+    espera((await p.getByRole("status").first().innerText()) === malvinas, "filtro de bairro");
     await p.reload({ waitUntil: "networkidle" });
-    espera((await p.getByRole("status").first().innerText()) === "7 escolas", "o filtro não voltou pelo endereço");
+    espera((await p.getByRole("status").first().innerText()) === malvinas, "o filtro não voltou pelo endereço");
     await p.context().close();
   },
   async function escolaNoMapa() {

@@ -1,6 +1,6 @@
 # ISVE Campina Grande
 
-Site do Índice de Segurança Viária Escolar (ISVE), do [Coletivo Novos Urbanos](https://github.com/novosurbanoscg). Ele dá uma nota de 0 a 100 para a segurança no trânsito em volta das 147 escolas e creches municipais de Campina Grande, na Paraíba.
+Site do Índice de Segurança Viária Escolar (ISVE), do [Coletivo Novos Urbanos](https://github.com/novosurbanoscg). Ele dá uma nota de 0 a 100 para a segurança no trânsito em volta das escolas e creches municipais de Campina Grande, na Paraíba. A edição que está no ar fica em `src/data/edicao.json`.
 
 Endereço do site: <https://novosurbanoscg.github.io/isve-campina-grande/>
 
@@ -27,7 +27,7 @@ Para ver no celular, com os dois aparelhos na mesma rede Wi-Fi, rode `npm run de
 | `npm run build` | Confere os tipos e gera o site final em `dist/` |
 | `npm run preview` | Abre o site gerado pelo `build` |
 | `npm run teste` | Testa o site gerado (links, celular, erros e acessibilidade) e o mapa em modo de desenvolvimento |
-| `npm run dados` | Refaz os arquivos do site a partir das bases em `public/dados/` |
+| `npm run dados` | Traz a edição mais nova do ISVE do [repositório de dados](https://github.com/novosurbanoscg/dados) |
 
 O `npm run teste` usa o Google Chrome instalado no computador e precisa de internet para o fundo do mapa. Rode `npm run build` antes. Com `npm run teste -- --fotos`, ele também salva as telas na pasta `capturas/`.
 
@@ -65,9 +65,10 @@ O site usa [Astro](https://astro.build), que gera páginas HTML prontas, e [Reac
 | `src/components/ui/` | Componentes do [shadcn/ui](https://ui.shadcn.com), já com a nossa identidade |
 | `src/components/` | Peças do site: busca, lista, mapa, régua, gráficos |
 | `src/layouts/Base.astro` | Cabeçalho com o menu e rodapé |
-| `src/lib/` | Itens do menu (`navegacao.ts`), faixas do ISVE e funções de apoio |
+| `src/data/` | Dados da edição no ar, gerados pelo `npm run dados`. Não edite à mão |
+| `src/lib/` | Itens do menu (`navegacao.ts`), edição (`edicao.ts`), faixas do ISVE e funções de apoio |
 | `src/styles/global.css` | Cores, letras e sombras da identidade visual |
-| `public/dados/` | Bases abertas e as ruas simplificadas para o mapa |
+| `public/dados/` | Ruas simplificadas para o mapa |
 | `scripts/` | Preparo dos dados e testes |
 
 ### Mudar a identidade visual
@@ -82,20 +83,22 @@ npx shadcn@latest add tooltip
 
 O código entra em `src/components/ui/` e pode ser editado. Os componentes partem do [Radix](https://www.radix-ui.com), que cuida do teclado e dos leitores de tela. Ajuste o tamanho para pelo menos 44 px de altura no toque e traduza os textos que vierem em inglês.
 
-### Atualizar os dados
+### Publicar uma nova edição do ISVE
 
-1. Troque `escolas_isve_final.geojson` e `vias_isve.gpkg` em `public/dados/`, com os mesmos nomes de colunas.
-2. Rode `npm run dados`.
-3. Leia os avisos: o script refaz a contagem de ruas e sinistros de cada escola e aponta as que não batem com a base.
-4. Rode `npm run build` e `npm run teste`.
+O cálculo não é feito aqui. As notas oficiais vêm do dataset [`isve-campina-grande-pb`](https://github.com/novosurbanoscg/dados/blob/main/datasets/isve-campina-grande-pb/README.md), que explica como criar uma edição. Depois que ela estiver na `main` de lá:
 
-O script não recalcula o ISVE. Ele usa a nota que está na base.
+1. Rode `npm run dados`. Ele baixa a edição mais nova e atualiza as notas, o mapa, o período e os totais do site.
+2. Rode `npm run build` e `npm run teste`.
+3. Leia as páginas Entenda, Números e Método, e abra o pull request.
 
-### Pontos conhecidos da base
+O comando confere os dados antes de gravar: se as parcelas não derem a nota ou a soma das ruas não bater com o total da escola, ele para e mostra o problema.
 
-- **Assis Chateaubriand com duas grafias.** A avenida aparece também como "Assis Chateubriand". Os 175 sinistros dela não entraram no total da CM Ana Paula nem no da EMEIF Monsenhor Sales. O site mostra a nota publicada e esconde a lista de ruas dessas duas escolas.
-- **Escolas sem rua mapeada.** Em 9 escolas rurais não há rua a 150 m, e a conta resulta em 100. O site mostra "sem dados" no lugar da nota.
+Para usar uma edição específica, rode `npm run dados -- 2021-2025`. Para ler de um clone no seu computador, acrescente `--pasta ../dados`.
+
+### Escolas sem nota
+
+Escola sem rua mapeada a 150 m ou sem localização confirmada não recebe nota. O site mostra "s/d" e explica o motivo. Quem não tem localização aparece na lista e na busca, mas não no mapa.
 
 ## Créditos
 
-Coordenação técnica do índice: Filipe Santiago Luna. Sinistros: STTP Campina Grande, 2021 a 2025. Escolas: Secretaria de Educação de Campina Grande. Ruas: © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright). Projeto viabilizado por edital da União dos Ciclistas do Brasil (UCB).
+Coordenação técnica do índice: Filipe Santiago Luna. Sinistros: STTP Campina Grande. Escolas: Secretaria de Educação de Campina Grande. Ruas: © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright). Projeto viabilizado por edital da União dos Ciclistas do Brasil (UCB).

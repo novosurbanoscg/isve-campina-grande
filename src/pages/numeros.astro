@@ -2,12 +2,14 @@
 import Base from "@/layouts/Base.astro";
 import Cabeca from "@/components/Cabeca.astro";
 import Barras from "@/components/Barras.astro";
+import { buttonVariants } from "@/components/ui/button";
 import dados from "@/data/escolas.json";
 import { caminho } from "@/lib/caminho";
-import { FAIXAS, NOME_DO_TIPO, SEM_DADOS, indiceDaFaixa, nota, type Escola } from "@/lib/escolas";
+import { DATASET, EDICAO } from "@/lib/edicao";
+import { FAIXAS, NOME_DO_TIPO, SEM_DADOS, indiceDaFaixa, nota, numero, temNota, type Escola } from "@/lib/escolas";
 
 const escolas = dados as Escola[];
-const comNota = escolas.filter((e) => !e.semDados);
+const comNota = escolas.filter(temNota);
 const media = (l: number[]) => l.reduce((a, b) => a + b, 0) / l.length;
 
 const porFaixa = FAIXAS.map((f, i) => ({ rotulo: f.intervalo, detalhe: f.nome, valor: comNota.filter((e) => indiceDaFaixa(e.isve) === i).length, cor: f.cor }));
@@ -16,27 +18,29 @@ const porSinistros = CORTES.map(([rotulo, a, b]) => ({ rotulo, valor: comNota.fi
 const porTipo = Object.entries(NOME_DO_TIPO).map(([k, nome]) => {
   const l = comNota.filter((e) => e.tipo === k);
   return { nome, n: l.length, isve: media(l.map((e) => e.isve)), prioridade: media(l.map((e) => e.prioridade)) };
-});
+}).filter((t) => t.n > 0);
 const maior = porFaixa.reduce((a, b) => (b.valor > a.valor ? b : a));
 const muitos = porSinistros.at(-1)!.valor;
-const semDados = escolas.length - comNota.length;
+const semRua = escolas.filter((e) => e.situacao === "sem_rua_no_mapa").length;
+const semLocal = escolas.filter((e) => e.situacao === "sem_coordenada").length;
 ---
 <Base titulo="Números" descricao="Como as escolas municipais de Campina Grande se distribuem em segurança viária.">
   <Cabeca titulo="A rede em números">
-    <p>São {comNota.length} escolas e creches com nota. Outras {semDados}, na zona rural, ficam fora destas contas porque <a class="link" href={caminho("metodologia/#limites")}>não têm rua mapeada no entorno</a>.</p>
+    <p>Das {escolas.length} escolas e creches da rede, {comNota.length} têm nota. As outras ficam fora destas contas: {semRua} não têm rua mapeada no entorno e {semLocal} ainda não têm a localização confirmada. <a class="link" href={caminho("metodologia/#limites")}>Veja os limites</a>.</p>
+    <p class="text-base">Edição {EDICAO.nome}, com {numero(EDICAO.sinistros)} sinistros registrados na cidade no período.</p>
   </Cabeca>
   <div class="miolo grid gap-x-12 gap-y-14 pt-10 lg:grid-cols-2">
     <section aria-labelledby="t1">
       <h2 id="t1" class="text-2xl">{maior.valor} escolas têm nota entre {maior.rotulo.replace(" a ", " e ")}</h2>
-      <Barras legenda="Escolas por faixa do ISVE" coluna="Faixa" unidade="Escolas" itens={[...porFaixa, { rotulo: "Sem dados", detalhe: "Sem rua mapeada", valor: semDados, cor: SEM_DADOS.cor }]} />
+      <Barras legenda="Escolas por faixa do ISVE" coluna="Faixa" unidade="Escolas" itens={[...porFaixa, { rotulo: "Sem nota", detalhe: "Faltam dados", valor: semRua + semLocal, cor: SEM_DADOS.cor }]} />
     </section>
     <section aria-labelledby="t2">
       <h2 id="t2" class="text-2xl">{muitos} escolas têm 21 ou mais sinistros nas ruas do entorno</h2>
-      <Barras legenda="Escolas por número de sinistros, de 2021 a 2025, nas ruas a até 150 metros" coluna="Sinistros" unidade="Escolas" itens={porSinistros} />
+      <Barras legenda={`Escolas por número de sinistros, de ${EDICAO.periodo}, nas ruas a até 150 metros`} coluna="Sinistros" unidade="Escolas" itens={porSinistros} />
     </section>
     <section class="lg:col-span-2" aria-labelledby="t3">
       <h2 id="t3" class="text-2xl">Nota e prioridade por tipo de escola</h2>
-      <p class="mt-1 text-muted-foreground">Médias, de 0 a 100. A clínica-escola e a casa da criança têm uma unidade cada.</p>
+      <p class="mt-1 text-muted-foreground">Médias, de 0 a 100.</p>
       <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-1" aria-hidden="true">
         <li class="flex items-center gap-2"><span class="size-4 rounded bg-roxo"></span>ISVE médio</li>
         <li class="flex items-center gap-2"><span class="size-4 rounded bg-coral"></span>Prioridade média</li>
@@ -58,12 +62,8 @@ const semDados = escolas.length - comNota.length;
     </section>
     <section class="papel p-5 sm:p-6 lg:col-span-2" aria-labelledby="t4">
       <h2 id="t4" class="text-2xl">Baixe os dados</h2>
-      <p class="mt-2">São as mesmas bases que alimentam o site.</p>
-      <ul class="mt-3 space-y-1">
-        <li><a class="link inline-flex min-h-11 items-center" href={caminho("dados/escolas_isve_final.geojson")} download>Escolas com o ISVE (GeoJSON, 131 KB)</a></li>
-        <li><a class="link inline-flex min-h-11 items-center" href={caminho("dados/escolas_isve_final.gpkg")} download>Escolas com o ISVE (GeoPackage, 160 KB)</a></li>
-        <li><a class="link inline-flex min-h-11 items-center" href={caminho("dados/vias_isve.gpkg")} download>Ruas com os sinistros (GeoPackage, 1,5 MB)</a></li>
-      </ul>
+      <p class="mt-2 max-w-[68ch]">Os dados oficiais ficam no repositório de dados do Novos Urbanos, no GitHub. Lá estão a nota de cada escola, as ruas do entorno, os sinistros por rua, a metodologia e os scripts do cálculo.</p>
+      <p class="mt-4"><a class={buttonVariants()} href={DATASET}>Ver dados no GitHub</a></p>
     </section>
   </div>
 </Base>

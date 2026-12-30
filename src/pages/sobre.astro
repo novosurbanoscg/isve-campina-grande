@@ -2,6 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import Cabeca from "@/components/Cabeca.astro";
 import { caminho } from "@/lib/caminho";
+import { DATASET } from "@/lib/edicao";
 import { REPOSITORIO } from "@/lib/navegacao";
 ---
 <Base titulo="Sobre" descricao="Quem faz o ISVE, quem apoia e como o site foi pensado para ser acessível.">
@@ -31,7 +32,7 @@ import { REPOSITORIO } from "@/lib/navegacao";
     </section>
     <section class="prosa" aria-labelledby="aberto">
       <h2 id="aberto" class="text-2xl sm:text-3xl">Código e dados abertos</h2>
-      <p>O <a class="link" href={REPOSITORIO}>código do site está no GitHub</a> e as bases podem ser <a class="link" href={caminho("numeros/#t4")}>baixadas aqui</a>.</p>
+      <p>O <a class="link" href={REPOSITORIO}>código do site está no GitHub</a> . Os dados e o cálculo do índice estão no <a class="link" href={DATASET}>repositório de dados do Novos Urbanos</a>.</p>
     </section>
   </div>
 </Base>
